@@ -1,0 +1,316 @@
+---
+title: "London Airbnb – Q1"
+format: html
+jupyter: python3
+bibliography: q1_references.bib
+execute:
+  echo: false
+---
+
+**Airbnb activity is concentrated in central London.** The four areas with the highest listing rates account for 34% of London's recently reviewed entire-home Airbnb listings and 9% of its dwelling stock. The September snapshot supports targeted checks, starting with Westminster, which had the largest number of recently reviewed listings. It leaves two citywide questions open: whether activity is growing and how many homes have left long-term use.
+
+## The September 2026 snapshot
+
+In the 17 September 2026 Inside Airbnb snapshot, 61,074 listing records were labelled “Entire home/apt” [@insideairbnb2026london]. Of these, 33,402 (54.7%) had at least one review in the previous 12 months, which we use as a proxy for recent guest activity. 
+
+```{python}
+#| output: false
+
+import pandas as pd
+
+data_path = "data/raw/2026/20260917-London-listings.csv.gz"
+listings = pd.read_csv(
+    data_path,
+        usecols=[
+    "id", "room_type", "number_of_reviews_ltm", "neighbourhood_cleansed",
+    "property_type", "name", "description", "price", "bedrooms",
+],
+    dtype={"id": "string"},
+)
+assert listings["id"].notna().all(), "Missing listing IDs"
+assert listings["id"].is_unique, "Duplicate listing IDs"
+
+print(f"All listings: {len(listings):,}")
+entire = listings.loc[listings["room_type"] == "Entire home/apt"]
+active = entire.loc[entire["number_of_reviews_ltm"] > 0]
+
+print(f"Entire-home listings: {len(entire):,}")
+print(f"Entire-home listings with a recent review: {len(active):,}")
+
+```
+## Where are recently reviewed entire-home listings concentrated?
+
+```{python}
+#| output: false
+
+active_by_borough = active.groupby("neighbourhood_cleansed")["id"].nunique()
+top_five = active_by_borough.nlargest(5).rename_axis("Borough")
+top_five.reset_index(name="Active entire-home listings")
+```
+Westminster had the largest active count, at 5,338.
+
+## Active entire-home listings per 1,000 dwellings
+We use borough dwelling-stock estimates for 31 March 2025 [@mhclg2026stock]. The borough rate is calculated as listings divided by dwellings, multiplied by 1,000. The London-wide rate uses the sum of listings and the sum of dwellings across all 33 areas.
+
+```{python}
+#| output: false
+
+housing_stock = pd.read_csv(
+    "data/raw/borough_dwellings_2025.csv"
+)
+
+active_counts = active_by_borough.rename_axis("borough").reset_index(
+    name="active_entire_listings"
+)
+
+borough_rates = active_counts.merge(
+    housing_stock, on="borough", how="left", validate="one_to_one"
+)
+
+assert len(borough_rates) == 33
+assert borough_rates["dwellings_2025"].gt(0).all()
+
+borough_rates["active_per_1000"] = (
+    borough_rates["active_entire_listings"] / borough_rates["dwellings_2025"] * 1_000
+)
+
+entire_by_borough = entire.groupby("neighbourhood_cleansed")["id"].nunique()
+borough_rates["entire_listings"] = borough_rates["borough"].map(entire_by_borough)
+
+borough_rates["entire_per_1000"] = (
+    1_000 * borough_rates["entire_listings"] / borough_rates["dwellings_2025"]
+)
+
+london_dwellings = borough_rates["dwellings_2025"].sum()
+london_entire_rate = 1_000 * borough_rates["entire_listings"].sum() / london_dwellings
+london_active_rate = 1_000 * borough_rates["active_entire_listings"].sum() / london_dwellings
+
+print(f"London-wide entire-home rate: {london_entire_rate:.2f} per 1,000 dwellings")
+print(f"London-wide active entire-home rate: {london_active_rate:.2f} per 1,000 dwellings")
+
+columns = [
+    "borough", "entire_listings", "active_entire_listings",
+    "dwellings_2025", "entire_per_1000", "active_per_1000",
+]
+borough_rates.nlargest(10, "active_per_1000")[columns].round(2).reset_index(drop=True)
+```
+The weighted London-wide rate was 8.67 active entire-home listing records per 1,000 dwellings. The highest active rate was in the City of London (40.93 per 1,000), followed by Westminster (39.98), Kensington and Chelsea (34.86) and Camden (23.96). The City’s high rate reflects its much smaller dwelling stock of 7,770.
+
+These rates describe the concentration of listing records relative to dwelling stock. The September 2026 listings and March 2025 dwelling estimates give an approximate comparison across different reference dates. Estimating how many homes were removed from residential use would require evidence on the use of individual dwellings.
+
+### Map of active entire-home listing rates
+
+```{python}
+#| label: fig-q1-active-rate-map
+#| fig-cap: "Central London has the highest rates of recently reviewed entire-home listings per 1,000 dwellings. Listings are from September 2026 and dwelling stock is at 31 March 2025. Contains National Statistics and Ordnance Survey data © Crown copyright and database right 2015."
+#| fig-alt: "Map of London with the highest rates in the central boroughs."
+#| echo: false
+import geopandas as gpd
+import matplotlib.pyplot as plt
+
+boundaries = gpd.read_file(
+    "data/raw/Boroughs.gpkg"
+)[["GSS_CODE", "geometry"]]
+
+map_data = boundaries.merge(
+    borough_rates[["GSS_CODE", "active_per_1000"]],
+    on="GSS_CODE",
+    how="left",
+    validate="one_to_one",
+)
+
+assert len(map_data) == 33
+assert map_data["active_per_1000"].notna().all()
+
+fig, ax = plt.subplots(figsize=(7.2, 4.8), layout="constrained")
+map_data.plot(
+    ax=ax,
+    column="active_per_1000",
+    cmap="Blues",
+    vmin=0,
+    edgecolor="#8A9EAC",
+    linewidth=0.45,
+    legend=True,
+    legend_kwds={"label": "Active listings per 1,000 dwellings", "shrink": 0.75},
+)
+ax.set_axis_off()
+plt.show()
+```
+
+@fig-q1-active-rate-map shows the spatial concentration of active entire-home listings relative to borough housing stock. Borough averages can conceal more concentrated local hotspots [@shabrina2022airbnb].
+
+### Sensitivity to hotel-like listings
+
+```{python}
+#| label: q1-hotel-sensitivity
+#| echo: false
+#| output: false
+
+# Flag records whose property type, title or description contains a keyword.
+hotel_terms = (
+    r"\b(?:hostel|hotel|b&b|guesthouse|guest house|inn|motel|"
+    r"bed and breakfast|bnb|student)\b"
+)
+text_fields = ["property_type", "name", "description"]
+hotel_like = entire[text_fields].apply(
+    lambda column: column.str.contains(hotel_terms, case=False, na=False)
+).any(axis=1)
+
+# Recalculate the rates using the same dwelling stock as in the main analysis.
+screened_entire = entire.loc[~hotel_like]
+screened_active = screened_entire.loc[
+    screened_entire["number_of_reviews_ltm"].gt(0)
+]
+screened_counts = screened_active.groupby("neighbourhood_cleansed")["id"].nunique()
+
+hotel_check = borough_rates[["borough", "dwellings_2025", "active_per_1000"]].copy()
+hotel_check["screened_active_count"] = (
+    hotel_check["borough"].map(screened_counts).fillna(0)
+)
+hotel_check["screened_active_per_1000"] = (
+    1_000 * hotel_check["screened_active_count"] / hotel_check["dwellings_2025"]
+)
+screened_london_rate = 1_000 * len(screened_active) / london_dwellings
+
+top_four_main = hotel_check.nlargest(4, "active_per_1000")["borough"].tolist()
+top_four_screened = hotel_check.nlargest(4, "screened_active_per_1000")["borough"].tolist()
+
+print(f"Entire-home listings: {len(entire):,} → {len(screened_entire):,}")
+print(f"Recently reviewed listings: {len(active):,} → {len(screened_active):,}")
+print(f"London rate per 1,000 dwellings: {london_active_rate:.2f} → {screened_london_rate:.2f}")
+print("Top four areas in the same order:", top_four_main == top_four_screened)
+```
+
+We repeated the analysis after excluding listings flagged by a keyword search for hotel-like or similar accommodation. The number of recently reviewed entire-home listings fell from 33,402 to 32,367, and the London-wide rate fell from 8.67 to 8.40 per 1,000 dwellings. The four highest-rate areas remained the City of London, Westminster, Kensington and Chelsea, and Camden, in the same order.
+
+The central London concentration therefore holds under this check. The keyword search can flag homes that simply mention a nearby hotel and miss commercial accommodation described using other terms. We retain all entire-home listings in the main analysis.
+
+### Estimated listings above 90 nights
+
+```{python}
+#| label: tbl-q1-90-nights
+#| tbl-cap: "Estimated number of recently reviewed entire-home listings above 90 nights under different assumptions."
+#| echo: false
+
+from IPython.display import Markdown
+
+# Match listings to the 2025 ONS stay data using borough codes.
+borough_codes = borough_rates[["borough", "GSS_CODE"]].rename(
+    columns={"borough": "neighbourhood_cleansed", "GSS_CODE": "areacd"}
+)
+ons_stays = pd.read_csv("ONS_average_length.csv")
+stay_2025 = ons_stays.loc[
+    ons_stays["period"].str.startswith("2025-")
+    & ons_stays["areacd"].isin(borough_codes["areacd"])
+]
+
+# Use the mean of the 12 monthly observations for each area.
+stay_by_area = stay_2025.groupby("areacd")["value"].agg(
+    mean_stay_nights="mean", months="count"
+)
+assert len(stay_by_area) == 33 and stay_by_area["months"].eq(12).all()
+
+q1_occupancy = active.merge(
+    borough_codes, on="neighbourhood_cleansed", how="left", validate="many_to_one"
+).merge(
+    stay_by_area["mean_stay_nights"], on="areacd", how="left", validate="many_to_one"
+)
+assert q1_occupancy["mean_stay_nights"].notna().all()
+
+def estimate_nights(review_rate, stay_multiplier):
+    reviews = q1_occupancy["number_of_reviews_ltm"]
+    stay = q1_occupancy["mean_stay_nights"] * stay_multiplier
+    return ((reviews / review_rate) * stay).clip(upper=365)
+
+q1_occupancy["central_nights"] = estimate_nights(0.50, 1.0)
+central_above_90 = q1_occupancy["central_nights"].gt(90)
+screened_above_90 = (
+    central_above_90 & q1_occupancy["id"].isin(screened_active["id"])
+).sum()
+
+rows = [
+    "| Assumed review rate | 20% shorter stay | Borough mean stay | 20% longer stay |",
+    "|---|---:|---:|---:|",
+]
+for rate in (0.30, 0.50, 0.70):
+    counts = [
+        f"{estimate_nights(rate, factor).gt(90).sum():,}"
+        for factor in (0.8, 1.0, 1.2)
+    ]
+    if rate == 0.50:
+        counts[1] = f"**{counts[1]}**"
+    rows.append(f"| {rate:.0%} | " + " | ".join(counts) + " |")
+
+Markdown("\n".join(rows))
+```
+
+We estimated nights let by dividing each listing's review count by the assumed review rate and multiplying by the borough's average stay. We calculated the borough average from the 12 monthly ONS figures for 2025, which cover three short-let platforms [@ons2026stays]. The central scenario uses a 50% review rate, following an earlier Greater London Authority study [@gla2020shortlets]. We varied the review rate and stay length, and capped estimated nights at 365.
+
+Across the nine scenarios, **5,988 to 17,990** listings exceeded 90 estimated nights (@tbl-q1-90-nights). With a 50% review rate and the borough mean stay, the estimate was **10,972 listings**, about a third of the recently reviewed sample. Applying the accommodation keyword screen reduced this to **10,585**.
+
+The estimates use reviews from a rolling 12-month period. London's 90-night planning rule applies to actual nights let in a calendar year. Checking compliance also requires information about planning permission and Council Tax liability [@govuk2016planning].
+
+### Estimated short-let revenue and long-term rent
+
+```{python}
+#| label: q1-rent-comparison
+#| echo: false
+#| output: false
+
+rents = pd.read_csv("ons_pipr_median_rents_2026_09_by_borough_bedroom.csv")
+rents = rents.loc[
+    rents["period"].eq("2026-09-01"),
+    ["GSS_CODE", "bedroom_category", "median_monthly_gbp"],
+].rename(columns={"GSS_CODE": "areacd"})
+
+bedroom_categories = {
+    0: "Studio",
+    1: "One Bedroom",
+    2: "Two Bedrooms",
+    3: "Three Bedrooms",
+    4: "Four or More Bedrooms",
+}
+higher_use = q1_occupancy.loc[q1_occupancy["central_nights"].gt(90)].copy()
+higher_use["bedroom_category"] = (
+    higher_use["bedrooms"].clip(lower=0, upper=4).map(bedroom_categories)
+)
+higher_use["nightly_price"] = pd.to_numeric(
+    higher_use["price"].str.replace(r"[^0-9.]", "", regex=True),
+    errors="coerce",
+)
+
+# Match each listing to the rent benchmark for its borough and bedroom category.
+rent_matches = higher_use.merge(
+    rents, on=["areacd", "bedroom_category"], how="left", validate="many_to_one"
+)
+rent_matches = rent_matches.loc[
+    rent_matches["nightly_price"].gt(0) & rent_matches["median_monthly_gbp"].gt(0)
+].copy()
+rent_matches["gross_revenue_difference"] = (
+    rent_matches["central_nights"] * rent_matches["nightly_price"]
+    - 12 * rent_matches["median_monthly_gbp"]
+)
+
+gap = rent_matches["gross_revenue_difference"]
+screened_gap = rent_matches.loc[
+    rent_matches["id"].isin(screened_active["id"]), "gross_revenue_difference"
+]
+
+print(f"Matched listings: {len(rent_matches):,} of {len(higher_use):,}")
+print(f"Median gross revenue difference: £{gap.median():,.0f}")
+print(f"Share with a positive difference: {gap.gt(0).mean():.1%}")
+print(f"After the keyword screen: £{screened_gap.median():,.0f} median")
+gap_cap_255 = (
+    rent_matches["central_nights"].clip(upper=255) * rent_matches["nightly_price"]
+    - 12 * rent_matches["median_monthly_gbp"]
+)
+print(f"Median difference with a 255-night cap: £{gap_cap_255.median():,.0f}")
+```
+
+Of the 10,972 listings estimated to exceed 90 nights in the central scenario, 9,003 (82.1%) had a usable advertised price and a rent benchmark for the same borough and bedroom category. We multiplied estimated nights by the advertised nightly price and compared the result with 12 months of the September 2026 median private rent [@ons2026rents].
+
+The median estimated gross revenue difference was **£11,355 per year**, and **72.6%** of matched listings had a positive difference. After the accommodation keyword screen, the median was **£11,303**. Applying the 255-night cap used by the Greater London Authority [@gla2020shortlets] reduced the median difference to **£9,191 per year** in the same matched sample. The comparison suggests a possible financial incentive for short letting. It uses advertised prices before operating costs and compares listings with a local rent benchmark, so it cannot establish how many homes switched from long-term renting.
+
+### What this means for London
+
+The evidence supports targeted checks in central London, starting with Westminster, which had the most recently reviewed entire-home listings. The September snapshot shows where Airbnb activity is concentrated and leaves the scale of any housing loss uncertain. Before drawing a London-wide conclusion, borough teams should verify actual booking nights, planning permissions and whether the properties were previously available for long-term rent.
