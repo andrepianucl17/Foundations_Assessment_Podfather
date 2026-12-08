@@ -7,7 +7,7 @@ execute:
   echo: false
 ---
 
-**Airbnb activity is concentrated in central London.** The four areas with the highest listing rates account for 34% of London's recently reviewed entire-home Airbnb listings and 9% of its dwelling stock. The September snapshot supports targeted checks, starting with Westminster, which had the largest number of recently reviewed listings. It leaves two citywide questions open: whether activity is growing and how many homes have left long-term use.
+**Airbnb activity is concentrated in central London.** Existing evidence supports targeted scrutiny in central London—starting with the borough of Westminster—but it is not yet sufficient to conclude that the situation regarding Airbnb across London as a whole has become "out of control." In this briefing, we define "out of control" as a sustained rise in the frequent short-term rental of entire homes, accompanied by widespread non-compliance with planning regulations or a quantifiable reduction in the housing stock available for long-term rental. Among the areas recently assessed, the four boroughs with the highest concentration of entire-home listings account for 34% of the total, while collectively representing 9% of London’s total housing stock.
 
 ## The September 2026 snapshot
 
@@ -23,7 +23,7 @@ listings = pd.read_csv(
     data_path,
         usecols=[
     "id", "room_type", "number_of_reviews_ltm", "neighbourhood_cleansed",
-    "property_type", "name", "description", "price", "bedrooms",
+    "property_type", "name", "description", "price", "bedrooms", "first_review",
 ],
     dtype={"id": "string"},
 )
@@ -38,6 +38,83 @@ print(f"Entire-home listings: {len(entire):,}")
 print(f"Entire-home listings with a recent review: {len(active):,}")
 
 ```
+
+## How has Airbnb activity changed over time?
+
+```{python}
+#| label: fig-q1-history
+#| fig-cap: >-
+#|   Recently reviewed entire-home listings in eight London snapshots.
+#|   Snapshot months vary by year. For 2019, recent activity is based on each
+#|   listing's last review date, using a 365-day window ending on the latest
+#|   review date recorded in that file. Later snapshots use the recorded
+#|   number of reviews in the preceding 12 months.
+
+import matplotlib.pyplot as plt
+
+# The 2019–2025 counts come from the group notebook's active_entire column.
+history = pd.DataFrame(
+    [
+        ("2019-11-06", 28_792),
+        ("2020-11-07", 17_721),
+        ("2021-09-12", 11_784),
+        ("2022-09-12", 19_879),
+        ("2023-09-07", 29_364),
+        ("2024-06-20", 32_522),
+        ("2025-06-14", 33_861),
+        ("2026-09-23", active["id"].nunique()),
+    ],
+    columns=["snapshot_date", "active_listings"],
+)
+dates = pd.to_datetime(history["snapshot_date"])
+counts = history["active_listings"]
+
+fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+ax.plot(dates, counts, marker="o", color="#245A81")
+ax.set_xticks(dates, labels=dates.dt.strftime("%b\n%Y"))
+ax.set(ylabel="Recently reviewed entire-home listings", ylim=(0, counts.max() * 1.15))
+ax.yaxis.set_major_formatter("{x:,.0f}")
+for index in [0, 2, 6, 7]:
+    ax.annotate(
+        f"{counts.iloc[index]:,}",
+        (dates.iloc[index], counts.iloc[index]),
+        xytext=(0, -16 if index == 2 else 8),
+        textcoords="offset points",
+        ha="center",
+    )
+plt.show()
+```
+
+@fig-q1-history shows that recently reviewed entire-home listings fell from 28,792 in 2019 to 11,784 in 2021 during the pandemic. The count recovered to 33,861 in June 2025 and was slightly lower in September 2026 at 33,402. Historical counts come from the [group's data-cleaning notebook](https://github.com/andrepianucl17/Foundations_Assessment_Podfather/blob/2fe1e0eefc60e3986bea1b1637a3b63870eac2ee/data_prep/cleaning.ipynb).
+
+### First reviews of listings in the September 2026 snapshot
+
+```{python}
+#| label: fig-q1-first-reviews
+#| fig-cap: >-
+#|   First-review years from 2010 to 2025 among entire-home listings visible
+#|   in the September 2026 snapshot with a review in the preceding 12 months.
+#|   Listings removed before that snapshot are outside the sample.
+
+import matplotlib.pyplot as plt
+
+first_year = pd.to_datetime(active["first_review"], errors="coerce").dt.year
+first_reviews = (
+    first_year[first_year.between(2010, 2025)]
+    .value_counts()
+    .sort_index()
+)
+first_reviews.index = first_reviews.index.astype(int)
+
+ax = first_reviews.plot.bar(figsize=(8, 3), color="#245A81", rot=45)
+ax.set(xlabel="Year of first review", ylabel="Listings")
+ax.yaxis.set_major_formatter("{x:,.0f}")
+plt.tight_layout()
+plt.show()
+```
+
+First reviews rose sharply during the 2010s among listings still active in September 2026 (@fig-q1-first-reviews).
+
 ## Where are recently reviewed entire-home listings concentrated?
 
 ```{python}
@@ -313,4 +390,4 @@ The median estimated gross revenue difference was **£11,355 per year**, and **7
 
 ### What this means for London
 
-The evidence supports targeted checks in central London, starting with Westminster, which had the most recently reviewed entire-home listings. The September snapshot shows where Airbnb activity is concentrated and leaves the scale of any housing loss uncertain. Before drawing a London-wide conclusion, borough teams should verify actual booking nights, planning permissions and whether the properties were previously available for long-term rent.
+The Mayor should ask Westminster City Council to carry out targeted checks. In the September 2026 snapshot, Westminster had 5,338 recently reviewed entire-home Airbnb listings, the highest count in London. The council should use the estimates in @tbl-q1-90-nights to guide those checks, then verify how many nights each property was actually let in the relevant calendar year and whether it had planning permission where required [@govuk2016planning]. It should also establish whether the properties were previously let long-term and whether they remain available to long-term tenants.
