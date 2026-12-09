@@ -1,0 +1,51 @@
+---
+title: "Q4. The opposition's proposal: professional landlords register short-let properties and pay higher Council Tax"
+---
+
+The opposition proposes that professional landlords register their short-let properties and pay higher Council Tax.
+
+1. The Mayor: registration would show who is letting, but higher tax could backfire
+
+Without registration, the Mayor and the boroughs do not know which properties are being short-let, so they cannot enforce London's 90-night rule for entire-home listings. With it, boroughs can first check these listings: Q1 estimates 5,988 to 17,990 of them, taking the mid-scenario figure of 10,972.
+
+Since April 2025, boroughs have been able to charge up to a 100% Council Tax premium on second homes (MHCLG, 2024). Inside the Council Tax system, the premium is real revenue. Those near the tipping point might still switch back.
+
+But can the tax hit its target group? Boroughs define second homes differently — they count in Lambeth and Tower Hamlets, but not necessarily elsewhere — and the Mayor controls only the GLA precept, not the boroughs' share.
+
+Checking and enforcement also cost money: Q2 shows that lowering the threshold from three listings to two would raise the landlords to check from 1,982 to 3,368, adding 1,386 accounts and 2,772 listings.
+
+Properties available for at least 140 days and let for at least 70 days pay Business Rates instead of Council Tax, and those with a rateable value below £15,000 may qualify for small business rate relief (GOV.UK, n.d.). The most commercial operators could therefore pay less, while the burden falls on mid-tier landlords, leaving the net revenue gain uncertain.
+
+The value of registration is certain, but the effect of higher tax is not. Without registration, the tax cannot even be aimed at anyone.
+
+2. Residents: renters may not gain much choice, while occasional hosts could face a new bill
+
+If short lets return to long-term renting, renters would have more choice, especially in central boroughs such as Westminster and Camden, where short lets are most concentrated. Long-term neighbours would also make buildings quieter and more stable, and registration means an operator can be found.
+
+But higher tax is unlikely to bring homes back. Of 9,003 comparable listings matched to ONS September 2026 private-rent medians (ONS, 2026), 72.6% earned more gross income from short letting than from long letting. The median annual gap is £11,355 across London; £20,508 in Westminster, where 76.6% earned more; and £17,081 in Camden, where 80.6% did.
+
+The gap is large because short lets are priced by the night and demand in central areas is strong, while the premium can add at most 100% to the bill — only a small share of annual rental income. These are gross figures before platform fees, cleaning, voids and tax, and the nights are estimated from reviews, not bookings; even so, the gap is large. As a way of pushing landlords back, higher tax is structurally too weak; at most it raises a bit of revenue or sends that signal.
+
+And if the threshold is too wide, residents who occasionally let their own home would also have to register and pay — the policy aims at professional landlords, but ordinary residents who let occasionally could end up paying more.
+
+3. The city as a whole: the extra housing and the lost visitor spending land in the same few boroughs
+
+If some short lets return to long-term use, pressure on London's permanent housing could ease (Shabrina et al., 2022), and some visitors could stay in hotels instead, raising hotel revenue. But fewer places for visitors in peak season could cut income for local restaurants and shops. Visitors' money has just moved, but hotels can absorb only part of the demand; the rest may stay fewer nights or not come.
+
+In September 2026 London had 96,651 listings, 62,456 of them entire homes (Inside Airbnb, 2026). Westminster, the City of London, Kensington and Chelsea and Camden accounted for about 31% of entire-home listings, with Westminster alone holding 9,130, about 15%. The policy's effect therefore cannot be judged on a London-wide average: the biggest housing gains and the biggest losses in visitor spending are both in these central boroughs. So the city's gains and losses have to be weighed together across these boroughs: whether the gains from the extra housing are worth sacrificing the gains from short lets.
+
+Conclusion
+
+Registration first is the precondition for any later tax to hit its target: without it, the Mayor cannot tell which properties are being short-let or levy the premium; with the data, the 90-night rule can be enforced. England's national scheme is expected in March 2027; London's should dovetail with it, not duplicate it. Whether to raise Council Tax depends on whether the burden can be aimed at commercial operators and the housing gain is worth the cost.
+
+## References
+
+GOV.UK (n.d.) Business rates: self-catering and holiday let accommodation. Available at: https://www.gov.uk/introduction-to-business-rates/self-catering-and-holiday-let-accommodation (Accessed: 8 December 2026).
+
+Inside Airbnb (2026) London, United Kingdom: data snapshot, September 2026. Available at: https://insideairbnb.com/get-the-data/ (Accessed: 8 December 2026).
+
+Ministry of Housing, Communities and Local Government (MHCLG) (2024) Guidance on the implementation of the council tax premiums on long-term empty homes and second homes. Available at: https://www.gov.uk/government/publications/long-term-empty-homes-and-second-homes-council-tax-premiums-and-exceptions (Accessed: 8 December 2026).
+
+Office for National Statistics (ONS) (2026) Private rent and house prices, UK: October 2026. Newport: ONS. [Dataset: Price Index of Private Rents.]
+
+Shabrina, Z., Arcaute, E. and Batty, M. (2022) ‘Airbnb and its potential impact on the London housing market’, Urban Studies, 59(1), pp. 197–221.
