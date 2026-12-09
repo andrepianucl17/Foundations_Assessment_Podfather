@@ -1,0 +1,141 @@
+---
+title: "Q5. Can the story be reframed as a positive one about social mobility or housing opportunity?"
+references:
+  - id: smc2026
+    type: report
+    author:
+      - literal: "Social Mobility Commission"
+    title: "State of the Nation 2026: Who's Getting Ahead?"
+    issued:
+      date-parts: [[2026]]
+    URL: https://www.gov.uk/government/publications/state-of-the-nation-2026-whos-getting-ahead/chapter-1-introduction
+  - id: scanlon2022
+    type: report
+    author:
+      - family: Scanlon
+        given: Kath
+      - family: Blanc
+        given: Fanny
+    title: "Local London renting under Covid: effects of policy change and Covid on the lower end of the PRS"
+    publisher: "LSE London and Trust for London"
+    issued:
+      date-parts: [[2022]]
+    URL: https://lse.ac.uk/geography-and-environment/research/lse-london/Documents/Reports/Lower-end-of-PRS-June-22-final.pdf
+  - id: Abnbsurvey
+    type: webpage
+    author:
+      - literal: "Airbnb"
+    title: "Third of UK Hosts use Airbnb income to afford rising living costs"
+    genre: "Press release"
+    URL: https://news.airbnb.com/en-uk/third-of-hosts-use-airbnb-income-to-afford-rising-living-costs
+  - id: cox2016
+    type: report
+    author:
+      - family: Cox
+        given: Murray
+      - family: Slee
+        given: Tom
+    title: "How Airbnb's data hid the facts in New York City"
+    publisher: "Inside Airbnb"
+    issued:
+      date-parts: [[2016, 2, 10]]
+  - id: kirchner2024
+    type: article-journal
+    author:
+      - family: Kirchner
+        given: Stefan
+      - family: Pohl
+        given: Simon C.
+    title: "Selling out the city? Airbnb's amateur and professional listings across cities, time, and hotspots"
+    container-title: "Berliner Journal für Soziologie"
+    volume: 34
+    page: 581-609
+    issued:
+      date-parts: [[2024]]
+    DOI: 10.1007/s11609-024-00542-3
+  - id: wachsmuth2018
+    type: article-journal
+    author:
+      - family: Wachsmuth
+        given: David
+      - family: Weisler
+        given: Alexander
+    title: "Airbnb and the rent gap: gentrification through the sharing economy"
+    container-title: "Environment and Planning A: Economy and Space"
+    volume: 50
+    issue: 6
+    page: 1147-1170
+    issued:
+      date-parts: [[2018]]
+    DOI: 10.1177/0308518X18778038
+  - id: pfsa2013
+    type: legislation
+    title: "Prevention of Social Housing Fraud Act 2013"
+    author:
+      - literal: "UK Parliament"
+    issued:
+      date-parts: [[2013]]
+    URL: https://www.legislation.gov.uk/ukpga/2013/3
+  - id: barron2021
+    type: article-journal
+    author:
+      - family: Barron
+        given: Kyle
+      - family: Kung
+        given: Edward
+      - family: Proserpio
+        given: Davide
+    title: "The effect of home-sharing on house prices and rents: evidence from Airbnb"
+    container-title: "Marketing Science"
+    volume: 40
+    issue: 1
+    page: 23-47
+    issued:
+      date-parts: [[2021]]
+    DOI: 10.1287/mksc.2020.1227
+  - id: duso2024
+    type: article-journal
+    author:
+      - family: Duso
+        given: Tomaso
+      - family: Michelsen
+        given: Claus
+      - family: Schaefer
+        given: Maximilian
+      - family: Tran
+        given: Kevin Ducbao
+    title: "Airbnb and rental markets: evidence from Berlin"
+    container-title: "Regional Science and Urban Economics"
+    volume: 106
+    issued:
+      date-parts: [[2024]]
+    URL: https://research-information.bris.ac.uk/en/publications/airbnb-and-rental-markets-evidence-from-berlin/
+  - id: mhclg2024premium
+    type: webpage
+    author:
+      - literal: "Ministry of Housing, Communities and Local Government"
+    title: "Guidance on the implementation of the council tax premiums on long-term empty homes and second homes"
+    issued:
+      date-parts: [[2024, 11, 1]]
+    URL: https://www.gov.uk/government/publications/long-term-empty-homes-and-second-homes-council-tax-premiums-and-exceptions/guidance-on-the-implementation-of-the-council-tax-premiums-on-long-term-empty-homes-and-second-homes
+  - id: welsh2024
+    type: report
+    author:
+      - literal: "Welsh Government"
+    title: "Research on second homes: evidence review summary"
+    issued:
+      date-parts: [[2024]]
+    URL: https://www.gov.wales/research-second-homes-evidence-review-summary-html
+---
+
+Yes it can be but not fully. In terms of renters within the London market's housing oppurtunity, this story can be reframed as positive. For the case of Airbnb creating an avenue for upwards social mobility for hosts, this is less so the case. 
+
+Social mobility as defined by The Social Mobility Commission counts housing alongside other factors such as income, occupation, and education. Housing acts as the foundation upon which other forms of mobility can arise [@smc2026]. For low-income Londoners, who are increasingly reliant on the private rental sector for housing, this becomes fundamental to their social mobility [@scanlon2022]. 
+
+If we understand social mobility this way it is clear that there are two AirBnBs at work in London. Four in five hosts in london list out a single home (from Andre's section 2) and AirBnB suggests that more than a third of UK hosts use that income to cope with rising cost of living [@Abnbsurvey]. This should however be taken as suspect given AirBnB's history with data obfuscation as evidenced in their New York City scandal [@cox2016]. The remaining fifth of hosts run about 60% of all active entire homes in London, reflecting the shift towards professionalization of the short term rental market across European cities [@kirchner2024]. In Section 1 we estimated that 10,972 homes are let beyond London's 90-day limit with most earning more than they woud from renting to long-term tenants. This "rent gap" is what pulls homes out of the long-term rental market [@wachsmuth2018]. The advisor of Social Mobility belongs to this second group of hosts, letting a council tenancy for extra profit, which can be a criminal offence in England and Wales [@pfsa2013].
+
+This distinction between the 2 groups of AirBnB hosts matters for policy considerations. AirBnB's effect on the rental market comes mainly from absentee landlords moving their properties out of the long-term rental market [@barron2021]. In Berlin, for example, rules that were aimed at commercial listings were able to return homes to the rental market, whereas rules that hit occasional hosts renting our their house while on holidy for example, did not [@duso2024]. The Mayor can therefor protect this group of hosts aiming to garner an extra bit of profit on the side, while pursuing the commerical portfolio operators on AirBnB. Most political tools to achieve this aim already exist as boroughs can double Council Tax on second homes, including short-term lets [@mhclg2024premium], though, as Section 4 shows the busiest operators could then switich thier properties to be eligible for buisness rates, as owners appear to have done in Wales [@welsh2024]. Consistent use of this premium being applied while also closing off the avenue for short term let operators to gain buisness rates would help a lot already. In addition, to combat social hosuing fraud as was committed by the Social Mobility advisor, data matching efforts between AirBnB records and coucil tenancy records will help to catch such cases. 
+
+The limits should however be stated plainly, the outcome of these measures would only really affect well under 1% of the housing stock within London, and many of these estimates rest upon assumptions about how often guests leave reviews. Moreover many of the policy levers that can be pulled are within the hands of local borough governments or the central government itself and not the Mayor. With this understanding the Mayor can aim to protect renters access to homes as well as part-time host's ability to let in the short term, but not to solve affordability. 
+
+# References
