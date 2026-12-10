@@ -1,6 +1,33 @@
 ---
 title: "London Airbnb – Q1"
-format: html
+format:
+  html:
+    fig-cap-location: bottom
+    include-in-header:
+      text: |
+        <style>
+          figure.quarto-float-fig {
+            display: block;
+            width: 100%;
+            max-width: 48rem;
+            margin: 0.75rem auto 1.25rem;
+          }
+
+          figure.quarto-float-fig img.figure-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 0;
+          }
+
+          figure.quarto-float-fig > figcaption {
+            margin: 0.4rem 0 0;
+            padding: 0;
+            text-align: left;
+            font-size: 0.9rem;
+            line-height: 1.4;
+          }
+        </style>
 jupyter: python3
 bibliography: q1_references.bib
 execute:
@@ -163,7 +190,14 @@ Westminster had the most recently reviewed listings, at **5,338**, or about **40
 ```{python}
 #| label: fig-q1-active-rate-map
 #| fig-pos: "H"
-#| fig-cap: "Active entire-home Airbnb listings per 1,000 dwellings by MSOA. Listings are from the September 2026 snapshot and Council Tax dwelling stock is as at 31 March 2026. MSOA boundaries are from the London Datastore [@gla2025msoaboundaries]. Contains National Statistics and Ordnance Survey data © Crown copyright and database right."
+#| fig-cap: >-
+#|   **Active entire-home Airbnb listings per 1,000 dwellings by MSOA, September 2026.**
+#|   The grey lines link the dashed box to the enlarged central London view.
+#|   Both panels share the same colour scale.
+#|   Council Tax dwelling stock is as at 31 March 2026 [@hmrc2026ctsop].
+#|   Boundaries are from the London Datastore [@gla2025msoaboundaries].
+#|   Contains National Statistics and Ordnance Survey data © Crown copyright and database right.
+#| fig-alt: "A London overview and a central London enlargement linked by two grey lines, with Westminster and the City of London labelled."
 #| echo: false
 
 # Adapted from Andre's q1_subQ_1.ipynb for the September 2026 snapshot.
@@ -223,16 +257,70 @@ msoa_info_map["listings_per_1k_dwellings"] = (
     1_000 * msoa_info_map["listing_count"] / msoa_info_map["all_properties"]
 )
 
-fig, ax = plt.subplots(figsize=(7.2, 4.8), layout="constrained")
-msoa_info_map.plot(
-    ax=ax, column="listings_per_1k_dwellings", cmap="OrRd", vmin=0,
-    linewidth=0, legend=True,
-    legend_kwds={"label": "Active listings per 1,000 dwellings", "shrink": 0.75},
+from matplotlib.cm import ScalarMappable
+from matplotlib.colors import Normalize
+from matplotlib.patches import ConnectionPatch, Rectangle
+
+rate = "listings_per_1k_dwellings"
+borough_shapes = msoa.dissolve(by="lad22cd").geometry
+focus_codes = borough_rates.nlargest(4, "active_per_1000")["GSS_CODE"]
+xmin, ymin, xmax, ymax = borough_shapes.loc[focus_codes].total_bounds
+padding = 800  # metres in British National Grid
+left, bottom = xmin - padding, ymin - padding
+right, top = xmax + padding, ymax + padding
+
+cmap = "OrRd"
+norm = Normalize(vmin=0, vmax=msoa_info_map[rate].max())
+fig, (overview_ax, zoom_ax) = plt.subplots(
+    ncols=2, figsize=(8.6, 4.6), layout="constrained",
+    gridspec_kw={"width_ratios": [1, 1.17]},
 )
-msoa[["lad22cd", "geometry"]].dissolve(by="lad22cd").boundary.plot(
-    ax=ax, color="#535C66", linewidth=0.45
+
+for ax, title in [
+    (overview_ax, "Greater London"),
+    (zoom_ax, "Central London detail"),
+]:
+    msoa_info_map.plot(
+        ax=ax, column=rate, cmap=cmap, norm=norm, linewidth=0,
+    )
+    borough_shapes.boundary.plot(ax=ax, color="#535C66", linewidth=0.5)
+    ax.set_title(title, loc="left", fontsize=12, pad=7)
+    ax.set_anchor("N")
+    ax.set_axis_off()
+
+overview_ax.add_patch(Rectangle(
+    (left, bottom), right - left, top - bottom,
+    fill=False, edgecolor="#535C66", linewidth=1.0, linestyle="--",
+))
+zoom_ax.set(xlim=(left, right), ylim=(bottom, top))
+
+for box_y, zoom_y in [(top, 1), (bottom, 0)]:
+    line = ConnectionPatch(
+        xyA=(right, box_y), coordsA="data", axesA=overview_ax,
+        xyB=(0, zoom_y), coordsB="axes fraction", axesB=zoom_ax,
+        color="#737b84", linewidth=0.75, alpha=0.78, clip_on=False,
+    )
+    line.set_in_layout(False)
+    fig.add_artist(line)
+
+for code, name, offset, alignment in [
+    ("E09000033", "Westminster", (-12, -17), "right"),
+    ("E09000001", "City of London", (5, 18), "right"),
+]:
+    point = borough_shapes.loc[code].representative_point()
+    zoom_ax.annotate(
+        name, xy=(point.x, point.y), xytext=offset,
+        textcoords="offset points", ha=alignment, va="center",
+        fontsize=9, color="#293642",
+        arrowprops={"arrowstyle": "-", "color": "#535C66", "lw": 0.65},
+        bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.9, "pad": 1.3},
+    )
+
+fig.colorbar(
+    ScalarMappable(norm=norm, cmap=cmap), ax=[overview_ax, zoom_ax],
+    orientation="horizontal", shrink=0.60, fraction=0.045, pad=0.05, panchor=False,
+    label="Active entire-home listings per 1,000 dwellings",
 )
-ax.set_axis_off()
 plt.show()
 ```
 
