@@ -1,0 +1,107 @@
+---
+title: "Q4. What are the likely pros and cons of the opposition’s proposal (for the Mayor, for residents, and for the city)?"
+references:
+  - id: ons2026stays
+    type: dataset
+    author:
+      - literal: "ONS"
+    title: "Average length of short-term let stay"
+    issued:
+      date-parts: [[2026]]
+    URL: https://www.ons.gov.uk/explore-local-statistics/indicators/average-length-of-short-term-let-stay
+  - id: govuk2016planning
+    type: webpage
+    author:
+      - literal: "UK Government"
+    title: "When is permission required?"
+    issued:
+      date-parts: [[2016]]
+    note: "Paragraph 110"
+    URL: https://www.gov.uk/guidance/when-is-permission-required
+  - id: q4gla2026
+    type: webpage
+    author:
+      - literal: "Greater London Authority"
+    title: "The Mayor’s budget"
+    issued:
+      date-parts: [[2026]]
+    URL: https://www.london.gov.uk/who-we-are/governance-and-spending/spending-money-wisely/mayors-budget
+  - id: mhclg2024premium
+    type: webpage
+    author:
+      - literal: "MHCLG"
+    title: "Guidance on the implementation of the council tax premiums on long-term empty homes and second homes"
+    issued:
+      date-parts: [[2024]]
+    note: "Updated 1 May 2026"
+    URL: https://www.gov.uk/government/publications/long-term-empty-homes-and-second-homes-council-tax-premiums-and-exceptions/guidance-on-the-implementation-of-the-council-tax-premiums-on-long-term-empty-homes-and-second-homes
+  - id: q4businessrates
+    type: webpage
+    author:
+      - literal: "GOV.UK"
+    title: "Business rates: Self-catering and holiday let accommodation"
+    URL: https://www.gov.uk/introduction-to-business-rates/self-catering-and-holiday-let-accommodation
+  - id: ons2026rents
+    type: dataset
+    author:
+      - literal: "ONS"
+    title: "Private rent price median and quartiles, England and Wales"
+    issued:
+      date-parts: [[2026]]
+    URL: https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/privaterentpricemedianandquartilesenglandandwales
+  - id: shabrina2022airbnb
+    type: article-journal
+    author:
+      - family: "Shabrina"
+        given: "Zahratu"
+      - family: "Arcaute"
+        given: "Elsa"
+      - family: "Batty"
+        given: "Michael"
+    title: "Airbnb and its potential impact on the London housing market"
+    container-title: "Urban Studies"
+    volume: "59"
+    issue: "1"
+    page: "197-221"
+    issued:
+      date-parts: [[2022]]
+    DOI: 10.1177/0042098020970865
+  - id: insideairbnb2026london
+    type: dataset
+    author:
+      - literal: "Inside Airbnb"
+    title: "London listings, September 2026"
+    issued:
+      date-parts: [[2026]]
+    URL: https://orca.casa.ucl.ac.uk/~jreades/data/20260917-London-listings.csv.gz
+  - id: q4register2026
+    type: webpage
+    author:
+      - literal: "GOV.UK"
+    title: "Letting out a self-catering holiday home in England: Rules and regulations"
+    issued:
+      date-parts: [[2026]]
+    URL: https://www.gov.uk/guidance/letting-out-a-self-catering-holiday-home-in-england-rules-and-regulations
+---
+
+The Mayor should first ask who would pay more and whether higher bills would encourage long-term letting.
+
+A register would show the Mayor where short lets cluster. Boroughs could identify operators by address and check frequently let homes first. Section 1’s central scenario assumes guests review 50% of stays. Using each borough’s average stay in 2025 [@ons2026stays], we estimate that 10,972 active entire-home listings exceeded 90 nights in the year to September 2026. Across three review rates, the figure ranges from 7,681 to 16,139. To establish a breach, boroughs must check actual nights let per calendar year and any planning permission [@govuk2016planning].
+
+However, defining ‘professional’ more broadly increases enforcement costs. Lowering the threshold from three active entire-home listings per account to two raises the caseload from 1,982 to 3,368 accounts (Section 2). Those 1,386 additional accounts cover 2,772 listings.
+
+Boroughs collect Council Tax and the Mayor sets the Greater London Authority’s share [@q4gla2026]. Since April 2025, boroughs have had discretion to charge up to 100% extra on qualifying second homes [@mhclg2024premium]. The premium excludes commercial lets paying business rates [@q4businessrates]. Extra revenue may fall short of enforcement costs.
+
+More long-term lets would give tenants greater choice. Fewer guests coming and going could improve neighbours’ privacy and sense of security. Where short lets continue, boroughs could contact registered operators about late-night noise or uncollected rubbish.
+
+Yet higher Council Tax may not persuade hosts to switch. We matched 9,512 of the 10,972 listings to September 2026 median rents by borough and bedroom count [@ons2026rents]. Estimated gross short-let revenue exceeded annual rent for 73.0% of matched listings. The median annual gap was £11,868 and the median premium 42.9%. The share and median gap were 76.8% and £21,051 in Westminster, and 80.4% and £17,460 in Camden.
+
+These estimates use advertised prices and exclude operating costs. Compare each home’s extra annual Council Tax with the difference in annual net returns from short and long lets. Hosts may keep letting short term if the difference covers the tax. Residents who occasionally let their homes could lose income if classed as professionals.
+
+Long-term tenancies could ease local housing pressure [@shabrina2022airbnb]. Of London’s 33,402 entire-home listings reviewed in the year to September 2026, 11,458 (34.3%) were in Westminster, the City of London, Kensington and Chelsea, and Camden [@insideairbnb2026london]. Westminster alone accounted for 5,338 (16.0%).
+
+Nearby hotels could gain bookings and handle arrivals on site. But local shops and restaurants could lose customers if peak-season accommodation shortages send visitors elsewhere. Shorter or cancelled trips could reduce spending citywide. Several listings may represent one home. Counts alone cannot predict changes in housing supply or visitor spending.
+
+Use England’s national register, expected in March 2027, to avoid duplication [@q4register2026]. Ask boroughs charging the premium which operators paid more, how many registered homes returned to long-term use and how much they spent on enforcement. Extend the premium only if it reaches commercial operators and the housing gains justify the cost.
+
+# References
