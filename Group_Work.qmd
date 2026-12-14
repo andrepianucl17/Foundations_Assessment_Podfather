@@ -57,189 +57,6 @@ jupyter:
     display_name: Python 3 (ipykernel)
     language: python
     name: python3
-references:
-- author:
-  - family: Shabrina
-    given: Zahratu
-  - family: Arcaute
-    given: Elsa
-  - family: Batty
-    given: Michael
-  container-title: Urban Studies
-  doi: 10.1177/0042098020970865
-  id: shabrina2022airbnb
-  issue: 1
-  issued: 2022
-  page: 197-221
-  title: Airbnb and its potential impact on the london housing market
-  type: article-journal
-  volume: 59
-- author:
-  - family: Quattrone
-    given: Giovanni
-  - family: Proserpio
-    given: Davide
-  - family: Quercia
-    given: Daniele
-  - family: Capra
-    given: Licia
-  - family: Musolesi
-    given: Mirco
-  container-title: Proceedings of the 25th international world wide web
-    conference
-  doi: 10.1145/2872427.2874815
-  id: quattrone2016benefits
-  issued: 2016
-  page: 1385-1394
-  title: Who benefits from the "sharing" economy of airbnb?
-  type: paper-conference
-- author:
-  - family: Prentice
-    given: Catherine
-  - family: Pawlicz
-    given: Adam
-  container-title: International Journal of Contemporary Hospitality
-    Management
-  doi: 10.1108/IJCHM-10-2022-1207
-  id: prentice2024quality
-  issue: 3
-  issued: 2024
-  page: 812-832
-  title: Addressing data quality in airbnb research
-  type: article-journal
-  volume: 36
-- author:
-  - family: Wachsmuth
-    given: David
-  - family: Weisler
-    given: Alexander
-  container-title: "Environment and Planning A: Economy and Space"
-  doi: 10.1177/0308518X18778038
-  id: wachsmuth2018rentgap
-  issue: 6
-  issued: 2018
-  page: 1147-1170
-  title: "Airbnb and the rent gap: Gentrification through the sharing
-    economy"
-  title-short: Airbnb and the rent gap
-  type: article-journal
-  volume: 50
-- author:
-  - literal: UK Government
-  id: govuk2016planning
-  issued: 2016
-  note: Planning Practice Guidance, paragraph 110; accessed 6 December
-    2026
-  title: When is permission required?
-  url: "https://www.gov.uk/guidance/when-is-permission-required"
-- author:
-  - literal: Office for National Statistics
-  id: ons2026stays
-  issued: 2026
-  note: London borough observations for January to December 2025.
-    Accessed 6 December 2026
-  title: Average length of short-term let stay
-  url: "https://www.ons.gov.uk/explore-local-statistics/indicators/average-length-of-short-term-let-stay"
-- author:
-  - family: Travers
-    given: Tony
-  - family: Sims
-    given: Sam
-  - family: Bosetti
-    given: Nicolas
-  id: travers2016housing
-  issued: 2016
-  publisher: Centre for London
-  title: Housing and inequality in london
-  type: report
-  url: "https://centreforlondon.org/publication/housing-and-inequality-in-london/"
-- author:
-  - family: Bivens
-    given: Josh
-  id: bivens2019airbnb
-  issued: 2019
-  publisher: Economic Policy Institute
-  title: The economic costs and benefits of Airbnb
-  type: report
-  url: "https://www.epi.org/publication/the-economic-costs-and-benefits-of-airbnb-no-reason-for-local-policymakers-to-let-airbnb-bypass-tax-or-regulatory-obligations/"
-- author:
-  - family: Wachsmuth
-    given: David
-  - family: Chaney
-    given: David
-  - family: Kerrigan
-    given: Danielle
-  - family: Shillolo
-    given: Andrea
-  - family: Basalaev-Binder
-    given: Robin
-  id: wachsmuth2018nyc
-  issued: 2018
-  publisher: Urban Politics; Governance Research Group, McGill
-    University
-  title: The high cost of short-term rentals in new york city
-  type: report
-  url: "https://www.mcgill.ca/newsroom/channels/news/high-cost-short-term-rentals-new-york-city-284310"
-- author:
-  - literal: Inside Airbnb
-  id: insideairbnb2026london
-  issued: 2026
-  note: File labelled 20260917, with records scraped 18--23 September
-    2026
-  title: London listings snapshot, september 2026
-  url: "https://orca.casa.ucl.ac.uk/\\~jreades/data/20260917-London-listings.csv.gz"
-- author:
-  - literal: Ministry of Housing, Communities and Local Government
-  id: mhclg2026stock
-  issued: 2026
-  note: Unrounded provisional estimates as at 31 March 2025
-  title: "Table 125: Dwelling stock estimates by local authority
-    district"
-  title-short: Table 125
-  url: "https://assets.publishing.service.gov.uk/media/6a0dcbf65c3c79da61662e39/LiveTable125.ods"
-- author:
-  - literal: Office for National Statistics
-  id: ons2026rents
-  issued: 2026
-  note: September 2026 observations
-  title: Private rent price median and quartiles, england and wales
-  url: "https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/privaterentpricemedianandquartilesenglandandwales"
-- author:
-  - family: Cosh
-    given: Georgie
-  genre: Housing Research Note
-  id: gla2020shortlets
-  issued: 2020
-  number: 2020/04
-  publisher: Greater London Authority
-  title: Short-term and holiday letting in london
-  type: report
-  url: "https://www.london.gov.uk/sites/default/files/housing_research_note_4-\\_short-term_and_holiday_letting_in_london.pdf"
-- author:
-  - literal: HM Revenue & Customs
-  id: hmrc2026ctsop
-  issued: 2026
-  note: Table CTSOP1.1, property stock as at 31 March 2026
-  title: "Council tax: Stock of properties, 2026"
-  title-short: Council tax
-  url: "https://www.gov.uk/government/statistics/council-tax-stock-of-properties-2026"
-- author:
-  - family: Holden
-    given: Conor
-  id: holden2026cleaning
-  issued: 2026
-  title: Cleaning london Inside Airbnb listings for eight snapshots,
-    2019--2026
-  url: "https://github.com/andrepianucl17/Foundations_Assessment_Podfather/blob/2fe1e0eefc60e3986bea1b1637a3b63870eac2ee/data_prep/cleaning.ipynb"
-- author:
-  - literal: Greater London Authority
-  id: gla2025msoaboundaries
-  issued: 2025
-  note: MSOA boundaries grouped by London borough
-  title: "Statistical GIS boundary files for london: 2021 MSOA
-    boundaries"
-  title-short: Statistical GIS boundary files for london
-  url: "https://data.london.gov.uk/dataset/statistical-gis-boundary-files-for-london-20od9"
 ---
 
 ## Declaration of Authorship {.unnumbered .unlisted}
@@ -1065,6 +882,27 @@ columns = [
     "dwellings_2025", "entire_per_1000", "active_per_1000",
 ]
 borough_rates.nlargest(10, "active_per_1000")[columns].round(2).reset_index(drop=True)
+
+#create inline variables to be used in the text (AI Declaration: Conor was using ChatGPT to understand how inline variables work in qmd's text and how they linked. He  provided his working qmd file and asked how inline variables would be input but forgot to specify that learning mode should be on so ChatGPT input various possibly helpful inline variables into the qmd. This was not the intention as the intention was to learn. It is deeply unfortunate that this happened and then seeing the code was a major influence as the formulas were now very apparent. Variable names were changed and the code was moved to where it was relevant instead which helped with understanding and learning but again very unfortante and a misuse of AI on Conor's part (I'm sorry shouldn't have happened feel horrible for my team.))
+top4 = borough_rates.nlargest(4, "active_per_1000")
+
+inline_active = f"{len(active_2026):,}"
+
+inline_london_rate = f"{london_active_rate:.2f}"
+
+inline_active_homes_shr = f"{len(active_2026) / london_dwellings:.1%}"
+
+inline_t4_lst_shr = f"{top4['active_entire_listings'].sum() / len(active_2026):.0%}"
+
+inline_top4_stock_share = f"{top4['dwellings_2025'].sum() / london_dwellings:.0%}"
+
+
+westminster = borough_rates.set_index("borough").loc["Westminster", "active_per_1000"]
+
+inline_wm_rate = f"{westminster:.0f}"
+
+inline_wm_multiple = f"{westminster / london_active_rate:.1f}"
+
 ```
 
 ```{python}
@@ -1144,6 +982,13 @@ history = (
 )
 dates = pd.to_datetime(history["snapshot_date"])
 counts = history["active_listings"]
+
+#inline variable making
+inline_hist_2019 = (f"{counts.iloc[0]:,}")
+
+inline_hist_2025 = (f"{counts.iloc[6]:,}")
+
+inline_hist_2026 = (f"{counts.iloc[7]:,}")
 ```
 
 ```{python}
@@ -1193,6 +1038,15 @@ def estimate_nights(review_rate):
     return ((reviews / review_rate) * stay).clip(upper=255)
 
 q1_occupancy["central_nights"] = estimate_nights(0.50)
+
+#Relevant inline variables for the text
+inline_over90 = f"{q1_occupancy['central_nights'].gt(90).sum():,}"
+
+inline_active_homes_shr = f"{q1_occupancy['central_nights'].gt(90).mean():.0%}"
+
+inline_over90_low = f"{estimate_nights(0.72).gt(90).sum():,}"
+
+inline_over90_high = f"{estimate_nights(0.305).gt(90).sum():,}"
 ```
 
 ```{python}
@@ -1281,6 +1135,22 @@ gap_cap_255 = (
     - 12 * rent_matches["median_monthly_gbp"]
 )
 print(f"Median difference with a 255-night cap: £{gap_cap_255.median():,.0f}")
+
+#create inline variables that we need for the text
+inline_matched = f"{len(rent_matches):,}"
+
+inline_positive = f"{gap.gt(0).mean():.1%}"
+
+inline_gap_median = f"£{gap.median():,.0f}"
+
+inline_premium = f"{rent_matches['revenue_premium'].median():.1%}"
+
+gap_by_borough = rent_matches.groupby("neighbourhood_cleansed")["gross_revenue_difference"].median()
+
+inline_wm_gap = f"£{gap_by_borough['Westminster']:,.0f}"
+
+inline_cam_gap = f"£{gap_by_borough['Camden']:,.0f}"
+
 ```
 
 ```{python}
@@ -1369,6 +1239,16 @@ print(f"In 2026, there are {three_plus_listings_hosts_count} of {host_stats.shap
 # Count the hosts with four or more listings
 four_plus_listings_hosts_count = (host_stats['listing_count'] >= 4).sum()
 print(f"In 2026, there are {four_plus_listings_hosts_count} of {host_stats.shape[0]} hosts with 4 or more listing.")
+
+#Create inline variables for text
+inline_single_host_share = f"{single_listing_host_count / host_stats.shape[0]:.0%}"
+
+inline_2plus = f"{two_plus_listings_hosts_count:,}"
+
+inline_tier3_host_share = f"{three_plus_listings_hosts_count / host_stats.shape[0]:.0%}"
+
+inline_tier3_share = f"{host_stats[host_stats['listing_count'] >= 3]['listing_count'].sum() / df.shape[0]:.0%}"
+
 ```
 
 ```{python}
@@ -1387,6 +1267,9 @@ bin_counts['listings_share_%'] = round(bin_counts['listing_count'] / (bin_counts
 bin_counts['hosts_share_%'] = round(bin_counts['host_count'] / (bin_counts['host_count'].sum()) * 100, 2)
 
 print(bin_counts)
+
+#inline variable
+inline_mega_hosts = f"{bin_counts[bin_counts['bin'] == '20+']['host_count'].iloc[0]:,}"
 ```
 
 ```{python}
@@ -1431,6 +1314,17 @@ historical_bin_counts['listings_share_change'] = ((historical_bin_counts['listin
 historical_bin_counts['hosts_share_change'] = ((historical_bin_counts['hosts_share_%'] - first_year['hosts_share_%']))
 
 historical_bin_counts
+
+#Inline variable for the text
+shares = historical_bin_counts.set_index(['snapshot_year', 'bin'])['listings_share_%']
+
+inline_single_2019 = f"{shares[('2019', 'Single')]:.0f}%"
+
+inline_single_2026 = f"{shares[('2026', 'Single')]:.0f}%"
+
+inline_mega_2019 = f"{shares[('2019', '20+')]:.0f}%"
+
+inline_mega_2026 = f"{shares[('2026', '20+')]:.0f}%"
 ```
 
 ```{python}
@@ -1461,6 +1355,15 @@ professional_hosts = df[(df['availability_365'] > 120) | (df['host_id'].isin(two
 professional_hosts = pd.Series(professional_hosts).rename("host_id")
 
 print(f"There are {len(professional_hosts)} professional hosts in London as of September 2026. These hosts have a total of {professional_listings.shape[0]} listings.")
+
+#Inline variables
+inline_tier23_listings = df[df['host_id'].isin(two_plus_listings_hosts)].shape[0]
+
+inline_2plus_listings = f"{inline_tier23_listings:,}"
+
+inline_tier23_homes_share = f"{inline_tier23_listings / london_dwellings:.1%}"
+
+inline_max_homes_share = f"{professional_listings.shape[0] / london_dwellings:.1%}"
 ```
 
 ```{python}
@@ -1499,98 +1402,6 @@ for i in [1, 2, 3]:
 ```
 
 ```{python}
-
-def fmt(x):
-    return f"{x:,.0f}"
-
-```
-
-```{python}
-#| output: false
-
-def fmt(x):
-    return f"{x:,.0f}"
-
-top4 = borough_rates.nlargest(4, "active_per_1000")
-t_top4_listing_share = f"{top4['active_entire_listings'].sum() / borough_rates['active_entire_listings'].sum():.0%}"
-t_top4_stock_share = f"{top4['dwellings_2025'].sum() / london_dwellings:.0%}"
-t_top4_names = ", ".join(top4["borough"].iloc[:-1]) + ", and " + top4["borough"].iloc[-1]
-t_top4_count = fmt(top4["active_entire_listings"].sum())
-t_top4_share_1dp = f"{top4['active_entire_listings'].sum() / borough_rates['active_entire_listings'].sum():.1%}"
-t_entire, t_active = fmt(len(entire)), fmt(len(active))
-t_london_rate = f"{london_active_rate:.2f}"
-by_name = borough_rates.set_index("borough")
-t_wm_active = fmt(by_name.loc["Westminster", "active_entire_listings"])
-t_wm_share = f"{by_name.loc['Westminster', 'active_entire_listings'] / borough_rates['active_entire_listings'].sum():.1%}"
-t_wm_rate = fmt(by_name.loc["Westminster", "active_per_1000"])
-t_city_rate = fmt(by_name.loc["City of London", "active_per_1000"])
-t_wm_multiple = f"{by_name.loc['Westminster', 'active_per_1000'] / london_active_rate:.1f}"
-```
-
-```{python}
-#| output: false
-
-t_hist_2019, t_hist_2021, t_hist_2025, t_hist_2026 = (fmt(counts.iloc[i]) for i in (0, 2, 6, 7))
-```
-
-```{python}
-#| output: false
-n_over90 = int(estimate_nights(0.50).gt(90).sum())
-t_over90 = fmt(n_over90)
-t_over90_low, t_over90_high = fmt(estimate_nights(0.72).gt(90).sum()), fmt(estimate_nights(0.305).gt(90).sum())
-t_over90_share = f"{n_over90 / len(q1_occupancy):.0%}"
-```
-
-```{python}
-#| output: false
-
-t_matched = fmt(len(rent_matches)); t_matched_pct = f"{len(rent_matches) / len(higher_use):.1%}"
-t_gap_median = f"£{gap.median():,.0f}"; t_premium = f"{rent_matches['revenue_premium'].median():.1%}"
-t_positive = f"{gap.gt(0).mean():.1%}"
-_b = rent_matches.groupby("neighbourhood_cleansed", observed=True)["gross_revenue_difference"]
-t_wm_pos, t_wm_gap = f"{_b.apply(lambda s: s.gt(0).mean())['Westminster']:.1%}", f"£{_b.median()['Westminster']:,.0f}"
-t_cam_pos, t_cam_gap = f"{_b.apply(lambda s: s.gt(0).mean())['Camden']:.1%}", f"£{_b.median()['Camden']:,.0f}"
-```
-
-```{python}
-#| output: false
-n_hosts = len(host_stats)
-n_single = int((host_stats["listing_count"] == 1).sum())
-t_hosts, t_single = fmt(n_hosts), fmt(n_single)
-t_single_host_share = f"{n_single / n_hosts:.0%}"
-t_multi_listing_share = f"{host_stats.loc[host_stats['listing_count'] >= 2, 'listing_count'].sum() / host_stats['listing_count'].sum():.0%}"
-t_2plus, t_3plus = fmt((host_stats["listing_count"] >= 2).sum()), fmt((host_stats["listing_count"] >= 3).sum())
-t_extra_accounts = fmt((host_stats["listing_count"] == 2).sum())
-t_extra_listings = fmt(host_stats.loc[host_stats["listing_count"] == 2, "listing_count"].sum())
-_mega = bin_counts.set_index("bin").loc["20+"]
-t_mega_hosts, t_mega_listings, t_mega_share = fmt(_mega["host_count"]), fmt(_mega["listing_count"]), f"{_mega['listings_share_%']:.1f}%"
-```
-
-```{python}
-#| output: false
-multi_ids = host_stats.loc[host_stats["listing_count"] >= 2, "host_id"]
-three_ids = host_stats.loc[host_stats["listing_count"] >= 3, "host_id"]
-busy_single = df.loc[df["host_id"].isin(host_stats.loc[host_stats["listing_count"] == 1, "host_id"])
-                     & (df["availability_365"] > 120), "host_id"]
-n_2plus_listings = int(df["host_id"].isin(multi_ids).sum())
-broad_ids = pd.concat([multi_ids, busy_single]).drop_duplicates()
-t_2plus_listings = fmt(n_2plus_listings)
-t_broad_hosts = fmt(broad_ids.nunique())
-t_active_homes_share = f"{len(df) / london_dwellings:.1%}"
-t_max_homes_share = f"{df['host_id'].isin(broad_ids).sum() / london_dwellings:.1%}"
-_share = historical_bin_counts.pivot(index="snapshot_year", columns="bin", values="listings_share_%")
-t_single_2019, t_single_2026 = f"{_share.loc['2019', 'Single']:.0f}%", f"{_share.loc['2026', 'Single']:.0f}%"
-t_mega_2019, t_mega_2026 = f"{_share.loc['2019', '20+']:.0f}%", f"{_share.loc['2026', '20+']:.0f}%"
-_caught = q1_occupancy[q1_occupancy["host_id"].isin(multi_ids)]
-t_br_share = f"{(_caught['availability_365'].ge(140) & _caught['central_nights'].ge(70)).mean():.0%}"
-_stay = rent_matches[["mean_stay_nights"]].assign(m=rent_matches["minimum_nights"].astype(float)).max(axis=1)
-_n365 = ((rent_matches["number_of_reviews_ltm"] / 0.50) * _stay).clip(upper=365)
-_gap365 = _n365 * rent_matches["nightly_price"] - rent_matches["annual_rent"]
-t_cap_diff = f"£{_gap365.median() - gap.median():,.0f}"   # how much higher the median gap is with a 365-night cap
-t_stay_min, t_stay_max = f"{stay_by_area['mean_stay_nights'].min():.1f}", f"{stay_by_area['mean_stay_nights'].max():.1f}"
-```
-
-```{python}
 #| output: false
 #Identify availability cutoff for tiers
 availability_cutoff = 120
@@ -1618,16 +1429,6 @@ tier_stats = pd.DataFrame(rows).set_index('tier')
 tier_stats['hosts_share'] = tier_stats['hosts'] / tier_stats['hosts'].sum()
 tier_stats['listings_share'] = tier_stats['listings'] / len(df)
 tier_stats['homes_share'] = tier_stats['listings'] / london_dwellings
-
-#Useful numbers for inline writing
-t_tier0_hosts = fmt(tier_stats.loc['Tier 0', 'hosts'])
-t_tier1_hosts = fmt(tier_stats.loc['Tier 1', 'hosts'])
-t_tier2_hosts = fmt(tier_stats.loc['Tier 2', 'hosts'])
-t_tier3_hosts = fmt(tier_stats.loc['Tier 3', 'hosts'])
-t_tier3_listings = fmt(tier_stats.loc['Tier 3', 'listings'])
-t_tier3_share = f"{tier_stats.loc['Tier 3', 'listings_share']:.0%}"
-t_tier3_host_share = f"{tier_stats.loc['Tier 3', 'hosts_share']:.0%}"
-t_tier23_homes_share = f"{tier_stats.loc[['Tier 2', 'Tier 3'], 'homes_share'].sum():.1%}"
 ```
 
 ## Executive Summary
@@ -1646,9 +1447,9 @@ Here we take "out of control" to mean whole homes that are let so often that the
 
 ## Finding 1. Airbnb activity most notable within London's centre
 
-Active listings in London (September 2026) totalled `{python} t_active`. This translates to an average rate of `{python} t_london_rate` listings for every 1,000 homes in London [@insideairbnb2026london; @mhclg2026stock]. Of the total housing stock that accounts for only `{python} t_active_homes_share`. That means that, for most of London, Airbnb is not out of control.
+Active listings in London (September 2026) totalled `{python} inline_active`. This translates to an average rate of `{python} inline_london_rate` listings for every 1,000 homes in London [@insideairbnb2026london; @mhclg2026stock]. Of the total housing stock that accounts for only `{python} inline_active_homes_shr`. That means that, for most of London, Airbnb is not out of control.
 
-The centre of London is different, however. `{python} t_top4_names` hold `{python} t_top4_listing_share` of active listings but only `{python} t_top4_stock_share` of homes (@fig-q1-active-rate-map). We can see that Westminster has `{python} t_wm_rate` listings per 1,000 homes, which is `{python} t_wm_multiple` times the overall London rate.
+The centre of London is different, however. The City of London, Westminster, Kensington and Chelsea, and Camden hold `{python} inline_t4_lst_shr` of active listings but only `{python} inline_top4_stock_share` of homes (@fig-q1-active-rate-map). We can see that Westminster has `{python} inline_wm_rate` listings per 1,000 homes, which is `{python} inline_wm_multiple` times the overall London rate.
 
 ```{python}
 #| label: fig-q1-active-rate-map
@@ -1724,7 +1525,7 @@ fig.colorbar(
 plt.show()
 ```
 
-We can also see that, since 2019, the number of active listings has not risen by a large margin. In 2019, right before COVID, there were  `{python} t_hist_2019` active listings, compared to `{python} t_hist_2025` in 2025 and `{python} t_hist_2026` in 2026. This showcases only a slight increase from the pre-COVID levels. Since 2021, listing counts have rebounded back to just above pre-COVID levels.
+We can also see that, since 2019, the number of active listings has not risen by a large margin. In 2019, right before COVID, there were  `{python} inline_hist_2019` active listings, compared to `{python} inline_hist_2025` in 2025 and `{python} inline_hist_2026` in 2026. This showcases only a slight increase from the pre-COVID levels. Since 2021, listing counts have rebounded back to just above pre-COVID levels.
 
 This means that pressure is local, so a citywide tax would disproportionately affect areas where Airbnb poses little problem. As such, we suggests linking policy to professionalism. 
 
@@ -1757,7 +1558,7 @@ plt.show()
 
 ## Finding 2. Incentive to short let exists and 1/3 listings possibly break the 90-day rule
 
-In London, a home is allowed to be let short-term for up to 90 nights a year without planning permission [@govuk2016planning]. We estimate that `{python} t_over90` of a total `{python} t_active` active listings (`{python} t_over90_share`) went over that limit. When testing other possible formulations found in literature, this gives `{python} t_over90_low` to `{python} t_over90_high` estimated lisitngs, with Westminister having the highest share [@insideairbnb_assumptions; @garcialopez2020] (@tbl-q1-90-nights) (@fig-q1-over90-map). 
+In London, a home is allowed to be let short-term for up to 90 nights a year without planning permission [@govuk2016planning]. We estimate that `{python} inline_over90` of a total `{python} inline_active` active listings (`{python} inline_active_homes_shr`) went over that limit. When testing other possible formulations found in literature, this gives `{python} inline_over90_low` to `{python} inline_over90_high` estimated lisitngs, with Westminister having the highest share [@insideairbnb_assumptions; @garcialopez2020] (@tbl-q1-90-nights) (@fig-q1-over90-map). 
 
 ```{python}
 #| label: tbl-q1-90-nights
@@ -1809,7 +1610,7 @@ illegal_listings_map.plot(
 ax.set_axis_off()   
 ```
 
-The reasons for this discrepency across space is money. Of all 2026 listings, `{python} t_matched` were matched to similar homes in the same London boroughs. This allowed us to compare short-term letting income to the median long-term tenancy rent in each borough [@ons2026rents]. Our results show that, throughout London, `{python} t_positive` of short-term lets earned more than had they been rented to a tenant. This resulted in a median `{python} t_gap_median` a year difference, or `{python} t_premium` more than a long-term let. Once again we note that the rent gap is widest in the city centre. In Westminsiter it is `{python} t_wm_gap`, and in Camden it is `{python} t_cam_gap`. This can be visualized to show how extra income from short-term lets is centralized in London's historically wealthy districts and provides incentives for homes to convert from long-term renting to short-term letting [@wachsmuth2018rentgap] (@fig-q1-rent-gap-map).
+The reasons for this discrepency across space is money. Of all 2026 listings, `{python} inline_matched` were matched to similar homes in the same London boroughs. This allowed us to compare short-term letting income to the median long-term tenancy rent in each borough [@ons2026rents]. Our results show that, throughout London, `{python} inline_positive` of short-term lets earned more than had they been rented to a tenant. This resulted in a median `{python} inline_gap_median` a year difference, or `{python} inline_premium` more than a long-term let. Once again we note that the rent gap is widest in the city centre. In Westminsiter it is `{python} inline_wm_gap`, and in Camden it is `{python} inline_cam_gap`. This can be visualized to show how extra income from short-term lets is centralized in London's historically wealthy districts and provides incentives for homes to convert from long-term renting to short-term letting [@wachsmuth2018rentgap] (@fig-q1-rent-gap-map).
 
 Ultimately, we are unable to determine, from accessible data, whether properties have access to planning permissions to exceed the 90-day rule, but we can note that of those who do they are rewarded financially. 
 
@@ -1851,7 +1652,7 @@ plt.show()
 
 ## Finding 3. A small group of professional hosts runs most listings
 
-The opposition's proposal targets "professional landlords", but this category is not clearly defined and changes in this definition would change the entire scope of their taxation scheme. In addition, a binary of professional vs non-professional obfuscates the relative impact that some hosts (like the `{python} t_mega_hosts` accounts running 20 or more) have on the housing market in London compared to other hosts. 
+The opposition's proposal targets "professional landlords", but this category is not clearly defined and changes in this definition would change the entire scope of their taxation scheme. In addition, a binary of professional vs non-professional obfuscates the relative impact that some hosts (like the `{python} inline_mega_hosts` accounts running 20 or more) have on the housing market in London compared to other hosts. 
 
 These binaries are important because whoever draws that line decides who gets affected by the oppositions proposal and who doesnt [@dignazio2020, ch. 4]. A single binary also invites attempts at gaming the system where hosts will attempt to split listings across multiple people or accounts to not fall subject to the oppositions proposal. We therefore propose a tiered system of professionalism similar to the systems of Greece and Italy, which both treat hosts letting three or more homes in the short-term as buisnesses instead [@aade2024str; @piemonte2026locazioni]. 
 
@@ -1880,9 +1681,9 @@ for tier in ['Tier 0', 'Tier 1', 'Tier 2', 'Tier 3']:
 Markdown("\n".join(rows))
 ```
 
-Tier 3 forms `{python} t_tier3_host_share` of all hosts but actually runs `{python} t_tier3_share` of all listings in London (@tbl-q2-tiers). If we assume that the opposition's proposal assumes professionals are those that would fit the Social Mobility advisor's profile, then this would affect Tiers 2 and 3 which account for `{python} t_2plus` hosts and `{python} t_2plus_listings` listings. That totals `{python} t_tier23_homes_share` of London's homes. If we add in Tier 1 to this, it actually only raises this share to `{python} t_max_homes_share`.
+Tier 3 forms `{python} inline_tier3_host_share` of all hosts but actually runs `{python} inline_tier3_share` of all listings in London (@tbl-q2-tiers). If we assume that the opposition's proposal assumes professionals are those that would fit the Social Mobility advisor's profile, then this would affect Tiers 2 and 3 which account for `{python} inline_2plus` hosts and `{python} inline_2plus_listings` listings. That totals `{python} inline_tier23_homes_share` of London's homes. If we add in Tier 1 to this, it actually only raises this share to `{python} inline_max_homes_share`.
 
-The trend of Airbnb in London is towards businesses. From 2019 the share of listings operated by single listing hosts (Tier 1 and 2) has falled from `{python} t_single_2019` to `{python} t_single_2026` in 2026. Hosts with 20 or more listings, termed "mega hosts", have increased their share of listings from `{python} t_mega_2019` to `{python} t_mega_2026` (@fig-q2-portfolio-share), following the trend of other European cities [@kirchner2024]. Tiers 1-3 also show clustering in the same central neighbourhoods as previously noted in Section 1 (@fig-q2-professional-map). 
+The trend of Airbnb in London is towards businesses. From 2019 the share of listings operated by single listing hosts (Tier 1 and 2) has falled from `{python} inline_single_2019` to `{python} inline_single_2026` in 2026. Hosts with 20 or more listings, termed "mega hosts", have increased their share of listings from `{python} inline_mega_2019` to `{python} inline_mega_2026` (@fig-q2-portfolio-share), following the trend of other European cities [@kirchner2024]. Tiers 1-3 also show clustering in the same central neighbourhoods as previously noted in Section 1 (@fig-q2-professional-map). 
 
 ```{python}
 #| label: fig-q2-portfolio-share
@@ -1998,7 +1799,7 @@ Use England’s national register, expected in March 2027, to avoid duplication 
 
 In order to reframe this scandal, it must first be framed around "social mobility". This term is a political one and can mean various different things. For the hosts that own homes, Airbnb income could be a way to help with living costs as Airbnb themselves say that a third of UK hosts use the income to combat rising cost of living [@Abnbsurvey]. This finding can be seen as unreliable though, as Airbnb have been nown to shape it's data to form favorable narratives for iteslf in the past [@cox2016]. On the contrary, low income Londoners increasingly depend on private renting and houses removed from the long-term rental market present a negative exertality of the business. It should also be noted that housing that is secure is the basis for other kinds of social mobility to occur [@smc2026], so this reframing of the scandal only works if the Mayor's office puts renters first and forefront. 
 
-London, thus, has two Airbnbs: `{python} t_single_host_share` of hosts let out only a single listing, possibly to help out with living costs, whie a professional minority of hosts runs most listings and takes homes away from prospective long-term renters. In Berlin, for example, rules that were aimed at commercial listings were able to return homes to the rental market, whereas rules that hit occasional hosts renting our their house while on holidy for example, did not [@duso2024].
+London, thus, has two Airbnbs: `{python} inline_single_host_share` of hosts let out only a single listing, possibly to help out with living costs, whie a professional minority of hosts runs most listings and takes homes away from prospective long-term renters. In Berlin, for example, rules that were aimed at commercial listings were able to return homes to the rental market, whereas rules that hit occasional hosts renting our their house while on holidy for example, did not [@duso2024].
 
 This means that the Mayor can still adopt the oppositions goal of reining in Airbnb in London without using it's specific policy, showcasing awareness but not fragility. To do so the Mayor can consider backing the national short-let register rather than building a London-specific one [@q4register2026]. This could then be used to find lisitings that exceed the 90-day rule. Moreover, the Mayor can instead make the case for charging by tier of professionalism. Lastly, the Mayor can also match short-let data with council tenancy records to catch cases like that of the Social Mobility advisor's where tenancy fraud is committed. 
 
