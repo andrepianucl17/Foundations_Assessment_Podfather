@@ -1225,16 +1225,18 @@ def estimate_nights(review_rate):
 
   """
 
-    reviews = q1_occupancy["number_of_reviews_ltm"]
 
-    stay = q1_occupancy[["mean_stay_nights"]].assign(
-        minimum_nights=q1_occupancy["minimum_nights"].astype(float)
-    ).max(axis=1)
+  reviews = q1_occupancy["number_of_reviews_ltm"]
 
-    return ((reviews / review_rate) * stay).clip(upper=255)
+  stay = q1_occupancy[["mean_stay_nights"]].assign(
+      minimum_nights=q1_occupancy["minimum_nights"].astype(float)
+  ).max(axis=1)
+
+  return ((reviews / review_rate) * stay).clip(upper=255)
 
 # Calculate the estimated nights booked 
 q1_occupancy["central_nights"] = estimate_nights(0.50)
+
 ```
 
 ```{python}
