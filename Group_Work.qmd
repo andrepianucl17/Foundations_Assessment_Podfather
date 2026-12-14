@@ -468,7 +468,6 @@ cols = cols + extra_cols
 
 print (len(cols))
 ```
-#### How has Airbnb activity changed over time?
 
 ```{python}
 #| output: false
@@ -1505,7 +1504,11 @@ tier_stats['homes_share'] = tier_stats['listings'] / london_dwellings
 
 The advisor for Social Mobility and his scandal showcases two separate problems. First, letting a council home on Airbnb is tenancy fraud, which is a criminal offense [@pfsa2013]. This needs enforcement, if this was not a council house though, letting two private homes is legal within limits and thus raises the real question of whether Airbnb is out of control in London.
 
-Here we take "out of control" to mean whole homes that are let so often that they are unable to be rented long term to tenants, and that rules like the 90-day limit are unable to be enforced. In Sections 1 and 2 we answer the question of the scale of Airbnb activity in London. In Section 3 we investigate which hosts are most responsible for Airbnb activity in London. Section 4 showcases how the opposition's proposal would affect different relevant stakeholders. Finally Section 5 explains how this story of Airbnb in London can be reframed more positively for The Mayor of London.
+When defining 'out of control' we took a couple approaches:
+  1. Scale: Are Airbnb listings taking up a significant chunk of the housing stock in London?
+  2. Legality: Are Airbnb hosts abiding by the 90-day limit on letting?
+
+In our analysis, we only use listings that are whole homes which are let so often that they are unable to be rented long term to tenants. In Sections 1 and 2 we answer the question of the scale and legality of Airbnb activity in London. In Section 3 we investigate which hosts are most responsible for Airbnb activity in London. Section 4 showcases how the opposition's proposal would affect different relevant stakeholders. Finally Section 5 explains how this story of Airbnb in London can be reframed more positively for The Mayor of London.
 
 ## Assumptions made in this brief
 
@@ -1513,9 +1516,9 @@ Here we take "out of control" to mean whole homes that are let so often that the
 
 ## Finding 1. Airbnb activity most notable within London's centre
 
-Active listings in London (September 2026) totalled `{python} inline_active`. This translates to an average rate of `{python} inline_london_rate` listings for every 1,000 homes in London [@insideairbnb2026london; @mhclg2026stock]. Of the total housing stock that accounts for only `{python} inline_active_homes_shr`. That means that, for most of London, Airbnb is not out of control.
+In September of 2026, active listings in London totalled `{python} inline_active`. This translates to an average rate of `{python} inline_london_rate` listings for every 1,000 homes in London [@insideairbnb2026london; @mhclg2026stock]. That accounts for only `{python} inline_active_homes_shr` of the total housing stock . That means that, on average, Airbnb is not necessarily out of control from a scale perspective.
 
-The centre of London is different, however. The City of London, Westminster, Kensington and Chelsea, and Camden hold `{python} inline_t4_lst_shr` of active listings but only `{python} inline_top4_stock_share` of homes (@fig-q1-active-rate-map). We can see that Westminster has `{python} inline_wm_rate` listings per 1,000 homes, which is `{python} inline_wm_multiple` times the overall London rate.
+The centre of London is different, however. The City of London, Westminster, Kensington and Chelsea, and Camden hold `{python} inline_t4_lst_shr` of active listings but only `{python} inline_top4_stock_share` of total homes in the city (@fig-q1-active-rate-map). We can see that Westminster has `{python} inline_wm_rate` listings per 1,000 homes, which is `{python} inline_wm_multiple` times the overall London rate. Furthermore, some MSOAs approach or even exceed 100 listings per 1000 dwellings. That's more than 10%!
 
 ```{python}
 #| label: fig-q1-active-rate-map
@@ -1593,7 +1596,7 @@ plt.show()
 
 We can also see that, since 2019, the number of active listings has not risen by a large margin. In 2019, right before COVID, there were  `{python} inline_hist_2019` active listings, compared to `{python} inline_hist_2025` in 2025 and `{python} inline_hist_2026` in 2026. This showcases only a slight increase from the pre-COVID levels. Since 2021, listing counts have rebounded back to just above pre-COVID levels.
 
-This means that pressure is local, so a citywide tax would disproportionately affect areas where Airbnb poses little problem. As such, we suggest linking policy to professionalism. 
+This means that pressure is local, so a citywide tax would disproportionately affect areas where Airbnb poses little problem. As such, we suggest linking policy to professionalism (which we discuss in Finding 3). 
 
 ```{python}
 #| label: fig-q1-history
@@ -1678,11 +1681,11 @@ ax.set_axis_off()
 
 The reasons for this discrepancy across space is money. Of all 2026 listings, `{python} inline_matched` were matched to similar homes in the same London boroughs. This allowed us to compare short-term letting income to the median long-term tenancy rent in each borough [@ons2026rents]. Our results show that, throughout London, `{python} inline_positive` of short-term lets earned more than had they been rented to a tenant. This resulted in a median `{python} inline_gap_median` a year difference, or `{python} inline_premium` more than a long-term let. Once again we note that the rent gap is widest in the city centre. In Westminster it is `{python} inline_wm_gap`, and in Camden it is `{python} inline_cam_gap`. This can be visualized to show how extra income from short-term lets is centralized in London's historically wealthy districts and provides incentives for homes to convert from long-term renting to short-term letting [@wachsmuth2018rentgap] (@fig-q1-rent-gap-map).
 
-Ultimately, we are unable to determine, from accessible data, whether properties have access to planning permissions to exceed the 90-day rule, but we can note that of those who do they are rewarded financially. 
+Ultimately, we are unable to determine, from accessible data, whether properties have access to planning permissions to exceed the 90-day rule, but we can note that those who do are rewarded financially. 
 
 ```{python}
 #| label: fig-q1-rent-gap-map
-#| fig-cap: "**Extra income earned above long-term rent from listings let over 90 nights, by neighbourhood (£ thousand a year).** Grey: none. Source: Inside Airbnb; ONS."
+#| fig-cap: "**Extra income earned above long-term rent from all listings let over 90 nights, by neighbourhood (thousand £ per year).** Grey = none. Source: Inside Airbnb; ONS."
 
 
 borough_outlines = msoa.dissolve(by = 'lad22cd')
