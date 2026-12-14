@@ -898,6 +898,8 @@ inline_t4_lst_shr = f"{top4['active_entire_listings'].sum() / len(active_2026):.
 
 inline_top4_stock_share = f"{top4['dwellings_2025'].sum() / london_dwellings:.0%}"
 
+inline_top4_share_1dp = f"{top4['active_entire_listings'].sum() / len(active_2026):.1%}"
+
 
 westminster = borough_rates.set_index("borough").loc["Westminster", "active_per_1000"]
 
@@ -1084,7 +1086,7 @@ q1_occupancy["central_nights"] = estimate_nights(0.50)
 #Relevant inline variables for the text
 inline_over90 = f"{q1_occupancy['central_nights'].gt(90).sum():,}"
 
-inline_active_homes_shr = f"{q1_occupancy['central_nights'].gt(90).mean():.0%}"
+inline_over90_shr = f"{q1_occupancy['central_nights'].gt(90).mean():.0%}"
 
 inline_over90_low = f"{estimate_nights(0.72).gt(90).sum():,}"
 
@@ -1626,7 +1628,7 @@ plt.show()
 
 ## Finding 2. Incentive to short let exists and 1/3 listings possibly break the 90-day rule
 
-In London, a home is allowed to be let short-term for up to 90 nights a year without planning permission [@govuk2016planning]. We estimate that `{python} inline_over90` of a total `{python} inline_active` active listings (`{python} inline_active_homes_shr`) went over that limit. When testing other possible formulations found in literature, this gives `{python} inline_over90_low` to `{python} inline_over90_high` estimated lisitngs, with Westminister having the highest share [@insideairbnb_assumptions; @garcialopez2020] (@tbl-q1-90-nights) (@fig-q1-over90-map). 
+In London, a home is allowed to be let short-term for up to 90 nights a year without planning permission [@govuk2016planning]. We estimate that `{python} inline_over90` of a total `{python} inline_active` active listings (`{python} inline_over90_shr`) went over that limit. When testing other possible formulations found in literature, this gives `{python} inline_over90_low` to `{python} inline_over90_high` estimated lisitngs, with Westminister having the highest share [@insideairbnb_assumptions; @garcialopez2020] (@tbl-q1-90-nights) (@fig-q1-over90-map). 
 
 ```{python}
 #| label: tbl-q1-90-nights
@@ -1853,9 +1855,9 @@ Finding 3 groups hosts by listing count, but boroughs must check each property's
 
 Tenants would have more choice if landlords switched to long-term letting. With fewer visitors, neighbours may enjoy more privacy and feel safer. Even where short lets continue, boroughs could contact registered operators about late-night noise or uncollected rubbish.
 
-Yet some landlords may prefer short lets. At advertised nightly rates, estimated gross annual short-let revenue exceeded long-term rent for `{python} t_positive` of matched listings in Finding 2. The median annual difference across the sample was `{python} t_gap_median`. If the annual gain from short letting after operating costs exceeds the extra tax, hosts may pay the premium and carry on. A broad definition of professional hosting could also mean extra paperwork for residents who occasionally let their own homes.
+Yet some landlords may prefer short lets. At advertised nightly rates, estimated gross annual short-let revenue exceeded long-term rent for `{python} inline_positive` of matched listings in Finding 2. The median annual difference across the sample was `{python} inline_gap_median`. If the annual gain from short letting after operating costs exceeds the extra tax, hosts may pay the premium and carry on. A broad definition of professional hosting could also mean extra paperwork for residents who occasionally let their own homes.
 
-The effects on housing and tourism could vary by borough. In `{python} active_2026['snapshot_date'].max().strftime('%B %Y')`, the `{python} len(top4)` areas with the most active entire-home listings per 1,000 homes were all in central London. They accounted for `{python} t_top4_share_1dp` of such listings citywide [@insideairbnb2026london; @mhclg2026stock]. Tenants there could benefit more if a shift to long-term letting eases local housing pressure [@shabrina2022airbnb].
+The effects on housing and tourism could vary by borough. In `{python} active_2026['snapshot_date'].max().strftime('%B %Y')`, the `{python} len(top4)` areas with the most active entire-home listings per 1,000 homes were all in central London. They accounted for `{python} inline_top4_share_1dp` of such listings citywide [@insideairbnb2026london; @mhclg2026stock]. Tenants there could benefit more if a shift to long-term letting eases local housing pressure [@shabrina2022airbnb].
 
 Visitors switching to nearby hotels could boost bookings and sustain local trade. But if accommodation is scarce in peak season, restaurants and shops could lose customers. Shorter or cancelled trips could reduce tourism revenue across London.
 
