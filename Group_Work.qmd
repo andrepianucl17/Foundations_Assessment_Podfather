@@ -1749,11 +1749,11 @@ Markdown("\n".join(rows))
 
 Tier 3 forms `{python} inline_tier3_host_share` of all hosts but actually runs `{python} inline_tier3_share` of all listings in London (@tbl-q2-tiers). If we assume that the opposition's proposal assumes professionals are those that would fit the Social Mobility advisor's profile, then this would affect Tiers 2 and 3 which account for `{python} inline_2plus` hosts and `{python} inline_2plus_listings` listings. That totals `{python} inline_tier23_homes_share` of London's homes. If we add in Tier 1 to this, it actually only raises this share to `{python} inline_max_homes_share`.
 
-The trend of Airbnb in London is towards businesses. From 2019 the share of listings operated by single listing hosts (Tier 1 and 2) has fallen from `{python} inline_single_2019` to `{python} inline_single_2026` in 2026. Hosts with 20 or more listings, termed "mega hosts", have increased their share of listings from `{python} inline_mega_2019` to `{python} inline_mega_2026` (@fig-q2-portfolio-share), following the trend of other European cities [@kirchner2024]. Tiers 1-3 also show clustering in the same central neighbourhoods as previously noted in Section 1 (@fig-q2-professional-map). 
+The trend of Airbnb in London is towards businesses. From 2019 the share of listings operated by single listing hosts (Tier 0 and 1) has fallen from `{python} inline_single_2019` to `{python} inline_single_2026` in 2026. Hosts with 20 or more listings, termed "mega hosts", have increased their share of listings from `{python} inline_mega_2019` to `{python} inline_mega_2026` (@fig-q2-portfolio-share), following the trend of other European cities [@kirchner2024]. Tiers 1-3 also show clustering in the same central neighbourhoods as previously noted in Section 1 (@fig-q2-professional-map). 
 
 ```{python}
 #| label: fig-q2-portfolio-share
-#| fig-cap: "** The Share of active listings by number of listings per host, 2019 – 2026.** Source: Inside Airbnb."
+#| fig-cap: "**The Share of active listings by number of listings per host, 2019 – 2026.** Source: Inside Airbnb."
 
 fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
 sns.lineplot(
