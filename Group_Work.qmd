@@ -1,10 +1,15 @@
 ---
-date: last-modified
-bibliography: bio.bib
+bibliography: references.bib
 csl: harvard-cite-them-right.csl
-title: The Podfather's Group Project
+title: "Airbnb in London: An Analysis"
+subtitle: "Brief for the Mayor of London"
+author: "The Podfather"
+date: 2026-12-14
+date-format: "D MMMM YYYY"
 execute:
   echo: false
+  warning: false
+  daemon: false
   freeze: true
 format:
   html:
@@ -17,23 +22,30 @@ format:
       collapsed: false
       smooth_scroll: true
   pdf:
-    include-in-header:
-      text: |
-        \addtokomafont{disposition}{\rmfamily}
-    mainfont: Spectral
+    documentclass: scrartcl
+    papersize: a4
+    mainfont: Spectral               
     sansfont: "Roboto Flex"
     monofont: "Liberation Mono"
-    papersize: a4
     geometry:
       - top=25mm
-      - left=40mm
+      - left=30mm
       - right=30mm
       - bottom=25mm
       - heightrounded
     toc: false
     number-sections: false
     colorlinks: true
+    fig-cap-location: top            
+    fig-format: png                  
+    fig-dpi: 200
+    tbl-cap-location: top
     highlight-style: github
+    include-in-header:
+      text: |
+        \definecolor{briefaccent}{HTML}{1F5FA8}
+        \addtokomafont{disposition}{\rmfamily\color{briefaccent}}
+        \AtBeginDocument{\hypersetup{linkcolor=briefaccent,citecolor=briefaccent,urlcolor=briefaccent}}
 jupyter:
   jupytext:
     text_representation:
@@ -49,100 +61,1777 @@ jupyter:
 
 ## Declaration of Authorship {.unnumbered .unlisted}
 
-We, [insert your group's names], pledge our honour that the work presented in this assessment is our own. Where information has been derived from other sources, we confirm that this has been indicated in the work. Where a Large Language Model such as ChatGPT has been used we confirm that we have made its contribution to the final submission clear.
+We, \[insert your group's names\], pledge our honour that the work presented in this assessment is our own. Where information has been derived from other sources, we confirm that this has been indicated in the work. Where a Large Language Model such as ChatGPT has been used we confirm that we have made its contribution to the final submission clear.
 
 Date:
 
-Student Numbers: 
+Student Numbers:
 
 ## Priorities for Feedback
 
 Are there any areas on which you would appreciate more detailed feedback if we're able to offer it?
 
-{{< pagebreak >}}
+```{python}
+#| include: false
+#Setup for the qmd submission that we need
 
-**Remove this page (up to the next `pagebreak`) prior to submission!**
+#Make sure that any packages that the sds image doesnt have are still imported
+import importlib, subprocess, sys
+REQUIRED = {
+    "numpy": "numpy", "pandas": "pandas", "matplotlib": "matplotlib", "seaborn": "seaborn",
+    "geopandas": "geopandas", "pyarrow": "pyarrow", "openpyxl": "openpyxl", "odf": "odfpy", "mapclassify": "mapclassify",
+}
 
-# Code Examples
+for module, pip_name in REQUIRED.items():
+    try:
+        importlib.import_module(module)
+    except ModuleNotFoundError:
+        print(f"{module} not found, installing {pip_name}...")
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", pip_name])
+        importlib.invalidate_caches()
+        importlib.import_module(module)
 
-This page has example code to show you can include outputs while hiding code in Quarto, as well as some tools for interpolating data in the text. 
+#Ensure the citation style is downlaoded from the github
+from pathlib import Path
+from urllib.request import Request, urlopen
+csl = Path("harvard-cite-them-right.csl")
+if not csl.exists():
+    csl_url = ("https://raw.githubusercontent.com/andrepianucl17/"
+               "Foundations_Assessment_Podfather/main/refs/harvard-cite-them-right.csl")
+    with urlopen(Request(csl_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as response:
+        csl.write_bytes(response.read())
 
-See the raw file for examples of how to hide computational output as there is code hidden here.
+#Create the bibliography 
+Path("references.bib").write_text(r'''
+
+@article{shabrina2022airbnb,
+  author = {Shabrina, Zahratu and Arcaute, Elsa and Batty, Michael},
+  title = {Airbnb and its potential impact on the London housing market},
+  journal = {Urban Studies},
+  year = {2022},
+  volume = {59},
+  number = {1},
+  pages = {197--221},
+  doi = {10.1177/0042098020970865}
+}
+
+@inproceedings{quattrone2016benefits,
+  author = {Quattrone, Giovanni and Proserpio, Davide and Quercia, Daniele and Capra, Licia and Musolesi, Mirco},
+  title = {Who Benefits from the ``Sharing'' Economy of Airbnb?},
+  booktitle = {Proceedings of the 25th International World Wide Web Conference},
+  year = {2016},
+  pages = {1385--1394},
+  doi = {10.1145/2872427.2874815}
+}
+
+@article{prentice2024quality,
+  author = {Prentice, Catherine and Pawlicz, Adam},
+  title = {Addressing data quality in Airbnb research},
+  journal = {International Journal of Contemporary Hospitality Management},
+  year = {2024},
+  volume = {36},
+  number = {3},
+  pages = {812--832},
+  doi = {10.1108/IJCHM-10-2022-1207}
+}
+
+@article{wachsmuth2018rentgap,
+  author = {Wachsmuth, David and Weisler, Alexander},
+  title = {Airbnb and the rent gap: Gentrification through the sharing economy},
+  journal = {Environment and Planning A: Economy and Space},
+  year = {2018},
+  volume = {50},
+  number = {6},
+  pages = {1147--1170},
+  doi = {10.1177/0308518X18778038}
+}
+
+@misc{govuk2016planning,
+  author = {{UK Government}},
+  title = {When is permission required?},
+  year = {2016},
+  url = {https://www.gov.uk/guidance/when-is-permission-required},
+  note = {Planning Practice Guidance, paragraph 110; accessed 6 December 2026}
+}
+
+@misc{ons2026stays,
+  author = {{Office for National Statistics}},
+  title = {Average length of short-term let stay},
+  year = {2026},
+  url = {https://www.ons.gov.uk/explore-local-statistics/indicators/average-length-of-short-term-let-stay},
+  note = {London borough observations for January to December 2025. Accessed 6 December 2026}
+}
+
+@techreport{travers2016housing,
+  author = {Travers, Tony and Sims, Sam and Bosetti, Nicolas},
+  title = {Housing and Inequality in London},
+  institution = {Centre for London},
+  year = {2016},
+  url = {https://centreforlondon.org/publication/housing-and-inequality-in-london/}
+}
+
+@techreport{bivens2019airbnb,
+  author = {Bivens, Josh},
+  title = {The Economic Costs and Benefits of {Airbnb}},
+  institution = {Economic Policy Institute},
+  year = {2019},
+  url = {https://www.epi.org/publication/the-economic-costs-and-benefits-of-airbnb-no-reason-for-local-policymakers-to-let-airbnb-bypass-tax-or-regulatory-obligations/}
+}
+
+@techreport{wachsmuth2018nyc,
+  author = {Wachsmuth, David and Chaney, David and Kerrigan, Danielle and Shillolo, Andrea and Basalaev-Binder, Robin},
+  title = {The High Cost of Short-Term Rentals in New York City},
+  institution = {Urban Politics and Governance Research Group, McGill University},
+  year = {2018},
+  url = {https://www.mcgill.ca/newsroom/channels/news/high-cost-short-term-rentals-new-york-city-284310}
+}
+
+@misc{insideairbnb2026london,
+  author = {{Inside Airbnb}},
+  title = {London Listings Snapshot, September 2026},
+  note = {File labelled 20260917, with records scraped 18--23 September 2026},
+  year = {2026},
+  url = {https://orca.casa.ucl.ac.uk/~jreades/data/20260917-London-listings.csv.gz}
+}
+
+@misc{mhclg2026stock,
+  author = {{Ministry of Housing, Communities and Local Government}},
+  title = {Table 125: dwelling stock estimates by local authority district},
+  year = {2026},
+  url = {https://assets.publishing.service.gov.uk/media/6a0dcbf65c3c79da61662e39/LiveTable125.ods},
+  note = {Unrounded provisional estimates as at 31 March 2025}
+}
+
+@misc{ons2026rents,
+  author = {{Office for National Statistics}},
+  title = {Private Rent Price Median and Quartiles, England and Wales},
+  year = {2026},
+  url = {https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/privaterentpricemedianandquartilesenglandandwales},
+  note = {September 2026 observations}
+}
+
+@techreport{gla2020shortlets,
+  author = {Cosh, Georgie},
+  title = {Short-Term and Holiday Letting in London},
+  institution = {Greater London Authority},
+  year = {2020},
+  type = {Housing Research Note},
+  number = {2020/04},
+  url = {https://www.london.gov.uk/sites/default/files/housing_research_note_4-_short-term_and_holiday_letting_in_london.pdf}
+}
+
+@misc{hmrc2026ctsop,
+  author = {{HM Revenue & Customs}},
+  title = {Council Tax: Stock of Properties, 2026},
+  year = {2026},
+  url = {https://www.gov.uk/government/statistics/council-tax-stock-of-properties-2026},
+  note = {Table CTSOP1.1, property stock as at 31 March 2026}
+}
+
+@misc{gla2025msoaboundaries,
+  author = {{Greater London Authority}},
+  title = {Statistical {GIS} boundary files for London: 2021 {MSOA} boundaries},
+  year = {2025},
+  url = {https://data.london.gov.uk/dataset/statistical-gis-boundary-files-for-london-20od9},
+  note = {MSOA boundaries grouped by London borough}
+}
+
+@misc{q4gla2026,
+  author = {{Greater London Authority}},
+  title = {The Mayor's budget},
+  year = {2026},
+  url = {https://www.london.gov.uk/who-we-are/governance-and-spending/spending-money-wisely/mayors-budget}
+}
+
+@misc{mhclg2024premium,
+  author = {{MHCLG}},
+  title = {Guidance on the implementation of the council tax premiums on long-term empty homes and second homes},
+  year = {2024},
+  note = {Updated 1 May 2026},
+  url = {https://www.gov.uk/government/publications/long-term-empty-homes-and-second-homes-council-tax-premiums-and-exceptions/guidance-on-the-implementation-of-the-council-tax-premiums-on-long-term-empty-homes-and-second-homes}
+}
+
+@misc{q4businessrates,
+  author = {{GOV.UK}},
+  title = {Business rates: Self-catering and holiday let accommodation},
+  url = {https://www.gov.uk/introduction-to-business-rates/self-catering-and-holiday-let-accommodation},
+  urldate = {2026-12-12}
+}
+
+@misc{q4register2026,
+  author = {{GOV.UK}},
+  title = {Letting out a self-catering holiday home in England: Rules and regulations},
+  year = {2026},
+  url = {https://www.gov.uk/guidance/letting-out-a-self-catering-holiday-home-in-england-rules-and-regulations}
+}
+
+@techreport{smc2026,
+  author = {{Social Mobility Commission}},
+  title = {{State of the Nation 2026: Who's Getting Ahead?}},
+  year = {2026},
+  url = {https://www.gov.uk/government/publications/state-of-the-nation-2026-whos-getting-ahead/chapter-1-introduction}
+}
+
+@techreport{scanlon2022,
+  author = {Scanlon, Kath and Blanc, Fanny},
+  title = {{Local London renting under Covid: effects of policy change and Covid on the lower end of the PRS}},
+  year = {2022},
+  url = {https://lse.ac.uk/geography-and-environment/research/lse-london/Documents/Reports/Lower-end-of-PRS-June-22-final.pdf},
+  institution = {LSE London and Trust for London}
+}
+
+@misc{Abnbsurvey,
+  author = {{Airbnb}},
+  title = {{Third of UK Hosts use Airbnb income to afford rising living costs}},
+  url = {https://news.airbnb.com/en-uk/third-of-hosts-use-airbnb-income-to-afford-rising-living-costs},
+  note = {Press release; no date}
+}
+
+@techreport{cox2016,
+  author = {Cox, Murray and Slee, Tom},
+  title = {{How Airbnb's data hid the facts in New York City}},
+  year = {2016},
+  institution = {Inside Airbnb}
+}
+
+@article{kirchner2024,
+  author = {Kirchner, Stefan and Pohl, Simon C.},
+  title = {{Selling out the city? Airbnb's amateur and professional listings across cities, time, and hotspots}},
+  year = {2024},
+  journal = {Berliner Journal für Soziologie},
+  volume = {34},
+  pages = {581--609},
+  doi = {10.1007/s11609-024-00542-3}
+}
+
+@misc{pfsa2013,
+  author = {{UK Parliament}},
+  title = {{Prevention of Social Housing Fraud Act 2013}},
+  year = {2013},
+  url = {https://www.legislation.gov.uk/ukpga/2013/3}
+}
+
+@article{barron2021,
+  author = {Barron, Kyle and Kung, Edward and Proserpio, Davide},
+  title = {{The effect of home-sharing on house prices and rents: evidence from Airbnb}},
+  year = {2021},
+  journal = {Marketing Science},
+  volume = {40},
+  number = {1},
+  pages = {23--47},
+  doi = {10.1287/mksc.2020.1227}
+}
+
+@article{duso2024,
+  author = {Duso, Tomaso and Michelsen, Claus and Schaefer, Maximilian and Tran, Kevin Ducbao},
+  title = {{Airbnb and rental markets: evidence from Berlin}},
+  year = {2024},
+  journal = {Regional Science and Urban Economics},
+  volume = {106},
+  url = {https://research-information.bris.ac.uk/en/publications/airbnb-and-rental-markets-evidence-from-berlin/}
+}
+
+@techreport{welsh2024,
+  author = {{Welsh Government}},
+  title = {{Research on second homes: evidence review summary}},
+  year = {2024},
+  url = {https://www.gov.wales/research-second-homes-evidence-review-summary-html}
+}
+
+@misc{insideairbnb_assumptions,
+  author = {{Inside Airbnb}},
+  title = {Data assumptions: the occupancy model},
+  year = {n.d.},
+  url = {https://insideairbnb.com/data-assumptions/},
+  note = {Accessed: 14 December 2026}
+}
+
+@article{garcialopez2020,
+  author = {Garcia-L{\'o}pez, Miquel-{\'A}ngel and Jofre-Monseny, Jordi and Mart{\'i}nez-Mazza, Rodrigo and Seg{\'u}, Mariona},
+  title = {Do short-term rental platforms affect housing markets? Evidence from {Airbnb} in {Barcelona}},
+  journal = {Journal of Urban Economics},
+  year = {2020},
+  volume = {119},
+  pages = {103278},
+  doi = {10.1016/j.jue.2020.103278}
+}
+
+@book{dignazio2020,
+  author = {D'Ignazio, Catherine and Klein, Lauren F.},
+  title = {Data Feminism},
+  publisher = {MIT Press},
+  address = {Cambridge, MA},
+  year = {2020},
+  doi = {10.7551/mitpress/11805.001.0001}
+}
+
+@misc{aade2024str,
+  author = {{AADE}},
+  title = {Article 111 of {Law} 4446/2016 on short-term rental, as updated (unofficial translation)},
+  year = {2024},
+  url = {https://www.aade.gr/sites/default/files/2024-09/Article%20111%20of%20Law%204446_2016%20updated%20by%205073_2023%20-%20relevant%20provisions_0.pdf}
+}
+
+@misc{piemonte2026locazioni,
+  author = {{Regione Piemonte}},
+  title = {Aggiornamento sulle locazioni brevi e turistiche},
+  year = {2026},
+  url = {https://www.regione.piemonte.it/web/temi/cultura-turismo-sport/turismo/offerta-ricettiva/aggiornamento-sulle-locazioni-brevi-turistiche}
+}
+''', encoding="utf-8")
+
+#Create a chart style ruling so matplot lib charts look similar and maintain consistency. (Asked ChatGPT how I might learn to do this as bringing everyone's work that was all different into alignment was very difficult, got: https://matplotlib.org/stable/users/explain/customizing.html , https://matplotlib.org/stable/users/explain/artists/patheffects_guide.html , https://seaborn.pydata.org/tutorial/color_palettes.html , https://matplotlib.org/stable/users/explain/colors/colormap-manipulation.html)
+import matplotlib as mpl
+from matplotlib.colors import LinearSegmentedColormap
+BLUE, RED, AMBER, NAVY, SKY, GREY = "#1F5FA8", "#D7263D", "#E8912D", "#0B2545", "#E8F1FA", "#9AA1A9"
+
+import numpy as np
+COLOR_SCALE = LinearSegmentedColormap.from_list("brief", mpl.colormaps["Blues"](np.linspace(0.12, 1, 256)))
+if "brief" not in mpl.colormaps:
+    mpl.colormaps.register(COLOR_SCALE, name="brief")
+
+import matplotlib.patheffects as pe
+HALO = [pe.withStroke(linewidth=3, foreground="white")]
+
+PORTFOLIO_COLOURS = {"Single": "#495057", "2-5": "#8C959F", "6-9": AMBER, "10-19": BLUE, "20+": RED}
+mpl.rcParams.update({
+    "axes.prop_cycle": mpl.cycler(color=[BLUE, RED, AMBER, NAVY]),
+    "axes.edgecolor": GREY, "axes.labelcolor": "#222222", "xtick.color": "#222222", "ytick.color": "#222222",
+    "axes.spines.top": False, "axes.spines.right": False,
+    "axes.grid": True, "axes.grid.axis": "y", "grid.color": "#E3E6EA",
+    "legend.frameon": False,
+    "font.size": 12, "xtick.labelsize": 11, "ytick.labelsize": 11, "legend.fontsize": 11,
+})
+```
 
 ```{python}
-#| echo: True 
-#| label: importing
-# This code will be shown, 
-# but the next block will not
-import os
+#| output: false
+
+import numpy as np
 import pandas as pd
-```
-
-{{< include ../practicals/_data_definition.qmd >}}
-
-```{python}
-#| echo: true
-#| label: downloading
-#| warning: true
-#| error: true
-# This code is not shown because echo was
-# set to False in the header. You should
-# think carefully about whether you want
-# or need to show any code to the reader
-# in the PDf.
-if os.path.exists(file):
-  try:
-    df = pd.read_parquet(file)
-  except:
-    print(f"Unable to read parquet '{url}'")
-else: 
-  try:
-    df = pd.read_parquet(url)
-    df.to_parquet(file)
-  except:
-    print(f"Unable to download parquet '{url}")
-```
-
-An inline citation example: As discussed on @insideairbnb, there are many...
-
-A parenthetical citation example: There are many ways to research Airbnb [see, for example, @insideairbnb]... 
-
-```{python}
-#| output: asis
-#| label: writing-text
-# This is one way to write dynamic text. 'As is' means
-# it will interpret the result as regular Quarto markdown 
-# so the below `print` statement becomes plain text with
-# the size of the dataframe interpolated into the string.
-# When Quarto is done running the Python code what's left
-# is plain-text and that is then treated as a paragraph
-# like it would be if you'd written it in Quarto.
-print(f"One of way to embed output in the text looks like this: after cleaning, we were left with {df.shape[0]:,} rows of data.")
+from urllib.request import urlopen
+from pathlib import Path
+import gzip
 ```
 
 ```{python}
-#| label: writing-text-2
-# The other way is to ensure that your variables are *simple* 
-# data types that Quarto can understand. So notice below that
-# we just have a single, inline `{python} with the value of
-# the row directly inserted into the sentence. his should also work, but is sometimes less predictably
-# reliable.
-row_count = f"{df.shape[0]:,}"
-```
-The other way is to interpolate it directly into the sentence like this (`{python} row_count `); however, I've found it less reliable and it really requires you to be careful about data types. So `{python} print(f"{df.shape[0]:,}") ` probably won't work and you'll just see some Python code instead.
+#| output: false
+#Now we read in the files, set it up to be reproducible and changing paths is easy
+city = 'London'
+ymd = '20260917'
+host = 'https://orca.casa.ucl.ac.uk'
+url = f'{host}/~jreades/data/{ymd}-{city}-listings.csv.gz'
 
-And here's a nice little chart straight into the document!
+#reproducible path read in
+
+if Path.cwd().name == 'data_prep':
+    dir_data = Path('../data')
+else:
+    dir_data = Path('data')
+dir_raw = dir_data / 'raw'
+dir_clean = dir_data / 'clean'
+
+print(f'Data folder is: {dir_data}')
+print(f'Raw data folder is: {dir_raw}')
+print(f'Clean data folder is: {dir_clean}')
+
+#since we are using multiple years each year needs a folder
+#use the same file name as the url so it matches the qmd and doesn't download twice
+path = dir_raw / ymd[:4] / Path(url).name
+print(f'Writing out data to: {path}')
+```
 
 ```{python}
-#| label: plotting
-ax = df.host_listings_count.plot.hist(bins=50);
-ax.set_xlim([0,500]);
+#| output: false
+#next we need to select the columns we need from our datasets
+
+cols = ['id', 'listing_url', 'last_scraped', 'name',
+    'description', 'host_id', 'host_name', 'host_since',
+    'host_location', 'host_about', 'host_is_superhost',
+    'host_listings_count', 'host_total_listings_count',
+    'host_verifications', 'latitude', 'longitude',
+    'property_type', 'room_type', 'accommodates',
+    'bathrooms', 'bathrooms_text', 'bedrooms', 'beds',
+    'amenities', 'price', 'minimum_nights', 'maximum_nights',
+    'availability_365', 'number_of_reviews',
+    'first_review', 'last_review', 'review_scores_rating',
+    'license', 'reviews_per_month']
+
+#extra columns that might be interesting for answering the qs
+extra_cols = ['neighbourhood_cleansed',
+    'number_of_reviews_ltm', 'calculated_host_listings_count',
+    'calculated_host_listings_count_entire_homes', 'estimated_occupancy_l365d',
+    'estimated_revenue_l365d']
+
+cols = cols + extra_cols
+
+print (len(cols))
 ```
 
-{{< pagebreak >}}
+```{python}
+#| output: false
+#now we need to download the data and read it in.
 
-# Briefing
+def test_gzip(file_path):
+    """Test if a file is a valid gzip file."""
+    try:
+        with gzip.open(file_path, 'rb') as f:
+            f.read(1024 * 1024)
+        return True
+    except (OSError, EOFError):
+        return False
 
-{{< include _questions.qmd >}}
+def download_and_read_csvs(url, path):
+    if not path.exists() or not test_gzip(path):
+        if path.exists():
+            path.unlink()  #remove file if it does exist but is not a valid gzip file
+        print(f'Downloading data from {url}...')
+        path.parent.mkdir(parents=True, exist_ok=True)  #make sure the directory exists
+        with urlopen(url) as response, open(path, 'wb') as out_file:
+            while chunk := response.read(1024 * 1024):
+                out_file.write(chunk)
 
-## References
+download_and_read_csvs(url, path)
+
+df = pd.read_csv(path, compression = 'gzip', low_memory = False, usecols = cols, dtype = {'id' : str, 'host_id' : str})
+
+print(f' dataframe is {df.shape[0]} rows by {df.shape[1]} columns')
+```
+
+```{python}
+#| output: false
+#now we need to drop rows that have no id.
+
+df = df.dropna(subset=['id'])
+print(f'Our dataframe now has {df.shape[0]} rows, {df.shape[1]} columns')
+
+#now we check the columns
+print(df.isnull().sum().sort_values(ascending = False)[:12])
+
+empty_cols = df.columns[df.isnull().all().to_list()]
+print(f'These columns are empty: {empty_cols}')
+#also drop host_about, it's missing for about half the listings and would push normal rows over the cutoff
+df = df.drop(columns=list(empty_cols) + ['host_about'])
+print(f'Our dataframe now has {df.shape[0]} rows, {df.shape[1]} columns')
+
+#count missing values per row over the practical's columns only (not extra_cols)
+probability = df.drop(columns=extra_cols).isnull().sum(axis = 1)
+
+probability.plot.hist(bins = 100, figsize = (10, 5), title = 'Histogram of missing values per row')
+print(probability.value_counts().sort_index())
+
+#now we get rid of the rows that have more than 5 missing values from the practical.
+cutoff = 5
+dropped = df[probability > cutoff]
+print(f'Dropping {(probability > cutoff).sum()} rows with more than {cutoff} missing values')
+
+df = df[probability <= cutoff]
+print(f'Our dataframe now has {df.shape[0]} rows, {df.shape[1]} columns')
+
+print(f"Dropped rows with any reviews: {(dropped.number_of_reviews > 0).sum()}")
+```
+
+```{python}
+#| output: false
+#we need to ensure that the types are correct for our columns.
+#used chatgpt here to help debug code where I needed to add filters in first.
+
+#boolieans
+bool_cols = ['host_is_superhost']
+for b in bool_cols:
+    df[b] = df[b].map({'t': True, 'f': False}).astype('boolean')
+
+#dates
+dates = [d for d in ['last_scraped', 'host_since', 'first_review', 'last_review'] if d in df.columns]
+for d in dates:
+    df[d] = pd.to_datetime(df[d], errors='coerce')
+
+#categories, plus the boroughs
+cats = ['neighbourhood_cleansed', 'property_type', 'room_type']
+for c in cats:
+    df[c] = df[c].astype('category')
+
+#money
+money_cols = ['price']
+for m in money_cols:
+    if not pd.api.types.is_numeric_dtype(df[m]):
+        df[m] = pd.to_numeric(df[m].astype(str).str.replace('$', '', regex=False).str.replace(',', '', regex=False), errors='coerce')
+
+#ints
+int_cols = ['host_listings_count','accommodates','beds','minimum_nights',
+         'maximum_nights','availability_365','number_of_reviews',
+         'number_of_reviews_ltm','calculated_host_listings_count',
+         'calculated_host_listings_count_entire_homes',
+         'estimated_occupancy_l365d']
+int_cols = [i for i in int_cols if i in df.columns]
+for i in int_cols:
+    try:
+        df[i] = df[i].astype(float).astype('int')
+    except ValueError as e:
+        print(f"Error converting column {i} to int: {e}")
+        df[i] = df[i].astype('float').astype('Int64') #just in case there are NaNs, we can use the nullable integer type
+
+df.info()
+```
+
+```{python}
+#| output: false
+#I want to now flag listings that might be hotels or hostels, as they are not the focus of our analysis. We will use a combination of property type and room type to identify these listings.
+hotel_words = r'\b(?:hostel|hotel|b&b|guesthouse|guest house|inn|motel|bed and breakfast|bnb|student)\b'
+
+df['likely_hotel'] = (
+    df.property_type.str.contains(hotel_words, case=False, na=False) |
+    df.room_type.str.contains('shared room|dormitory', case=False, na=False) |
+    df.name.str.contains(hotel_words, case=False, na=False) |
+    df.description.str.contains(hotel_words, case=False, na=False) |
+    (df.room_type == 'Hotel room')
+)
+
+#I also want to test if they are active or not where they are reviewed at least once in the last year. I will use the estimated occupancy and revenue columns to help with this, as well as the number of reviews in the last 12 months.
+df['active_ltm'] = (df['number_of_reviews_ltm'] > 0)
+
+#now to check if they are an entirehome/apartment.
+df['entire_home'] = (df['room_type'] == 'Entire home/apt')
+
+#now to check if they are an active entire home/apartment.
+df['short_let'] = df['minimum_nights'] < 90
+df['active_entire_home'] = df['entire_home'] & df['active_ltm'] & ~df['likely_hotel'] & df['short_let']
+
+#need to flag 0 bedrooms as they are probably studios.
+df['studio'] = (df['bedrooms'] == 0)
+
+#also need to flag listings that have absurd prices as these are no longer available or block bookings.
+df['price_clean'] = df['price']
+df['absurd_price'] = (df['price'] > 5000)
+df.loc[df['price'] > 5000, 'price_clean'] = np.nan
+
+print(f'Likely hotels/hostels: {df["likely_hotel"].sum()}')
+print(f'Studios: {df["studio"].sum()}')
+print(f'Absurd prices: {df["absurd_price"].sum()}')
+```
+
+```{python}
+#| output: false
+#saving time is my favorite so here we go
+csv_out = dir_clean / path.name
+pq_out = dir_clean / path.name.replace('.csv.gz', '.parquet')
+
+if not csv_out.parent.exists():
+    csv_out.parent.mkdir(parents=True, exist_ok=True)
+
+if not pq_out.parent.exists():
+    pq_out.parent.mkdir(parents=True, exist_ok=True)
+
+df.to_csv(csv_out, index=False, compression='gzip')
+df.to_parquet(pq_out, index=False, engine='pyarrow')
+print(f'Cleaned data saved to {csv_out} and {pq_out}')
+print(f'Cleaned data has {df.shape[0]} rows and {df.shape[1]} columns')
+```
+
+```{python}
+#| output: false
+#now we need to check that everything worked.
+
+n_all = df.shape[0]
+n_reviewed = (df['number_of_reviews'] > 0).sum()
+n_active = df['active_ltm'].sum()
+n_active_entire = df['active_entire_home'].sum()
+n_homes = (df.active_entire_home & ~df.likely_hotel).sum()
+
+print(f'Total listings: {n_all}')
+print(f'Listings with reviews: {n_reviewed}')
+print(f'Active listings (reviewed in last 12 months): {n_active}')
+print(f'Active entire home listings: {n_active_entire}')
+print(f'Active homes (not hotels): {n_homes}')
+
+assert df.id.str.len().max() == 19, "ID's have been rounded"
+assert df.id.is_unique, "There are duplicate IDs in the dataframe"
+assert (dropped.number_of_reviews > 0).sum() == 0, "There are dropped rows with reviews"
+```
+
+```{python}
+#| output: false
+#Now we just need to do this for every historical snapshot.
+
+#every snapshot code
+snapshots = ['20191100', '20201100', '20211100', '20220910',
+             '20230906', '20240614', '20250615', '20260917']
+
+#These are columns that every snapshot does have. (Used chatgpt to check which columns are present in all snapshots and which are not (manual checked after))
+keep = ['id', 'host_id', 'name', 'room_type', 'latitude', 'longitude',
+        'price', 'minimum_nights', 'availability_365', 'number_of_reviews',
+        'last_review', 'calculated_host_listings_count']
+
+#these are ones not present in every snapshot, but we will need them for our analysis.
+snap_extra_cols = ['number_of_reviews_ltm', 'bedrooms', 'property_type',
+                   'estimated_occupancy_l365d', 'estimated_revenue_l365d', 'first_review']
+
+#these are columns that vary between snapshots, so we will need to keep them separate. 2019 has a different schema than the rest.
+varying_cols = ['neighbourhood', 'neighbourhood_cleansed', 'last_scraped']
+
+#columns we will have in the final output.
+out_cols = keep + snap_extra_cols + ['borough', 'last_scraped']
+
+
+#Yay we get to make a function now. (Chatgpt helped with debugging here, many of the snapshots have different schemas
+#or different missing columns/values/rows so figuring out how to make a function that works for all of them was a bit of a challenge.)
+def read_and_clean_snapshot(snapshot):
+    """We download and read one snapshot and clean and keep the columns that we need."""
+    snap_url = f'{host}/~jreades/data/{snapshot}-{city}-listings.csv.gz'
+    snap_path = dir_raw / snapshot[:4] / Path(snap_url).name
+    download_and_read_csvs(snap_url, snap_path)
+
+    #apparently 2019 starts with a hidden character (chatgpt caught this not me I was using it for debugging why my function wasn't working.)
+    wanted = set(keep + snap_extra_cols + varying_cols + ['description'])
+    df_snap = pd.read_csv(snap_path, compression='gzip', low_memory=False, encoding='utf-8-sig', usecols=lambda c: c in wanted, dtype={'id': str, 'host_id': str})
+
+    #we need to drop rows that have no id but also account for the 2019 snapshot that has rows with id as a space.
+    df_snap['id'] = df_snap['id'].str.strip()
+    df_snap = df_snap[df_snap['id'].str.fullmatch(r'\d+', na=False)]
+
+    #one common borough column for every year
+    if 'neighbourhood_cleansed' in df_snap.columns:
+        df_snap['borough'] = df_snap['neighbourhood_cleansed']
+    else:
+        df_snap['borough'] = df_snap['neighbourhood']
+
+    #2019 also does not have a last_scraped column, so we use the latest review date as a proxy.
+    df_snap['last_review'] = pd.to_datetime(df_snap['last_review'], errors='coerce')
+    if 'last_scraped' in df_snap.columns:
+        df_snap['last_scraped'] = pd.to_datetime(df_snap['last_scraped'], errors='coerce')
+        snapshot_date = df_snap['last_scraped'].max()
+    else:
+        snapshot_date = df_snap['last_review'].max()
+        df_snap['last_scraped'] = snapshot_date
+
+    #flag hotel words in descriptions before the column is dropped (2019 has no descriptions), same rule as the single snapshot above.
+    if 'description' in df_snap.columns:
+        desc_hotel = df_snap['description'].str.contains(hotel_words, case=False, na=False)
+    else:
+        desc_hotel = pd.Series(False, index=df_snap.index)
+
+    #reindex allows us to have the same columns for every snapshot. Missing is replaced with NaN.
+    df_snap = df_snap.reindex(columns=out_cols).copy()
+    df_snap['snapshot'] = snapshot
+    df_snap['snapshot_date'] = snapshot_date
+
+    df_snap['first_review'] = pd.to_datetime(df_snap['first_review'], errors = 'coerce')
+
+    #same type conversions as above, but we need to do this for every snapshot.
+    df_snap['price'] = pd.to_numeric(
+        df_snap['price'].astype(str).str.replace('$', '', regex=False).str.replace(',', '', regex=False),
+        errors='coerce')
+
+    for c in ['latitude', 'longitude', 'estimated_revenue_l365d']:
+        df_snap[c] = pd.to_numeric(df_snap[c], errors='coerce')
+
+    for c in ['minimum_nights', 'availability_365', 'number_of_reviews', 'calculated_host_listings_count', 'number_of_reviews_ltm',
+              'bedrooms', 'estimated_occupancy_l365d']:
+        df_snap[c] = pd.to_numeric(df_snap[c], errors='coerce').round().astype('Int64')
+
+    #Some snapshots have missing lat/lon values, so we drop those rows as they are not useful for our analysis
+    df_snap = df_snap[df_snap.latitude.notna() & df_snap.longitude.notna()]
+
+    #hotes but this is where 2019 has no property_type column, so we just use name and room_type for that year.
+    df_snap['likely_hotel'] = (
+        df_snap['name'].str.contains(hotel_words, case=False, na=False) |
+        df_snap['property_type'].astype('string').str.contains(hotel_words, case=False, na=False) |
+        df_snap['room_type'].isin(['Hotel room', 'Shared room']) |
+        desc_hotel.reindex(df_snap.index, fill_value=False)
+    ).astype(bool)
+
+    #they are active if reviewed in the last 12 months, but 2019 has no reviews_ltm column so a review in the year before the snapshot is used instead.
+    if df_snap['number_of_reviews_ltm'].notna().any():
+        df_snap['active_ltm'] = (df_snap['number_of_reviews_ltm'].fillna(0) > 0).astype(bool)
+        df_snap['active_method'] = 'reviews_ltm'
+    else:
+        df_snap['active_ltm'] = (df_snap['last_review'] >= snapshot_date - pd.Timedelta(days=365)).astype(bool)
+        df_snap['active_method'] = 'last_review'
+
+    #entire homes and active entire homes
+    df_snap['entire_home'] = df_snap['room_type'] == 'Entire home/apt'
+    df_snap['short_let'] = df_snap['minimum_nights'].fillna(0).lt(90).astype(bool)
+    df_snap['active_entire_home'] = df_snap['entire_home'] & df_snap['active_ltm'] & ~df_snap['likely_hotel'] & df_snap['short_let']
+
+    #for studios before 2024 studios were recorded as blank bedrooms not 0, so for those snapshots
+    #(and 2019 which has no bedrooms column) the flag is left as unknown (NA) rather than False.
+    if (df_snap['bedrooms'] == 0).any():
+        df_snap['studio'] = (df_snap['bedrooms'] == 0).astype('boolean')
+    else:
+        df_snap['studio'] = pd.Series(pd.NA, index=df_snap.index, dtype='boolean')
+
+    #absurd prices are over 5000 but maybe I should try to account for inflation here idk.
+    df_snap['absurd_price'] = df_snap['price'] > 5000
+    df_snap['price_clean'] = df_snap['price'].mask(df_snap['absurd_price'])
+
+    return df_snap
+
+#now we need to run this and stack all of the snapshots to create a panel for parquet prep. 
+frames = [read_and_clean_snapshot(s) for s in snapshots]
+panel = pd.concat(frames, ignore_index=True)
+
+#now we make the columns that are categorical into categories.
+for c in ['borough', 'room_type', 'snapshot']:
+    panel[c] = panel[c].astype('category')
+
+#now we can check again that it worked like above. 
+summary = panel.groupby('snapshot', observed=True).agg(
+    listings=('id', 'size'),
+    boroughs=('borough', 'nunique'),
+    snapshot_date=('snapshot_date', 'first'),
+    active=('active_ltm', 'sum'),
+    active_entire=('active_entire_home', 'sum'),
+    hotels=('likely_hotel', 'sum'),
+    median_price=('price_clean', 'median'),
+)
+print(summary)
+
+assert panel.groupby('snapshot', observed=True)['id'].apply(lambda s: s.is_unique).all(), "Duplicate IDs within a snapshot"
+assert (panel.groupby('snapshot', observed=True)['borough'].nunique() == 33).all(), "A snapshot does not have 33 boroughs"
+
+#save the large panel to a parquet file. 
+panel_final = dir_clean / f'{city}-listings-all-snapshots.parquet'
+panel.to_parquet(panel_final, index=False, engine='pyarrow')
+print(f'Saved {panel.shape[0]} rows, {panel.shape[1]} columns to {panel_final}')
+```
+
+```{python}
+#| output: false
+
+import pandas as pd
+
+panel = pd.read_parquet("data/clean/London-listings-all-snapshots.parquet")
+snapshot_2026 = panel.loc[panel["snapshot"].astype(str).eq("20260917")]
+active_2026 = snapshot_2026.loc[snapshot_2026["active_entire_home"]].copy()
+
+data_path = "https://orca.casa.ucl.ac.uk/~jreades/data/20260917-London-listings.csv.gz"
+listings = pd.read_csv(
+    data_path,
+        usecols=[
+    "id", "room_type", "number_of_reviews_ltm", "neighbourhood_cleansed",
+    "property_type", "name", "description", "price", "bedrooms", "first_review",
+],
+    dtype={"id": "string"},
+)
+
+assert listings["id"].notna().all(), "Missing listing IDs"
+assert listings["id"].is_unique, "Duplicate listing IDs"
+
+print(f"All listings: {len(listings):,}")
+entire = listings.loc[listings["room_type"] == "Entire home/apt"]
+active = entire.loc[entire["number_of_reviews_ltm"] > 0]
+non_hotel_ids = snapshot_2026.loc[
+    ~snapshot_2026["likely_hotel"] & snapshot_2026["minimum_nights"].fillna(0).lt(90), "id"
+]
+entire = entire.loc[entire["id"].isin(non_hotel_ids)]
+active = entire.loc[entire["number_of_reviews_ltm"] > 0]
+
+print(f"Entire-home listings (excluding likely hotels): {len(entire):,}")
+print(f"Entire-home listings with a recent review: {len(active):,}")
+```
+
+```{python}
+#| output: false
+
+active_by_borough = active.groupby("neighbourhood_cleansed")["id"].nunique()
+top_five = active_by_borough.nlargest(5).rename_axis("Borough")
+top_five.reset_index(name="Active entire-home listings")
+```
+
+```{python}
+#| output: false
+
+table125_url = (
+    "https://assets.publishing.service.gov.uk/media/"
+    "6a0dcbf65c3c79da61662e39/LiveTable125.ods"
+)
+
+housing_stock = pd.read_excel(
+    table125_url,
+    sheet_name="LT_125_unrounded",
+    header=5,
+    engine="odf",
+    usecols=["New ONS code", "Area", "2025 [p]"],
+    storage_options={"User-Agent": "Mozilla/5.0", "Accept": "*/*"},
+).rename(columns={
+    "New ONS code": "GSS_CODE",
+    "Area": "borough",
+    "2025 [p]": "dwellings_2025",
+})
+
+housing_stock = housing_stock.loc[
+    housing_stock["GSS_CODE"].str.startswith("E09", na=False)
+].copy()
+housing_stock["borough"] = housing_stock["borough"].str.strip()
+housing_stock["dwellings_2025"] = pd.to_numeric(housing_stock["dwellings_2025"])
+
+active_counts = active_by_borough.rename_axis("borough").reset_index(
+    name="active_entire_listings"
+)
+
+borough_rates = active_counts.merge(
+    housing_stock, on="borough", how="left", validate="one_to_one"
+)
+
+assert len(borough_rates) == 33
+assert borough_rates["dwellings_2025"].gt(0).all()
+
+borough_rates["active_per_1000"] = (
+    borough_rates["active_entire_listings"] / borough_rates["dwellings_2025"] * 1_000
+)
+
+entire_by_borough = entire.groupby("neighbourhood_cleansed")["id"].nunique()
+borough_rates["entire_listings"] = borough_rates["borough"].map(entire_by_borough)
+
+borough_rates["entire_per_1000"] = (
+    1_000 * borough_rates["entire_listings"] / borough_rates["dwellings_2025"]
+)
+
+london_dwellings = borough_rates["dwellings_2025"].sum()
+london_entire_rate = 1_000 * borough_rates["entire_listings"].sum() / london_dwellings
+london_active_rate = 1_000 * borough_rates["active_entire_listings"].sum() / london_dwellings
+
+print(f"London-wide entire-home rate: {london_entire_rate:.2f} per 1,000 dwellings")
+print(f"London-wide active entire-home rate: {london_active_rate:.2f} per 1,000 dwellings")
+
+columns = [
+    "borough", "entire_listings", "active_entire_listings",
+    "dwellings_2025", "entire_per_1000", "active_per_1000",
+]
+borough_rates.nlargest(10, "active_per_1000")[columns].round(2).reset_index(drop=True)
+```
+
+```{python}
+#| output: false
+
+from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.request import Request, urlopen
+from zipfile import ZipFile
+
+import geopandas as gpd
+import matplotlib.pyplot as plt
+
+msoa_url = (
+    "https://data.london.gov.uk/download/20od9/"
+    "f6d9340a-2ccb-46ad-846b-c9122b4b5d1f/LB_MSOA2021_shp.zip"
+)
+stock_url = (
+    "https://assets.publishing.service.gov.uk/media/"
+    "6ab25147a9c3d267bcccecc1/CTSOP_1_1.zip"
+)
+headers = {"User-Agent": "Mozilla/5.0", "Accept": "*/*"}
+
+with (
+    TemporaryDirectory() as directory,
+    urlopen(Request(msoa_url, headers=headers), timeout=45) as response,
+    ZipFile(BytesIO(response.read())) as archive,
+):
+    archive.extractall(directory)
+    shapes = sorted((Path(directory) / "msoa2021").glob("*.shp"))
+    msoa = pd.concat([gpd.read_file(path) for path in shapes], ignore_index=True)
+    msoa = msoa[["msoa21cd", "lad22cd", "geometry"]].to_crs(27700)
+
+with (
+    urlopen(Request(stock_url, headers=headers), timeout=45) as response,
+    ZipFile(BytesIO(response.read())) as archive,
+    archive.open("CTSOP_1_1/CTSOP1_1_2026_03_31.csv") as source,
+):
+    stock = pd.read_csv(source, usecols=["geography", "ecode", "all_properties"])
+
+stock = stock.loc[stock["geography"].eq("MSOA"), ["ecode", "all_properties"]]
+msoa_info_map = msoa.merge(
+    stock, how="left", left_on="msoa21cd", right_on="ecode", validate="one_to_one"
+)
+assert msoa_info_map["all_properties"].gt(0).all(), "Missing MSOA dwelling stock"
+
+points = gpd.GeoDataFrame(
+    active_2026[["id"]],
+    geometry=gpd.points_from_xy(active_2026["longitude"], active_2026["latitude"]),
+    crs=4326,
+).to_crs(msoa.crs)
+joined = gpd.sjoin(points, msoa[["msoa21cd", "geometry"]], how="inner", predicate="within")
+assert joined["id"].is_unique and len(joined) == len(points), "Check listing-to-MSOA matches"
+
+listing_counts = joined.groupby("msoa21cd").size()
+msoa_info_map["listing_count"] = msoa_info_map["msoa21cd"].map(listing_counts).fillna(0)
+msoa_info_map["listings_per_1k_dwellings"] = (
+    1_000 * msoa_info_map["listing_count"] / msoa_info_map["all_properties"]
+)
+```
+
+```{python}
+#| output: false
+
+import matplotlib.pyplot as plt
+
+
+assert panel.groupby("snapshot", observed=True)["borough"].nunique().eq(33).all()
+
+history = (
+    panel.loc[panel["active_entire_home"]]
+    .groupby(["snapshot", "snapshot_date"], observed=True)
+    .agg(active_listings=("id", "nunique"))
+    .reset_index()
+    .sort_values("snapshot_date", ignore_index=True)
+)
+dates = pd.to_datetime(history["snapshot_date"])
+counts = history["active_listings"]
+```
+
+```{python}
+#| output: false
+
+from IPython.display import Markdown
+
+# Match listings to the 2025 ONS stay data using borough codes.
+borough_codes = borough_rates[["borough", "GSS_CODE"]].rename(
+    columns={"borough": "neighbourhood_cleansed", "GSS_CODE": "areacd"}
+)
+ons_stays_url = (
+    "https://www.ons.gov.uk/explore-local-statistics/api/v1/data/"
+    "average-length-of-short-term-let-stay.csv?time=all"
+)
+ons_stays = pd.read_csv(
+    ons_stays_url,
+    storage_options={"User-Agent": "Mozilla/5.0", "Accept": "*/*"},
+)
+stay_2025 = ons_stays.loc[
+    ons_stays["period"].str.startswith("2025-")
+    & ons_stays["areacd"].isin(borough_codes["areacd"])
+]
+
+# Use the mean of the 12 monthly observations for each area.
+stay_by_area = stay_2025.groupby("areacd")["value"].agg(
+    mean_stay_nights="mean", months="count"
+)
+assert len(stay_by_area) == 33 and stay_by_area["months"].eq(12).all()
+
+q1_occupancy = active_2026.rename(
+    columns={"borough": "neighbourhood_cleansed"}
+).merge(
+    borough_codes, on="neighbourhood_cleansed", how="left", validate="many_to_one"
+).merge(
+    stay_by_area["mean_stay_nights"], on="areacd", how="left", validate="many_to_one"
+)
+assert q1_occupancy["mean_stay_nights"].notna().all()
+
+def estimate_nights(review_rate):
+    reviews = q1_occupancy["number_of_reviews_ltm"]
+
+    stay = q1_occupancy[["mean_stay_nights"]].assign(
+        minimum_nights=q1_occupancy["minimum_nights"].astype(float)
+    ).max(axis=1)
+
+    return ((reviews / review_rate) * stay).clip(upper=255)
+
+q1_occupancy["central_nights"] = estimate_nights(0.50)
+```
+
+```{python}
+#| label: q1-rent-comparison
+#| echo: false
+#| output: false
+
+rent_url = (
+    "https://www.ons.gov.uk/file?uri=%2Fpeoplepopulationandcommunity%2Fhousing%2Fdatasets%2F"
+    "privaterentpricemedianandquartilesenglandandwales%2Fcurrent%2F"
+    "privaterentpricemedianandquartilesenglandandwales.xlsx"
+)
+
+rent_columns = {
+    "Median Studio (£)": "Studio",
+    "Median One Bedrooms (£)": "One Bedroom",
+    "Median Two Bedrooms (£)": "Two Bedrooms",
+    "Median Three Bedrooms (£)": "Three Bedrooms",
+    "Median Four or more bedrooms (£)": "Four or More Bedrooms",
+}
+
+rent_workbook = pd.read_excel(
+    rent_url,
+    sheet_name="Table 1",
+    header=2,
+    usecols=["Time period", "Area code", *rent_columns],
+    engine="openpyxl",
+    storage_options={"User-Agent": "Mozilla/5.0", "Accept": "*/*"},
+)
+
+rent_month = pd.to_datetime(rent_workbook["Time period"], errors="coerce")
+rents = rent_workbook.loc[
+    rent_month.eq(pd.Timestamp("2026-09-01"))
+    & rent_workbook["Area code"].isin(borough_rates["GSS_CODE"]),
+    ["Area code", *rent_columns],
+].rename(columns={"Area code": "areacd", **rent_columns}).melt(
+    id_vars="areacd",
+    var_name="bedroom_category",
+    value_name="median_monthly_gbp",
+)
+rents["median_monthly_gbp"] = pd.to_numeric(
+    rents["median_monthly_gbp"], errors="coerce"
+)
+
+bedroom_categories = {
+    0: "Studio",
+    1: "One Bedroom",
+    2: "Two Bedrooms",
+    3: "Three Bedrooms",
+    4: "Four or More Bedrooms",
+}
+higher_use = q1_occupancy.loc[q1_occupancy["central_nights"].gt(90)].copy()
+higher_use["bedroom_category"] = (
+    higher_use["bedrooms"].clip(lower=0, upper=4).map(bedroom_categories)
+)
+
+higher_use["nightly_price"] = pd.to_numeric(higher_use["price_clean"], errors="coerce")
+
+# Match each listing to the rent benchmark for its borough and bedroom category.
+rent_matches = higher_use.merge(
+    rents, on=["areacd", "bedroom_category"], how="left", validate="many_to_one"
+)
+rent_matches = rent_matches.loc[
+    rent_matches["nightly_price"].gt(0) & rent_matches["median_monthly_gbp"].gt(0)
+].copy()
+rent_matches["revenue"] = (
+    rent_matches["central_nights"] * rent_matches["nightly_price"]
+)
+rent_matches["annual_rent"] = 12 * rent_matches["median_monthly_gbp"]
+rent_matches["gross_revenue_difference"] = (
+    rent_matches["revenue"] - rent_matches["annual_rent"]
+)
+rent_matches["revenue_premium"] = (
+    rent_matches["gross_revenue_difference"] / rent_matches["annual_rent"]
+)
+
+gap = rent_matches["gross_revenue_difference"]
+
+
+print(f"Matched listings: {len(rent_matches):,} of {len(higher_use):,}")
+print(f"Median gross revenue difference: £{gap.median():,.0f}")
+print(f"Median short-let revenue premium: {rent_matches['revenue_premium'].median():.1%}")
+print(f"Share with a positive difference: {gap.gt(0).mean():.1%}")
+gap_cap_255 = (
+    rent_matches["central_nights"].clip(upper=255) * rent_matches["nightly_price"]
+    - 12 * rent_matches["median_monthly_gbp"]
+)
+print(f"Median difference with a 255-night cap: £{gap_cap_255.median():,.0f}")
+```
+
+```{python}
+#| output: false
+
+boroughs = gpd.read_file("https://raw.githubusercontent.com/jreades/fsds/master/data/src/Boroughs.gpkg")
+boroughs.columns = boroughs.columns.str.lower()
+boroughs = boroughs.to_crs(epsg=27700)
+```
+
+```{python}
+#| output: false
+import pandas as pd
+import numpy as np
+from pathlib import Path
+import datetime as dt
+import os
+import matplotlib.pyplot as plt
+import seaborn as sns
+import geopandas as gpd
+```
+
+```{python}
+#| output: false
+# Read in parquet file of Airbnb Listings 2019 - 2026
+df = pd.read_parquet("data/clean/London-listings-all-snapshots.parquet")
+print(f"There are {df.shape[0]} rows and {df.shape[1]} columns.")
+print(df.columns)
+```
+
+```{python}
+#| output: false
+# Only keep active entire home listings
+df = df[df['active_entire_home']].copy()
+print(f"There are {df.shape[0]} rows and {df.shape[1]} columns.")
+```
+
+```{python}
+#| output: false
+# Create a copy of the dataframe for historical analysis of host shares.
+historical_df = df.copy()
+
+# Create a column with only the year of the data snapshot.
+historical_df["snapshot_year"] = historical_df["snapshot"].str[:4]
+```
+
+```{python}
+#| output: false
+df = df[df['snapshot'] == '20260917'].copy()
+print(f"There are {df.shape[0]} rows and {df.shape[1]} columns.")
+```
+
+```{python}
+#| output: false
+df = df[df['snapshot'] == '20260917'].copy()
+print(f"There are {df.shape[0]} rows and {df.shape[1]} columns.")
+```
+
+```{python}
+#| output: false
+# Create a dataframe with the host statistics.
+host_stats = df.groupby('host_id').agg(
+    listing_count = ('id', 'count'),
+    mean_price = ('price_clean', 'mean'),
+    median_price = ('price_clean', 'median'),
+    max_price = ('price_clean', 'max'),
+    min_price = ('price_clean', 'min'),
+    reviews_count = ('number_of_reviews', 'sum')
+).reset_index()
+```
+
+```{python}
+#| output: false
+# Count the hosts with only one listing
+single_listing_host_count = (host_stats['listing_count'] == 1).sum()
+print(f"In 2026, there are {single_listing_host_count} of {host_stats.shape[0]} hosts with only one listing.")
+
+# Count the hosts with two or more listings
+two_plus_listings_hosts_count = (host_stats['listing_count'] >= 2).sum()
+print(f"In 2026, there are {two_plus_listings_hosts_count} of {host_stats.shape[0]} hosts with 2 or more listing.")
+
+# Count the hosts with three or more listings
+three_plus_listings_hosts_count = (host_stats['listing_count'] >= 3).sum()
+print(f"In 2026, there are {three_plus_listings_hosts_count} of {host_stats.shape[0]} hosts with 3 or more listing.")
+
+# Count the hosts with four or more listings
+four_plus_listings_hosts_count = (host_stats['listing_count'] >= 4).sum()
+print(f"In 2026, there are {four_plus_listings_hosts_count} of {host_stats.shape[0]} hosts with 4 or more listing.")
+```
+
+```{python}
+#| output: false
+# Create bins for hosts with 1, 2-5, 6-9, 10-19, and 20+ listings. 
+host_stats['bin'] = pd.cut(host_stats['listing_count'], [0, 1, 5, 9, 19, 10000000], labels=['Single', '2-5', '6-9', '10-19', '20+'])
+
+# Count the number of hosts in each bin and get the number of listings in each bin.
+bin_counts = host_stats.groupby('bin').agg(
+    host_count = ('host_id', 'count'),
+    listing_count = ('listing_count', 'sum')
+).reset_index()
+
+# Get the share of total listings and hosts in each bin.
+bin_counts['listings_share_%'] = round(bin_counts['listing_count'] / (bin_counts['listing_count'].sum()) * 100, 2)
+bin_counts['hosts_share_%'] = round(bin_counts['host_count'] / (bin_counts['host_count'].sum()) * 100, 2)
+
+print(bin_counts)
+```
+
+```{python}
+#| output: false
+# Get hosts stats for hosts and group by year.
+historical_host_stats = historical_df.groupby(['snapshot_year', 'host_id']).agg(
+    listing_count = ('id', 'count'),
+    mean_price = ('price_clean', 'mean'),
+    median_price = ('price_clean', 'median'),
+    max_price = ('price_clean', 'max'),
+    min_price = ('price_clean', 'min'),
+    reviews_count = ('number_of_reviews', 'sum')
+).reset_index()
+
+# Create bins for hosts depending on how many listings they own.
+historical_host_stats['bin'] = pd.cut(historical_host_stats['listing_count'], [0, 1, 5, 9, 19, 10000000], labels=['Single', '2-5', '6-9', '10-19', '20+'])
+
+
+# Count the number of hosts in each bin and get the number of listings in each bin.
+historical_bin_counts = historical_host_stats.groupby(['snapshot_year', 'bin']).agg(
+    host_count = ('host_id', 'count'),
+    listing_count = ('listing_count', 'sum')
+).reset_index()
+
+# Create a dataframe with the yearly totals for listing count and host count. We want to keep the same indexing so that we can later use it to get the shares of each.
+yearly_totals = historical_bin_counts.groupby('snapshot_year')[['host_count', 'listing_count']].transform('sum')
+
+# Get the share of total listings and hosts in each bin.
+historical_bin_counts['listings_share_%'] = round(historical_bin_counts['listing_count'] / (yearly_totals['listing_count']) * 100, 2)
+historical_bin_counts['hosts_share_%'] = round(historical_bin_counts['host_count'] / (yearly_totals['host_count']) * 100, 2)
+
+historical_bin_counts
+```
+
+```{python}
+#| output: false
+# Sort bins to get the first year value for each bin.
+historical_bin_counts = historical_bin_counts.sort_values(['bin', 'snapshot_year'])
+
+first_year = historical_bin_counts.groupby('bin')[['listings_share_%', 'hosts_share_%']].transform('first')
+historical_bin_counts['listings_share_change'] = ((historical_bin_counts['listings_share_%'] - first_year['listings_share_%']))
+historical_bin_counts['hosts_share_change'] = ((historical_bin_counts['hosts_share_%'] - first_year['hosts_share_%']))
+
+historical_bin_counts
+```
+
+```{python}
+#| output: false
+# Find the listings that are available more than 120 days.
+listings_120_plus = df[df['availability_365'] > 120]
+print(f"There are {listings_120_plus['host_id'].nunique()} hosts, out of {df['host_id'].nunique()}, with listings that area avaible for more than 120 nights a year.")
+
+# Find the listings that are available more than 240 days.
+listings_240_plus = df[df['availability_365'] > 240]
+print(f"There are {listings_240_plus['host_id'].nunique()} hosts, out of {df['host_id'].nunique()}, with listings that area avaible for more than 240 nights a year.")
+
+# Find the listings that are available more than 90 days.
+listings_90_plus = df[df['availability_365'] > 90]
+print(f"There are {listings_90_plus['host_id'].nunique()} hosts, out of {df['host_id'].nunique()}, with listings that area avaible for more than 90 nights a year.")
+```
+
+```{python}
+#| output: false
+# Identify hosts with 2 or more listings.
+two_plus_listings_hosts = host_stats[host_stats['listing_count'] >= 2]['host_id']
+
+# Identify professional host listings.
+professional_listings = df[(df['availability_365'] > 120) | (df['host_id'].isin(two_plus_listings_hosts))]
+
+# Identify professional hosts.
+professional_hosts = df[(df['availability_365'] > 120) | (df['host_id'].isin(two_plus_listings_hosts))]['host_id'].unique()
+professional_hosts = pd.Series(professional_hosts).rename("host_id")
+
+print(f"There are {len(professional_hosts)} professional hosts in London as of September 2026. These hosts have a total of {professional_listings.shape[0]} listings.")
+```
+
+```{python}
+#| output: false
+# Iterate over number of listings owned.
+for i in [1, 2, 3]:
+    # Iterate over the minimum availability in a year
+
+    if i == 1:
+        for j in [90, 120, 240]:
+            print(f"Professional Host Tier: {i} --> Listings: {i}; Availability: {j}")
+
+            hosts = host_stats[host_stats['listing_count'] == i]['host_id']
+            professional_hosts = df[(df['availability_365'] > j) & (df['host_id'].isin(hosts))]['host_id'].unique()
+            professional_hosts = pd.Series(professional_hosts).rename("host_id")
+            professional_listings = df[(df['availability_365'] > j) & (df['host_id'].isin(hosts))]
+            print(f"There are {len(professional_hosts)} professional hosts in London as of September 2026. These hosts have a total of {professional_listings.shape[0]} listings.")
+
+    elif i == 2:
+        print(f"Professional Host Tier: {i} --> Listings: {i}")
+        hosts = host_stats[host_stats['listing_count'] == i]['host_id']
+        professional_hosts = df[df['host_id'].isin(hosts)]['host_id'].unique()
+        professional_hosts = pd.Series(professional_hosts).rename("host_id")            
+        professional_listings = df[df['host_id'].isin(hosts)]
+        print(f"There are {len(professional_hosts)} professional hosts in London as of September 2026. These hosts have a total of {professional_listings.shape[0]} listings.")
+
+
+    elif i == 3:
+        print(f"Professional Host Tier: {i} --> Listings: {i}")
+        hosts = host_stats[host_stats['listing_count'] >= i]['host_id']
+        professional_hosts = df[df['host_id'].isin(hosts)]['host_id'].unique()
+        professional_hosts = pd.Series(professional_hosts).rename("host_id")            
+        professional_listings = df[df['host_id'].isin(hosts)]
+
+        print(f"There are {len(professional_hosts)} professional hosts in London as of September 2026. These hosts have a total of {professional_listings.shape[0]} listings.")
+```
+
+```{python}
+#| output: false
+
+def fmt(x):
+    return f"{x:,.0f}"
+
+top4 = borough_rates.nlargest(4, "active_per_1000")
+t_top4_listing_share = f"{top4['active_entire_listings'].sum() / borough_rates['active_entire_listings'].sum():.0%}"
+t_top4_stock_share = f"{top4['dwellings_2025'].sum() / london_dwellings:.0%}"
+t_top4_names = ", ".join(top4["borough"].iloc[:-1]) + ", and " + top4["borough"].iloc[-1]
+t_top4_count = fmt(top4["active_entire_listings"].sum())
+t_top4_share_1dp = f"{top4['active_entire_listings'].sum() / borough_rates['active_entire_listings'].sum():.1%}"
+t_entire, t_active = fmt(len(entire)), fmt(len(active))
+t_london_rate = f"{london_active_rate:.2f}"
+by_name = borough_rates.set_index("borough")
+t_wm_active = fmt(by_name.loc["Westminster", "active_entire_listings"])
+t_wm_share = f"{by_name.loc['Westminster', 'active_entire_listings'] / borough_rates['active_entire_listings'].sum():.1%}"
+t_wm_rate = fmt(by_name.loc["Westminster", "active_per_1000"])
+t_city_rate = fmt(by_name.loc["City of London", "active_per_1000"])
+t_wm_multiple = f"{by_name.loc['Westminster', 'active_per_1000'] / london_active_rate:.1f}"
+```
+
+```{python}
+#| output: false
+
+t_hist_2019, t_hist_2021, t_hist_2025, t_hist_2026 = (fmt(counts.iloc[i]) for i in (0, 2, 6, 7))
+```
+
+```{python}
+#| output: false
+n_over90 = int(estimate_nights(0.50).gt(90).sum())
+t_over90 = fmt(n_over90)
+t_over90_low, t_over90_high = fmt(estimate_nights(0.72).gt(90).sum()), fmt(estimate_nights(0.305).gt(90).sum())
+t_over90_share = f"{n_over90 / len(q1_occupancy):.0%}"
+```
+
+```{python}
+#| output: false
+
+t_matched = fmt(len(rent_matches)); t_matched_pct = f"{len(rent_matches) / len(higher_use):.1%}"
+t_gap_median = f"£{gap.median():,.0f}"; t_premium = f"{rent_matches['revenue_premium'].median():.1%}"
+t_positive = f"{gap.gt(0).mean():.1%}"
+_b = rent_matches.groupby("neighbourhood_cleansed", observed=True)["gross_revenue_difference"]
+t_wm_pos, t_wm_gap = f"{_b.apply(lambda s: s.gt(0).mean())['Westminster']:.1%}", f"£{_b.median()['Westminster']:,.0f}"
+t_cam_pos, t_cam_gap = f"{_b.apply(lambda s: s.gt(0).mean())['Camden']:.1%}", f"£{_b.median()['Camden']:,.0f}"
+```
+
+```{python}
+#| output: false
+n_hosts = len(host_stats)
+n_single = int((host_stats["listing_count"] == 1).sum())
+t_hosts, t_single = fmt(n_hosts), fmt(n_single)
+t_single_host_share = f"{n_single / n_hosts:.0%}"
+t_multi_listing_share = f"{host_stats.loc[host_stats['listing_count'] >= 2, 'listing_count'].sum() / host_stats['listing_count'].sum():.0%}"
+t_2plus, t_3plus = fmt((host_stats["listing_count"] >= 2).sum()), fmt((host_stats["listing_count"] >= 3).sum())
+t_extra_accounts = fmt((host_stats["listing_count"] == 2).sum())
+t_extra_listings = fmt(host_stats.loc[host_stats["listing_count"] == 2, "listing_count"].sum())
+_mega = bin_counts.set_index("bin").loc["20+"]
+t_mega_hosts, t_mega_listings, t_mega_share = fmt(_mega["host_count"]), fmt(_mega["listing_count"]), f"{_mega['listings_share_%']:.1f}%"
+```
+
+```{python}
+#| output: false
+multi_ids = host_stats.loc[host_stats["listing_count"] >= 2, "host_id"]
+three_ids = host_stats.loc[host_stats["listing_count"] >= 3, "host_id"]
+busy_single = df.loc[df["host_id"].isin(host_stats.loc[host_stats["listing_count"] == 1, "host_id"])
+                     & (df["availability_365"] > 120), "host_id"]
+n_2plus_listings = int(df["host_id"].isin(multi_ids).sum())
+broad_ids = pd.concat([multi_ids, busy_single]).drop_duplicates()
+t_2plus_listings = fmt(n_2plus_listings)
+t_broad_hosts = fmt(broad_ids.nunique())
+t_active_homes_share = f"{len(df) / london_dwellings:.1%}"
+t_max_homes_share = f"{df['host_id'].isin(broad_ids).sum() / london_dwellings:.1%}"
+_share = historical_bin_counts.pivot(index="snapshot_year", columns="bin", values="listings_share_%")
+t_single_2019, t_single_2026 = f"{_share.loc['2019', 'Single']:.0f}%", f"{_share.loc['2026', 'Single']:.0f}%"
+t_mega_2019, t_mega_2026 = f"{_share.loc['2019', '20+']:.0f}%", f"{_share.loc['2026', '20+']:.0f}%"
+_caught = q1_occupancy[q1_occupancy["host_id"].isin(multi_ids)]
+t_br_share = f"{(_caught['availability_365'].ge(140) & _caught['central_nights'].ge(70)).mean():.0%}"
+_stay = rent_matches[["mean_stay_nights"]].assign(m=rent_matches["minimum_nights"].astype(float)).max(axis=1)
+_n365 = ((rent_matches["number_of_reviews_ltm"] / 0.50) * _stay).clip(upper=365)
+_gap365 = _n365 * rent_matches["nightly_price"] - rent_matches["annual_rent"]
+t_cap_diff = f"£{_gap365.median() - gap.median():,.0f}"   # how much higher the median gap is with a 365-night cap
+t_stay_min, t_stay_max = f"{stay_by_area['mean_stay_nights'].min():.1f}", f"{stay_by_area['mean_stay_nights'].max():.1f}"
+```
+
+```{python}
+#| output: false
+#Identify availability cutoff for tiers
+availability_cutoff = 120
+
+#Sort hosts by lisitng
+single_hosts = host_stats[host_stats['listing_count'] == 1]['host_id']
+two_listing_hosts = host_stats[host_stats['listing_count'] == 2]['host_id']
+three_plus_hosts = host_stats[host_stats['listing_count'] >= 3]['host_id']
+
+#Identify the listings in each tier.
+tier_listings = {
+    'Tier 0': df[df['host_id'].isin(single_hosts) & (df['availability_365'] <= availability_cutoff)],
+    'Tier 1': df[df['host_id'].isin(single_hosts) & (df['availability_365'] > availability_cutoff)],
+    'Tier 2': df[df['host_id'].isin(two_listing_hosts)],
+    'Tier 3': df[df['host_id'].isin(three_plus_hosts)],
+}
+
+#sort the hosts and listings in each tier
+rows = []
+for tier, listings in tier_listings.items():
+    rows.append({'tier': tier, 'hosts': listings['host_id'].nunique(), 'listings': len(listings)})
+tier_stats = pd.DataFrame(rows).set_index('tier')
+
+#Tier stats for table in section 3
+tier_stats['hosts_share'] = tier_stats['hosts'] / tier_stats['hosts'].sum()
+tier_stats['listings_share'] = tier_stats['listings'] / len(df)
+tier_stats['homes_share'] = tier_stats['listings'] / london_dwellings
+
+#Useful numbers for inlince writing
+t_tier0_hosts = fmt(tier_stats.loc['Tier 0', 'hosts'])
+t_tier1_hosts = fmt(tier_stats.loc['Tier 1', 'hosts'])
+t_tier2_hosts = fmt(tier_stats.loc['Tier 2', 'hosts'])
+t_tier3_hosts = fmt(tier_stats.loc['Tier 3', 'hosts'])
+t_tier3_listings = fmt(tier_stats.loc['Tier 3', 'listings'])
+t_tier3_share = f"{tier_stats.loc['Tier 3', 'listings_share']:.0%}"
+t_tier3_host_share = f"{tier_stats.loc['Tier 3', 'hosts_share']:.0%}"
+t_tier23_homes_share = f"{tier_stats.loc[['Tier 2', 'Tier 3'], 'homes_share'].sum():.1%}"
+```
+
+## Executive Summary
+
+-Do at the end!
+
+## Airbnb exposed through scandal
+
+The advisor for Social Mobility and his scandal showcases two separate problems. First, letting a council home on Airbnb is tenancy fraud, which is a criminal offense [@pfsa2013]. This needs enforcement, if this was not a council house though, letting two private homes is legal within limits and thus raises the real question of whether Airbnb is out of control in London.
+
+Here we take "out of control" to mean whole homes that are let so often that they are unable to be rented long term to tenants, and that rules like the 90-day limit are unable to be enforced. In Sections 1 and 2 we answer the question of the scale of Airbnb activity in London. In Section 3 we investigate which hosts are most responsible for Airbnb activity in London. Section 4 showcases how the oppositions proposal would affect different relevant stakeholders. Finally Section 5 explains how this story of Airbnb in London can be reframed more positively for The Mayor of London.
+
+## Assumptions made in this brief
+
+- May go into code comments instead ask group, saves word counts
+
+## Finding 1. Airbnb activity most notable within London's centre
+
+Active listings in London (September 2026) totalled `{python} t_active`. This occured at `{python} t_london_rate` for every 1,000 homes in London [@insideairbnb2026london; @mhclg2026stock]. Of the total housing stock that accounts for only `{python} t_active_homes_share`. That means that for most of London Airbnb is not out of control.
+
+The centre of London is different however, `{python} t_top4_names` hold `{python} t_top4_listing_share` of active listings but only `{python} t_top4_stock_share` of homes (@fig-q1-active-rate-map). We can see that Westminster has `{python} t_wm_rate` listings per 1,000 homes, which is `{python} t_wm_multiple` times the London rate.
+
+```{python}
+#| label: fig-q1-active-rate-map
+#| fig-pos: "H"
+#| fig-cap: "**Active listings per 1,000 homes, by neighbourhood (MSOA), September 2026.** Right: central London. Source: Inside Airbnb; HMRC [@hmrc2026ctsop]."
+#| fig-alt: "A London overview and a central London enlargement linked by two grey lines, with Westminster and the City of London labelled."
+#| echo: false
+
+from matplotlib.cm import ScalarMappable
+from matplotlib.colors import Normalize
+from matplotlib.patches import ConnectionPatch, Rectangle
+
+rate = "listings_per_1k_dwellings"
+borough_shapes = msoa.dissolve(by="lad22cd").geometry
+focus_codes = borough_rates.nlargest(4, "active_per_1000")["GSS_CODE"]
+xmin, ymin, xmax, ymax = borough_shapes.loc[focus_codes].total_bounds
+padding = 800  # metres in British National Grid
+left, bottom = xmin - padding, ymin - padding
+right, top = xmax + padding, ymax + padding
+
+cmap = "brief" 
+norm = Normalize(vmin=0, vmax=msoa_info_map[rate].max())
+fig, (overview_ax, zoom_ax) = plt.subplots(
+    ncols=2, figsize=(8.6, 4.6), layout="constrained",
+    gridspec_kw={"width_ratios": [1, 1.17]},
+)
+
+for ax, title in [
+    (overview_ax, "Greater London"),
+    (zoom_ax, "Central London detail"),
+]:
+    msoa_info_map.plot(
+        ax=ax, column=rate, cmap=cmap, norm=norm, linewidth=0,
+    )
+    borough_shapes.boundary.plot(ax=ax, color="#535C66", linewidth=0.5)
+    ax.set_title(title, loc="left", fontsize=12, pad=7)
+    ax.set_anchor("N")
+    ax.set_axis_off()
+
+overview_ax.add_patch(Rectangle(
+    (left, bottom), right - left, top - bottom,
+    fill=False, edgecolor="#535C66", linewidth=1.0, linestyle="--",
+))
+zoom_ax.set(xlim=(left, right), ylim=(bottom, top))
+
+for box_y, zoom_y in [(top, 1), (bottom, 0)]:
+    line = ConnectionPatch(
+        xyA=(right, box_y), coordsA="data", axesA=overview_ax,
+        xyB=(0, zoom_y), coordsB="axes fraction", axesB=zoom_ax,
+        color="#737b84", linewidth=0.75, alpha=0.78, clip_on=False,
+    )
+    line.set_in_layout(False)
+    fig.add_artist(line)
+
+for code, name, offset, alignment in [
+    ("E09000033", "Westminster", (-12, -17), "right"),
+    ("E09000001", "City of London", (5, 18), "right"),
+]:
+    point = borough_shapes.loc[code].representative_point()
+    zoom_ax.annotate(
+        name, xy=(point.x, point.y), xytext=offset,
+        textcoords="offset points", ha=alignment, va="center",
+        fontsize=9, color="#293642",
+        arrowprops={"arrowstyle": "-", "color": "#535C66", "lw": 0.65},
+        bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.9, "pad": 1.3},
+    )
+
+fig.colorbar(
+    ScalarMappable(norm=norm, cmap=cmap), ax=[overview_ax, zoom_ax],
+    orientation="horizontal", shrink=0.60, fraction=0.045, pad=0.05, panchor=False,
+    label="Active entire-home listings per 1,000 dwellings",
+)
+plt.show()
+```
+
+We can also see that the number of active listings has not risen by a large margin. In 2021, during COVID, there were only `{python} t_hist_2021` active listings, compared to `{python} t_hist_2025` in 2025 and `{python} t_hist_2026` in 2026. This showcases only a slight increase from pre-COVID `{python} t_hist_2019` active listings in 2019.
+
+This means the pressure is local, so a citywide tax would disproportionately affect areas where Airbnb poses little problem.
+
+```{python}
+#| label: fig-q1-history
+#| fig-pos: "H"
+#| fig-cap: "**Active listings in London, 2019–2026.** Snapshot months can vary. Source: Inside Airbnb."
+fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+
+#Create a grey time span background for covid (Asked ChatGPT to help with this but not give code and it directed me to https://www.geeksforgeeks.org/python/how-to-highlight-a-time-range-in-time-series-plot-in-python-with-matplotlib/and https://matplotlib.org/stable/gallery/subplots_axes_and_figures/axhspan_demo.html)
+covid_start, covid_end = pd.Timestamp("2020-01-30"), pd.Timestamp("2021-12-01")
+ax.axvspan(covid_start, covid_end, color=GREY, alpha=0.2, linewidth=0, zorder=0)
+ax.text(covid_start + (covid_end - covid_start) / 2, counts.max() * 1.1,
+        "Covid-19", ha="center", va="top", fontsize=9, color="#555B61")
+
+ax.plot(dates, counts, marker="o", color=BLUE)
+ax.set_xticks(dates, labels=dates.dt.strftime("%b\n%Y"))
+ax.set(ylabel="Recently reviewed entire-home listings", ylim=(0, counts.max() * 1.15))
+ax.yaxis.set_major_formatter("{x:,.0f}")
+for index in [0, 2, 6, 7]:
+    ax.annotate(
+        f"{counts.iloc[index]:,}",
+        (dates.iloc[index], counts.iloc[index]),
+        xytext=(0, -16 if index == 2 else 8),
+        textcoords="offset points",
+        ha="center",
+    )
+plt.show()
+```
+
+## Finding 2. Incentive to short let exists and 1/3 listings possibly break the 90-day rule
+
+In London, a home is allowed to be let short-term for up to 90 nights a year without a planning permission [@govuk2016planning]. We estimate that `{python} t_over90` of a total `{python} t_active` active listings (`{python} t_over90_share`) went over that limit. When testing other possible formulations found in literature, this gives `{python} t_over90_low` to `{python} t_over90_high` estimates, with Westminister having the highest share [@insideairbnb_assumptions; @garcialopez2020] (@tbl-q1-90-nights) (@fig-q1-over90-map). 
+
+```{python}
+#| label: tbl-q1-90-nights
+#| tbl-cap: "Listings estimated above 90 nights, by share of stays reviewed."
+#| echo: false
+rows = [
+    "| Assumed review rate | Listings estimated above 90 nights |",
+    "|---|---:|",
+]
+for rate in (0.305, 0.50, 0.72):
+    count = estimate_nights(rate).gt(90).sum()
+    rows.append(f"| {rate:.1%} | {count:,} |")
+
+Markdown("\n".join(rows))
+```
+
+```{python}
+#| label: fig-q1-over90-map
+#| fig-cap: "**Listings estimated above 90 nights in the past year, by borough.** Central review rate scenario. Source: Inside Airbnb; ONS."
+
+gdf = gpd.GeoDataFrame(q1_occupancy.rename(columns={'neighbourhood_cleansed': 'borough'}),
+                       geometry=gpd.points_from_xy(q1_occupancy.longitude, q1_occupancy.latitude,
+                                                   crs='epsg:4326'))
+# Change CRS to British National Grid.
+gdf = gdf.to_crs(epsg=27700)
+
+gdf['estimated_nights_let'] = gdf['central_nights']
+illegal_listings = gdf[gdf['estimated_nights_let'] > 90]
+
+# Count the number of illegal listings in each borough.
+illegal_listings_count = illegal_listings.groupby('borough', observed=True).agg(
+    listings_count = ('id', 'count')
+).reset_index()
+
+# Join these listings with boroughs geo dataframe.
+illegal_listings_map = boroughs.merge(illegal_listings_count, how='left', left_on='name', right_on='borough')
+
+fig, ax = plt.subplots(1, 1, figsize=(8, 5.5))
+
+illegal_listings_map.plot(
+    ax=ax,
+    column='listings_count',
+    cmap='brief',
+    scheme='natural_breaks',
+    k=5,
+    legend=True,
+    legend_kwds={'title': 'Listings', 'fmt': '{:,.0f}', 'loc': 'upper left', 'bbox_to_anchor': (1, 1), 'frameon': False}
+);
+ax.set_axis_off()   
+```
+
+The reasons for this discrepency across space is money. `{python} t_matched` listing's short-term letting income were able to be compared to a the median long-term tenancy rent figures for a similar home in the same borough as MSOA data was unavailable [@ons2026rents]. `{python} t_positive` of short-term lets earned more than a tenant would pay for the property. This resulted in a median `{python} t_gap_median` a year difference, or `{python} t_premium` more than a long-term let. Once again we note that the rent gap is widest in the city centre. In Westminsiter is is `{python} t_wm_gap` and in Cameden it is `{python} t_cam_gap`. This can be visualized to show how extra income made through short-term lets is centralized in London's historically wealthy districts and provides incentives for homes to convert from long-term renting to short-term letting [@wachsmuth2018rentgap] (@fig-q1-rent-gap-map).
+
+Ultimately, we are unable to determine, from accessible data, whether properties have access to planning permissions to exceed the 90-day rule but we can note that of those who do they are rewarded financially. 
+
+```{python}
+#| label: fig-q1-rent-gap-map
+#| fig-cap: "**Extra income earned above long-term rent from listings let over 90 nights, by neighbourhood (£ thousand a year).** Grey: none. Source: Inside Airbnb; ONS."
+
+
+borough_outlines = msoa.dissolve(by = 'lad22cd')
+ym_msoa = rent_matches.merge(joined[['id', 'msoa21cd']], on = 'id', how = 'inner')   
+ym_msoa['gap'] = ym_msoa['gross_revenue_difference']                                 
+ym_msoa['beats_rent'] = ym_msoa['gap'] > 0                                           
+ym_msoa['extra'] = ym_msoa['gap'].clip(lower = 0)
+
+#summary by msoa
+money = ym_msoa.groupby('msoa21cd').agg(homes = ('id', 'size'),
+                                         beats_rent_pct = ('beats_rent', 'mean'),
+                                         extra_income_k = ('extra', 'sum')).reset_index()
+money['beats_rent_pct'] *= 100
+money['extra_income_k'] /= 1000
+
+#Find where no homes beat the rent and make them grey
+money.loc[money['extra_income_k'] == 0, 'extra_income_k'] = None
+
+#map of the which MSOAs make the most money compared to rent.
+map_data = msoa.merge(money, on = 'msoa21cd', how = 'left')
+
+fig, ax = plt.subplots(figsize = (8, 6.4))
+msoa.plot(ax = ax, color = '#e8e8e8', linewidth = 0)
+map_data.dropna(subset = ['extra_income_k']).plot(column = 'extra_income_k', ax = ax, cmap = 'brief', linewidth = 0,
+                                                  scheme = 'quantiles', k = 5,
+                                                  legend = True,
+                                                  legend_kwds = {'title': '£k above rent','loc': 'upper left', 'bbox_to_anchor': (1, 1), 'fontsize': 10,
+                                                                 'frameon':False, 'fmt': '{:,.0f}'})
+borough_outlines.boundary.plot(ax = ax, color = 'white', linewidth = 0.6)
+ax.set_axis_off()
+plt.show()
+```
+
+## Finding 3. A small group of professional hosts runs most listings
+
+The opposition's proposal targets "professional landlords", but this category is not clearly defined and changes in this definition would change the entire scope of their taxation scheme. In addition, a binary of profession vs non-professional obfuscates the relative impact that hosts like the `{python} t_mega_hosts` accounts running 20 or more have on the housing market in London compared to other hosts. 
+
+These binaries are important because whoever draws that line decides who gets affected by the oppositions proposal and who doesnt [@dignazio2020, ch. 4]. A single binary also invites attempts at gaming the system where hosts will attempt to split listings across multiple people or accounts to not fall within the population subject to the oppositions proposal. We therefore propose a tiered system of professionalism similar to the systems of Greece and Italy, which both treat private homes letting three or more homes in the short-term as buisnesses isntead [@aade2024str; @piemonte2026locazioni]. 
+
+- Tier 0, Home Sharers: operate one active listing which is advertised for 120 days a year or less.
+- Tier 1, Likely Short-Let Home Hosts: operate one active listing which is advertised for more than 120 days a year, adapted from Shabrina, Arcaute and Batte [-@shabrina2022airbnb].
+- Tier 2, Small Portfolio Hosts: operate 2 active listings.
+- Tier 3, Buisnesses: operate 3 or more active listings.
+
+```{python}
+#| label: tbl-q2-tiers
+#| tbl-cap: "Hosts and listings by tier, September 2026."
+
+from IPython.display import Markdown
+
+# Build the table one tier at a time.
+rows = [
+    "| Tier | Hosts | Listings | % of listings | % of homes |",
+    "|:-----|------:|------:|------:|------:|",
+]
+for tier in ['Tier 0', 'Tier 1', 'Tier 2', 'Tier 3']:
+    row = tier_stats.loc[tier]
+    rows.append(
+        f"| {tier} | {row['hosts']:,.0f} | {row['listings']:,.0f} "
+        f"| {row['listings_share']:.1%} | {row['homes_share']:.2%} |"
+    )
+Markdown("\n".join(rows))
+```
+
+As can be seen Tier 3 forms `{python} t_tier3_host_share` of all hosts but actually runs `{python} t_tier3_share` of all listings in London (@tbl-q2-tiers). If we assume that the opposition's proposal assumes professionals are those that would fit the Social Mobility advisor's profile then this would affect Tiers 2 and 3 which account for `{python} t_2plus` hosts and `{python} t_2plus_listings` listings, which total {python} t_tier23_homes_share` of London's homes. If we add in Tier 1 to this, it actually only raises this share to `{python} t_max_homes_share`.
+
+The trend of Airbnb in London is towards business. From 2019 the share of listings operated by single listing hosts (Tier 1 and 2) has falled from `{python} t_single_2019` to `{python} t_single_2026` in 2026. Hosts with 20 or more listings termed "mega hosts" but still contained within Tier 3 have actually increased from `{python} t_mega_2019` to `{python} t_mega_2026` (@fig-q2-portfolio-share), follwoing the trend of other European cities [@kirchner2024]. Tiers 1-3 also show clustering in the same central neighbourhoods as previously noted in Section 1 (@fig-q2-professional-map). 
+
+```{python}
+#| label: fig-q2-portfolio-share
+#| fig-cap: "** The Share of active listings by number of listings per host, 2019 – 2026.** Source: Inside Airbnb."
+
+fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+sns.lineplot(
+    ax=ax,
+    data=historical_bin_counts,
+    x='snapshot_year',
+    y='listings_share_%',
+    hue='bin',
+    marker='o',
+    linewidth=2,
+    palette=PORTFOLIO_COLOURS
+)
+ax.set(xlabel=None, ylabel='% of active entire-home listings', ylim=(0, None))
+ax.legend(title='Listings per host', frameon=False, ncols=5, loc='upper center', bbox_to_anchor=(0.5, -0.1))
+plt.show()
+```
+
+It then makes sense to charge landlords based on their tier of professionalism and not by a binary. Hosts with more homes should pay more as they account for a minority of the hosts but a majority of all listings showcasing their relative pressure on the hosuing market. In addition, this disincentivizes gaming the system as splitting up listings still incurrs a relative charge versus no charge at all under the opposition's proposal. A possible proposal would be to have Tier 0 hosts register their properties. Tier 1 hosts would face the 90-day enforcement rule. Tier 2 would pay the already existing second home Council Tax premium [@mhclg2024premium]. Finally, Tier 3 would require a license and be taxed using higher business rates.
+
+```{python}
+#| label: fig-q2-professional-map
+#| fig-cap: "**Listings of professional hosts per 1,000 homes in central London.** Hosts in Tiers 1 to 3. Source: Inside Airbnb; HMRC."
+
+gdf = gpd.GeoDataFrame(df,
+                       geometry=gpd.points_from_xy(df.longitude, df.latitude,
+                                                   crs='epsg:4326'))
+gdf = gdf.to_crs(epsg=27700)
+msoa_dwellings = stock
+
+#Params for pro hosts
+listing_count = 2
+availability_cutoff = 120
+
+#Hosts that meet the criteria
+multi_listing_hosts = host_stats[host_stats['listing_count'] >= listing_count]['host_id']
+
+#Listings owned by these hosts
+prof_host_listings_gdf = gdf[(gdf['availability_365'] > availability_cutoff) | gdf['host_id'].isin(multi_listing_hosts)]
+
+msoa_prof_info_map = msoa.merge(msoa_dwellings, how='left', left_on='msoa21cd', right_on='ecode')
+
+#Number of listings in each msoa
+prof_host_map_joined = gpd.sjoin(prof_host_listings_gdf, msoa, how='inner', predicate='within')
+msoa_counts = prof_host_map_joined.groupby('msoa21cd').size()
+
+#Add the countes to the geodf
+msoa_prof_info_map['listing_count'] = msoa_prof_info_map['msoa21cd'].map(msoa_counts).fillna(0)
+msoa_prof_info_map['listings_per_1k_dwellings'] = msoa_prof_info_map['listing_count'] / (msoa_prof_info_map['all_properties'] / 1000)
+
+fig, ax = plt.subplots(figsize=(8, 5.6))
+
+msoa_prof_info_map.plot(
+    ax=ax,
+    column='listings_per_1k_dwellings',
+    cmap='brief',
+    scheme='natural_breaks',
+    k=5,
+    legend=True,
+    legend_kwds={'title': 'Listings per\n1,000 homes', 'fmt': '{:.0f}', 'loc': 'upper left', 'bbox_to_anchor': (1, 1), 'frameon': False}
+);
+
+boroughs.plot(
+    ax=ax,
+    facecolor='none',
+    edgecolor='#333333',
+    linewidth=0.8
+);
+
+#Add nampes for each borough
+for i, row in boroughs.iterrows():
+    point = row.geometry.representative_point()
+    ax.annotate(
+        text=row['name'],
+        xy=(point.x, point.y),
+        ha='center',
+        va='center',
+        fontsize=9,
+        path_effects=HALO
+    )
+
+ax.set_xlim(520000, 540000);
+ax.set_ylim(175000, 189000);
+ax.set_axis_off()
+```
+
+## 4. Review of the opposition's proposal. 
+
+The Mayor should first ask who would pay more and whether higher bills would encourage long-term letting.
+
+A register would show the Mayor where short lets cluster. Boroughs could identify operators by address and check frequently let homes first. Section 1’s central scenario assumes guests review 50% of stays. Using each borough’s average stay in 2025 [@ons2026stays], we estimate that 10,972 active entire-home listings exceeded 90 nights in the year to September 2026. Across three review rates, the figure ranges from 7,681 to 16,139. To establish a breach, boroughs must check actual nights let per calendar year and any planning permission [@govuk2016planning].
+
+However, defining ‘professional’ more broadly increases enforcement costs. Lowering the threshold from three active entire-home listings per account to two raises the caseload from 1,982 to 3,368 accounts (Section 2). Those 1,386 additional accounts cover 2,772 listings.
+
+Boroughs collect Council Tax and the Mayor sets the Greater London Authority’s share [@q4gla2026]. Since April 2025, boroughs have had discretion to charge up to 100% extra on qualifying second homes [@mhclg2024premium]. The premium excludes commercial lets paying business rates [@q4businessrates]. Extra revenue may fall short of enforcement costs.
+
+More long-term lets would give tenants greater choice. Fewer guests coming and going could improve neighbours’ privacy and sense of security. Where short lets continue, boroughs could contact registered operators about late-night noise or uncollected rubbish.
+
+Yet higher Council Tax may not persuade hosts to switch. We matched 9,512 of the 10,972 listings to September 2026 median rents by borough and bedroom count [@ons2026rents]. Estimated gross short-let revenue exceeded annual rent for 73.0% of matched listings. The median annual gap was £11,868 and the median premium 42.9%. The share and median gap were 76.8% and £21,051 in Westminster, and 80.4% and £17,460 in Camden.
+
+These estimates use advertised prices and exclude operating costs. Compare each home’s extra annual Council Tax with the difference in annual net returns from short and long lets. Hosts may keep letting short term if the difference covers the tax. Residents who occasionally let their homes could lose income if classed as professionals.
+
+Long-term tenancies could ease local housing pressure [@shabrina2022airbnb]. Of London’s 33,402 entire-home listings reviewed in the year to September 2026, 11,458 (34.3%) were in Westminster, the City of London, Kensington and Chelsea, and Camden [@insideairbnb2026london]. Westminster alone accounted for 5,338 (16.0%).
+
+Nearby hotels could gain bookings and handle arrivals on site. But local shops and restaurants could lose customers if peak-season accommodation shortages send visitors elsewhere. Shorter or cancelled trips could reduce spending citywide. Several listings may represent one home. Counts alone cannot predict changes in housing supply or visitor spending.
+
+Use England’s national register, expected in March 2027, to avoid duplication [@q4register2026]. Ask boroughs charging the premium which operators paid more, how many registered homes returned to long-term use and how much they spent on enforcement. Extend the premium only if it reaches commercial operators and the housing gains justify the cost.
+
+## 5. How to reframe this scandal
+
+In order to reframe this scandal, it must first be framed around "social mobility". This term is a political one and can mean various different things. For the hosts that own homes, Airbnb income could be a way to help with living costs as Airbnb themselves say that a third of UK hosts use the income to combat rising cost of living [@Abnbsurvey]. This finding can be seen as unreliable though, as Airbnb have been nown to shape it's data to form favorable narratives for iteslf in the past [@cox2016]. On the contrary, low income Londoners increasingly depend on private renting and houses removed from the long-term rental market present a negative exertality of the business. It should also be noted that housing that is secure is the basis for other kinds of social mobility to occur [@smc2026], so this reframing of the scandal only works if the Mayor's office puts renters first and forefront. 
+
+London, thus, has two Airbnbs: `{python} t_single_host_share` of hosts let out only a single listing, possibly to help out with living costs, whie a professional minority of hosts runs most listings and takes homes away from prospective long-term renters. In Berlin, for example, rules that were aimed at commercial listings were able to return homes to the rental market, whereas rules that hit occasional hosts renting our their house while on holidy for example, did not [@duso2024].
+
+This means that the Mayor can still adopt the oppositions goal of reining in Airbnb in London without using it's specific policy, showcasing awareness but not fragility. To do so the Mayor can consider backing the national short-let register rather than building a London-specific one [@q4register2026]. This could then be used to find lisitings that exceed the 90-day rule. Moreover, the Mayor can instead make the case for charging by tier of professionalism. Lastly, the Mayor can also match short-let data with council tenancy records to catch cases like that of the Social Mobility advisor's where tenancy fraud is committed. 
+
+Honesty should however be extended. The scale of Airbnb in London acounts for less than 1% of the total housing stock, and while these measures will be useful in the long term as trends show increasing professionalization of Airbnb and increasing pressure on the housing market, these policies will not solve the housing affordability crisis. 
+
+## References {.unnumbered}
+
+::: {#refs}
+:::
