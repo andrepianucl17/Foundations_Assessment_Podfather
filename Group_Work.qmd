@@ -1501,10 +1501,6 @@ tier_stats['listings_share'] = tier_stats['listings'] / len(df)
 tier_stats['homes_share'] = tier_stats['listings'] / london_dwellings
 ```
 
-## Executive Summary
-
--Do at the end!
-
 ## Airbnb exposed through scandal
 
 The advisor for Social Mobility and his scandal showcases two separate problems. First, letting a council home on Airbnb is tenancy fraud, which is a criminal offense [@pfsa2013]. This needs enforcement, if this was not a council house though, letting two private homes is legal within limits and thus raises the real question of whether Airbnb is out of control in London.
