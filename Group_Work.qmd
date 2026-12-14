@@ -244,11 +244,16 @@ references:
 
 ## Declaration of Authorship {.unnumbered .unlisted}
 
-We, \[insert your group's names\], pledge our honour that the work presented in this assessment is our own. Where information has been derived from other sources, we confirm that this has been indicated in the work. Where a Large Language Model such as ChatGPT has been used we confirm that we have made its contribution to the final submission clear.
+We, The Podfather, pledge our honour that the work presented in this assessment is our own. Where information has been derived from other sources, we confirm that this has been indicated in the work. Where a Large Language Model such as ChatGPT has been used we confirm that we have made its contribution to the final submission clear.
 
-Date:
+Date: December 14, 2026
 
-Student Numbers:
+Student Numbers: 
+- Andre Piantini: 26105141
+- Wanting Sun: 26060559
+- Yiyuan Huang: 25039392
+- Ray Song: 26066418
+- Conor Holden: 26204340
 
 ## Priorities for Feedback
 
