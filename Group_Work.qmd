@@ -759,10 +759,6 @@ for i in int_cols:
 df.info()
 ```
 
-### Compliance
-In the central scenario, an estimated **10,972 recently reviewed entire-home listings** exceeded 90 nights over the preceding 12 months, about a third of the recently reviewed sample. To estimate nights let, we divided each listing’s review count by an assumed **50.0% review rate**, then multiplied by the borough’s average short-let stay using 2025 ONS data [@gla2020shortlets; @ons2026stays].
-
-We also tested review rates of **30.5% and 72.0%**, keeping each borough’s average stay fixed and capping estimated nights at 365. Across the three scenarios, the estimated number of listings let for more than 90 nights ranged from **7,681 to 16,139** (see @tbl-q1-90-nights).
 
 ```{python}
 #| output: false
@@ -997,36 +993,13 @@ panel = pd.read_parquet("data/clean/London-listings-all-snapshots.parquet")
 snapshot_2026 = panel.loc[panel["snapshot"].astype(str).eq("20260917")]
 active_2026 = snapshot_2026.loc[snapshot_2026["active_entire_home"]].copy()
 
-data_path = "https://orca.casa.ucl.ac.uk/~jreades/data/20260917-London-listings.csv.gz"
-listings = pd.read_csv(
-    data_path,
-        usecols=[
-    "id", "room_type", "number_of_reviews_ltm", "neighbourhood_cleansed",
-    "property_type", "name", "description", "price", "bedrooms", "first_review",
-],
-    dtype={"id": "string"},
-)
-
-assert listings["id"].notna().all(), "Missing listing IDs"
-assert listings["id"].is_unique, "Duplicate listing IDs"
-
-print(f"All listings: {len(listings):,}")
-entire = listings.loc[listings["room_type"] == "Entire home/apt"]
-active = entire.loc[entire["number_of_reviews_ltm"] > 0]
-non_hotel_ids = snapshot_2026.loc[
-    ~snapshot_2026["likely_hotel"] & snapshot_2026["minimum_nights"].fillna(0).lt(90), "id"
-]
-entire = entire.loc[entire["id"].isin(non_hotel_ids)]
-active = entire.loc[entire["number_of_reviews_ltm"] > 0]
-
-print(f"Entire-home listings (excluding likely hotels): {len(entire):,}")
-print(f"Entire-home listings with a recent review: {len(active):,}")
+print(f"All listings: {len(active_2026):,}")
 ```
 
 ```{python}
 #| output: false
 
-active_by_borough = active.groupby("neighbourhood_cleansed")["id"].nunique()
+active_by_borough = active_2026.groupby("borough")["id"].nunique()
 top_five = active_by_borough.nlargest(5).rename_axis("Borough")
 top_five.reset_index(name="Active entire-home listings")
 ```
@@ -1073,7 +1046,7 @@ borough_rates["active_per_1000"] = (
     borough_rates["active_entire_listings"] / borough_rates["dwellings_2025"] * 1_000
 )
 
-entire_by_borough = entire.groupby("neighbourhood_cleansed")["id"].nunique()
+entire_by_borough = active_2026.groupby("borough")["id"].nunique()
 borough_rates["entire_listings"] = borough_rates["borough"].map(entire_by_borough)
 
 borough_rates["entire_per_1000"] = (
@@ -1526,6 +1499,13 @@ for i in [1, 2, 3]:
 ```
 
 ```{python}
+
+def fmt(x):
+    return f"{x:,.0f}"
+
+```
+
+```{python}
 #| output: false
 
 def fmt(x):
@@ -1639,7 +1619,7 @@ tier_stats['hosts_share'] = tier_stats['hosts'] / tier_stats['hosts'].sum()
 tier_stats['listings_share'] = tier_stats['listings'] / len(df)
 tier_stats['homes_share'] = tier_stats['listings'] / london_dwellings
 
-#Useful numbers for inlince writing
+#Useful numbers for inline writing
 t_tier0_hosts = fmt(tier_stats.loc['Tier 0', 'hosts'])
 t_tier1_hosts = fmt(tier_stats.loc['Tier 1', 'hosts'])
 t_tier2_hosts = fmt(tier_stats.loc['Tier 2', 'hosts'])
@@ -1666,9 +1646,9 @@ Here we take "out of control" to mean whole homes that are let so often that the
 
 ## Finding 1. Airbnb activity most notable within London's centre
 
-Active listings in London (September 2026) totalled `{python} t_active`. This occured at `{python} t_london_rate` for every 1,000 homes in London [@insideairbnb2026london; @mhclg2026stock]. Of the total housing stock that accounts for only `{python} t_active_homes_share`. That means that for most of London Airbnb is not out of control.
+Active listings in London (September 2026) totalled `{python} t_active`. This translates to an average rate of `{python} t_london_rate` listings for every 1,000 homes in London [@insideairbnb2026london; @mhclg2026stock]. Of the total housing stock that accounts for only `{python} t_active_homes_share`. That means that, for most of London, Airbnb is not out of control.
 
-The centre of London is different however, `{python} t_top4_names` hold `{python} t_top4_listing_share` of active listings but only `{python} t_top4_stock_share` of homes (@fig-q1-active-rate-map). We can see that Westminster has `{python} t_wm_rate` listings per 1,000 homes, which is `{python} t_wm_multiple` times the London rate.
+The centre of London is different, however. `{python} t_top4_names` hold `{python} t_top4_listing_share` of active listings but only `{python} t_top4_stock_share` of homes (@fig-q1-active-rate-map). We can see that Westminster has `{python} t_wm_rate` listings per 1,000 homes, which is `{python} t_wm_multiple` times the overall London rate.
 
 ```{python}
 #| label: fig-q1-active-rate-map
@@ -1744,9 +1724,9 @@ fig.colorbar(
 plt.show()
 ```
 
-We can also see that the number of active listings has not risen by a large margin. In 2021, during COVID, there were only `{python} t_hist_2021` active listings, compared to `{python} t_hist_2025` in 2025 and `{python} t_hist_2026` in 2026. This showcases only a slight increase from pre-COVID `{python} t_hist_2019` active listings in 2019.
+We can also see that, since 2019, the number of active listings has not risen by a large margin. In 2019, right before COVID, there were  `{python} t_hist_2019` active listings, compared to `{python} t_hist_2025` in 2025 and `{python} t_hist_2026` in 2026. This showcases only a slight increase from the pre-COVID levels. Since 2021, listing counts have rebounded back to just above pre-COVID levels.
 
-This means the pressure is local, so a citywide tax would disproportionately affect areas where Airbnb poses little problem.
+This means that pressure is local, so a citywide tax would disproportionately affect areas where Airbnb poses little problem. As such, we suggests linking policy to professionalism. 
 
 ```{python}
 #| label: fig-q1-history
@@ -1777,7 +1757,7 @@ plt.show()
 
 ## Finding 2. Incentive to short let exists and 1/3 listings possibly break the 90-day rule
 
-In London, a home is allowed to be let short-term for up to 90 nights a year without a planning permission [@govuk2016planning]. We estimate that `{python} t_over90` of a total `{python} t_active` active listings (`{python} t_over90_share`) went over that limit. When testing other possible formulations found in literature, this gives `{python} t_over90_low` to `{python} t_over90_high` estimates, with Westminister having the highest share [@insideairbnb_assumptions; @garcialopez2020] (@tbl-q1-90-nights) (@fig-q1-over90-map). 
+In London, a home is allowed to be let short-term for up to 90 nights a year without planning permission [@govuk2016planning]. We estimate that `{python} t_over90` of a total `{python} t_active` active listings (`{python} t_over90_share`) went over that limit. When testing other possible formulations found in literature, this gives `{python} t_over90_low` to `{python} t_over90_high` estimated lisitngs, with Westminister having the highest share [@insideairbnb_assumptions; @garcialopez2020] (@tbl-q1-90-nights) (@fig-q1-over90-map). 
 
 ```{python}
 #| label: tbl-q1-90-nights
@@ -1829,9 +1809,9 @@ illegal_listings_map.plot(
 ax.set_axis_off()   
 ```
 
-The reasons for this discrepency across space is money. `{python} t_matched` listing's short-term letting income were able to be compared to a the median long-term tenancy rent figures for a similar home in the same borough as MSOA data was unavailable [@ons2026rents]. `{python} t_positive` of short-term lets earned more than a tenant would pay for the property. This resulted in a median `{python} t_gap_median` a year difference, or `{python} t_premium` more than a long-term let. Once again we note that the rent gap is widest in the city centre. In Westminsiter is is `{python} t_wm_gap` and in Cameden it is `{python} t_cam_gap`. This can be visualized to show how extra income made through short-term lets is centralized in London's historically wealthy districts and provides incentives for homes to convert from long-term renting to short-term letting [@wachsmuth2018rentgap] (@fig-q1-rent-gap-map).
+The reasons for this discrepency across space is money. Of all 2026 listings, `{python} t_matched` were matched to similar homes in the same London boroughs. This allowed us to compare short-term letting income to the median long-term tenancy rent in each borough [@ons2026rents]. Our results show that, throughout London, `{python} t_positive` of short-term lets earned more than had they been rented to a tenant. This resulted in a median `{python} t_gap_median` a year difference, or `{python} t_premium` more than a long-term let. Once again we note that the rent gap is widest in the city centre. In Westminsiter it is `{python} t_wm_gap`, and in Camden it is `{python} t_cam_gap`. This can be visualized to show how extra income from short-term lets is centralized in London's historically wealthy districts and provides incentives for homes to convert from long-term renting to short-term letting [@wachsmuth2018rentgap] (@fig-q1-rent-gap-map).
 
-Ultimately, we are unable to determine, from accessible data, whether properties have access to planning permissions to exceed the 90-day rule but we can note that of those who do they are rewarded financially. 
+Ultimately, we are unable to determine, from accessible data, whether properties have access to planning permissions to exceed the 90-day rule, but we can note that of those who do they are rewarded financially. 
 
 ```{python}
 #| label: fig-q1-rent-gap-map
@@ -1871,9 +1851,9 @@ plt.show()
 
 ## Finding 3. A small group of professional hosts runs most listings
 
-The opposition's proposal targets "professional landlords", but this category is not clearly defined and changes in this definition would change the entire scope of their taxation scheme. In addition, a binary of profession vs non-professional obfuscates the relative impact that hosts like the `{python} t_mega_hosts` accounts running 20 or more have on the housing market in London compared to other hosts. 
+The opposition's proposal targets "professional landlords", but this category is not clearly defined and changes in this definition would change the entire scope of their taxation scheme. In addition, a binary of professional vs non-professional obfuscates the relative impact that some hosts (like the `{python} t_mega_hosts` accounts running 20 or more) have on the housing market in London compared to other hosts. 
 
-These binaries are important because whoever draws that line decides who gets affected by the oppositions proposal and who doesnt [@dignazio2020, ch. 4]. A single binary also invites attempts at gaming the system where hosts will attempt to split listings across multiple people or accounts to not fall within the population subject to the oppositions proposal. We therefore propose a tiered system of professionalism similar to the systems of Greece and Italy, which both treat private homes letting three or more homes in the short-term as buisnesses isntead [@aade2024str; @piemonte2026locazioni]. 
+These binaries are important because whoever draws that line decides who gets affected by the oppositions proposal and who doesnt [@dignazio2020, ch. 4]. A single binary also invites attempts at gaming the system where hosts will attempt to split listings across multiple people or accounts to not fall subject to the oppositions proposal. We therefore propose a tiered system of professionalism similar to the systems of Greece and Italy, which both treat hosts letting three or more homes in the short-term as buisnesses instead [@aade2024str; @piemonte2026locazioni]. 
 
 - Tier 0, Home Sharers: operate one active listing which is advertised for 120 days a year or less.
 - Tier 1, Likely Short-Let Home Hosts: operate one active listing which is advertised for more than 120 days a year, adapted from Shabrina, Arcaute and Batte [-@shabrina2022airbnb].
@@ -1900,9 +1880,9 @@ for tier in ['Tier 0', 'Tier 1', 'Tier 2', 'Tier 3']:
 Markdown("\n".join(rows))
 ```
 
-As can be seen Tier 3 forms `{python} t_tier3_host_share` of all hosts but actually runs `{python} t_tier3_share` of all listings in London (@tbl-q2-tiers). If we assume that the opposition's proposal assumes professionals are those that would fit the Social Mobility advisor's profile then this would affect Tiers 2 and 3 which account for `{python} t_2plus` hosts and `{python} t_2plus_listings` listings, which total {python} t_tier23_homes_share` of London's homes. If we add in Tier 1 to this, it actually only raises this share to `{python} t_max_homes_share`.
+Tier 3 forms `{python} t_tier3_host_share` of all hosts but actually runs `{python} t_tier3_share` of all listings in London (@tbl-q2-tiers). If we assume that the opposition's proposal assumes professionals are those that would fit the Social Mobility advisor's profile, then this would affect Tiers 2 and 3 which account for `{python} t_2plus` hosts and `{python} t_2plus_listings` listings. That totals `{python} t_tier23_homes_share` of London's homes. If we add in Tier 1 to this, it actually only raises this share to `{python} t_max_homes_share`.
 
-The trend of Airbnb in London is towards business. From 2019 the share of listings operated by single listing hosts (Tier 1 and 2) has falled from `{python} t_single_2019` to `{python} t_single_2026` in 2026. Hosts with 20 or more listings termed "mega hosts" but still contained within Tier 3 have actually increased from `{python} t_mega_2019` to `{python} t_mega_2026` (@fig-q2-portfolio-share), follwoing the trend of other European cities [@kirchner2024]. Tiers 1-3 also show clustering in the same central neighbourhoods as previously noted in Section 1 (@fig-q2-professional-map). 
+The trend of Airbnb in London is towards businesses. From 2019 the share of listings operated by single listing hosts (Tier 1 and 2) has falled from `{python} t_single_2019` to `{python} t_single_2026` in 2026. Hosts with 20 or more listings, termed "mega hosts", have increased their share of listings from `{python} t_mega_2019` to `{python} t_mega_2026` (@fig-q2-portfolio-share), following the trend of other European cities [@kirchner2024]. Tiers 1-3 also show clustering in the same central neighbourhoods as previously noted in Section 1 (@fig-q2-professional-map). 
 
 ```{python}
 #| label: fig-q2-portfolio-share
@@ -1924,7 +1904,7 @@ ax.legend(title='Listings per host', frameon=False, ncols=5, loc='upper center',
 plt.show()
 ```
 
-It then makes sense to charge landlords based on their tier of professionalism and not by a binary. Hosts with more homes should pay more as they account for a minority of the hosts but a majority of all listings showcasing their relative pressure on the hosuing market. In addition, this disincentivizes gaming the system as splitting up listings still incurrs a relative charge versus no charge at all under the opposition's proposal. A possible proposal would be to have Tier 0 hosts register their properties. Tier 1 hosts would face the 90-day enforcement rule. Tier 2 would pay the already existing second home Council Tax premium [@mhclg2024premium]. Finally, Tier 3 would require a license and be taxed using higher business rates.
+It then makes sense to charge landlords based on their tier of professionalism and not by a binary. Hosts with more homes should pay more as they account for a minority of the hosts but a majority of all listings. This showcases their relative pressure on the housing market. In addition, this disincentivizes gaming the system as splitting up listings still incurrs a relative charge versus no charge at all under the opposition's proposal. A possible proposal would be to have Tier 0 hosts register their properties. Tier 1 hosts would face the 90-day enforcement rule. Tier 2 would pay the already existing second home Council Tax premium [@mhclg2024premium]. Finally, Tier 3 would require a license and be taxed using higher business rates.
 
 ```{python}
 #| label: fig-q2-professional-map
