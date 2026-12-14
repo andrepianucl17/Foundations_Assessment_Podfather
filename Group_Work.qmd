@@ -1,11 +1,8 @@
 ---
-date: last-modified
-bibliography: bio.bib
-csl: harvard-cite-them-right.csl
+csl: https://raw.githubusercontent.com/andrepianucl17/Foundations_Assessment_Podfather/2fe1e0eefc60e3986bea1b1637a3b63870eac2ee/refs/harvard-cite-them-right.csl
 title: The Podfather's Group Project
 execute:
   echo: false
-  freeze: true
 format:
   html:
     code-copy: true
@@ -45,6 +42,189 @@ jupyter:
     display_name: Python 3 (ipykernel)
     language: python
     name: python3
+references:
+- author:
+  - family: Shabrina
+    given: Zahratu
+  - family: Arcaute
+    given: Elsa
+  - family: Batty
+    given: Michael
+  container-title: Urban Studies
+  doi: 10.1177/0042098020970865
+  id: shabrina2022airbnb
+  issue: 1
+  issued: 2022
+  page: 197-221
+  title: Airbnb and its potential impact on the london housing market
+  type: article-journal
+  volume: 59
+- author:
+  - family: Quattrone
+    given: Giovanni
+  - family: Proserpio
+    given: Davide
+  - family: Quercia
+    given: Daniele
+  - family: Capra
+    given: Licia
+  - family: Musolesi
+    given: Mirco
+  container-title: Proceedings of the 25th international world wide web
+    conference
+  doi: 10.1145/2872427.2874815
+  id: quattrone2016benefits
+  issued: 2016
+  page: 1385-1394
+  title: Who benefits from the "sharing" economy of airbnb?
+  type: paper-conference
+- author:
+  - family: Prentice
+    given: Catherine
+  - family: Pawlicz
+    given: Adam
+  container-title: International Journal of Contemporary Hospitality
+    Management
+  doi: 10.1108/IJCHM-10-2022-1207
+  id: prentice2024quality
+  issue: 3
+  issued: 2024
+  page: 812-832
+  title: Addressing data quality in airbnb research
+  type: article-journal
+  volume: 36
+- author:
+  - family: Wachsmuth
+    given: David
+  - family: Weisler
+    given: Alexander
+  container-title: "Environment and Planning A: Economy and Space"
+  doi: 10.1177/0308518X18778038
+  id: wachsmuth2018rentgap
+  issue: 6
+  issued: 2018
+  page: 1147-1170
+  title: "Airbnb and the rent gap: Gentrification through the sharing
+    economy"
+  title-short: Airbnb and the rent gap
+  type: article-journal
+  volume: 50
+- author:
+  - literal: UK Government
+  id: govuk2016planning
+  issued: 2016
+  note: Planning Practice Guidance, paragraph 110; accessed 6 December
+    2026
+  title: When is permission required?
+  url: "https://www.gov.uk/guidance/when-is-permission-required"
+- author:
+  - literal: Office for National Statistics
+  id: ons2026stays
+  issued: 2026
+  note: London borough observations for January to December 2025.
+    Accessed 6 December 2026
+  title: Average length of short-term let stay
+  url: "https://www.ons.gov.uk/explore-local-statistics/indicators/average-length-of-short-term-let-stay"
+- author:
+  - family: Travers
+    given: Tony
+  - family: Sims
+    given: Sam
+  - family: Bosetti
+    given: Nicolas
+  id: travers2016housing
+  issued: 2016
+  publisher: Centre for London
+  title: Housing and inequality in london
+  type: report
+  url: "https://centreforlondon.org/publication/housing-and-inequality-in-london/"
+- author:
+  - family: Bivens
+    given: Josh
+  id: bivens2019airbnb
+  issued: 2019
+  publisher: Economic Policy Institute
+  title: The economic costs and benefits of Airbnb
+  type: report
+  url: "https://www.epi.org/publication/the-economic-costs-and-benefits-of-airbnb-no-reason-for-local-policymakers-to-let-airbnb-bypass-tax-or-regulatory-obligations/"
+- author:
+  - family: Wachsmuth
+    given: David
+  - family: Chaney
+    given: David
+  - family: Kerrigan
+    given: Danielle
+  - family: Shillolo
+    given: Andrea
+  - family: Basalaev-Binder
+    given: Robin
+  id: wachsmuth2018nyc
+  issued: 2018
+  publisher: Urban Politics; Governance Research Group, McGill
+    University
+  title: The high cost of short-term rentals in new york city
+  type: report
+  url: "https://www.mcgill.ca/newsroom/channels/news/high-cost-short-term-rentals-new-york-city-284310"
+- author:
+  - literal: Inside Airbnb
+  id: insideairbnb2026london
+  issued: 2026
+  note: File labelled 20260917, with records scraped 18--23 September
+    2026
+  title: London listings snapshot, september 2026
+  url: "https://orca.casa.ucl.ac.uk/\\~jreades/data/20260917-London-listings.csv.gz"
+- author:
+  - literal: Ministry of Housing, Communities and Local Government
+  id: mhclg2026stock
+  issued: 2026
+  note: Unrounded provisional estimates as at 31 March 2025
+  title: "Table 125: Dwelling stock estimates by local authority
+    district"
+  title-short: Table 125
+  url: "https://assets.publishing.service.gov.uk/media/6a0dcbf65c3c79da61662e39/LiveTable125.ods"
+- author:
+  - literal: Office for National Statistics
+  id: ons2026rents
+  issued: 2026
+  note: September 2026 observations
+  title: Private rent price median and quartiles, england and wales
+  url: "https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/privaterentpricemedianandquartilesenglandandwales"
+- author:
+  - family: Cosh
+    given: Georgie
+  genre: Housing Research Note
+  id: gla2020shortlets
+  issued: 2020
+  number: 2020/04
+  publisher: Greater London Authority
+  title: Short-term and holiday letting in london
+  type: report
+  url: "https://www.london.gov.uk/sites/default/files/housing_research_note_4-\\_short-term_and_holiday_letting_in_london.pdf"
+- author:
+  - literal: HM Revenue & Customs
+  id: hmrc2026ctsop
+  issued: 2026
+  note: Table CTSOP1.1, property stock as at 31 March 2026
+  title: "Council tax: Stock of properties, 2026"
+  title-short: Council tax
+  url: "https://www.gov.uk/government/statistics/council-tax-stock-of-properties-2026"
+- author:
+  - family: Holden
+    given: Conor
+  id: holden2026cleaning
+  issued: 2026
+  title: Cleaning london Inside Airbnb listings for eight snapshots,
+    2019--2026
+  url: "https://github.com/andrepianucl17/Foundations_Assessment_Podfather/blob/2fe1e0eefc60e3986bea1b1637a3b63870eac2ee/data_prep/cleaning.ipynb"
+- author:
+  - literal: Greater London Authority
+  id: gla2025msoaboundaries
+  issued: 2025
+  note: MSOA boundaries grouped by London borough
+  title: "Statistical GIS boundary files for london: 2021 MSOA
+    boundaries"
+  title-short: Statistical GIS boundary files for london
+  url: "https://data.london.gov.uk/dataset/statistical-gis-boundary-files-for-london-20od9"
 ---
 
 ## Declaration of Authorship {.unnumbered .unlisted}
@@ -61,88 +241,637 @@ Are there any areas on which you would appreciate more detailed feedback if we'r
 
 {{< pagebreak >}}
 
-**Remove this page (up to the next `pagebreak`) prior to submission!**
-
-# Code Examples
-
-This page has example code to show you can include outputs while hiding code in Quarto, as well as some tools for interpolating data in the text. 
-
-See the raw file for examples of how to hide computational output as there is code hidden here.
-
 ```{python}
-#| echo: True 
-#| label: importing
-# This code will be shown, 
-# but the next block will not
-import os
+#| label: prepare-q1-panel
+#| include: false
+
+from pathlib import Path
+from urllib.request import urlopen
+import gzip
 import pandas as pd
+
+panel_file = Path("data/clean/London-listings-all-snapshots.parquet")
+
+if not panel_file.is_file():
+    city = "London"
+    host = "https://orca.casa.ucl.ac.uk"
+    dir_raw = Path("data/raw")
+    dir_clean = panel_file.parent
+    dir_clean.mkdir(parents=True, exist_ok=True)
+
+    hotel_words = r'\b(?:hostel|hotel|b&b|guesthouse|guest house|inn|motel|bed and breakfast|bnb|student)\b'
+
+    #now we need to download the data and read it in.
+
+    def test_gzip(file_path):
+        """Test if a file is a valid gzip file."""
+        try:
+            with gzip.open(file_path, 'rb') as f:
+                f.read(1024 * 1024)
+            return True
+        except (OSError, EOFError):
+            return False
+
+    def download_and_read_csvs(url, path):
+        if not path.exists() or not test_gzip(path):
+            if path.exists():
+                path.unlink()  #remove file if it does exist but is not a valid gzip file
+            print(f'Downloading data from {url}...')
+            path.parent.mkdir(parents=True, exist_ok=True)  #make sure the directory exists
+            with urlopen(url) as response, open(path, 'wb') as out_file:
+                while chunk := response.read(1024 * 1024):
+                    out_file.write(chunk)
+
+    #Now we just need to do this for every historical snapshot.
+
+    #every snapshot code
+    snapshots = ['20191100', '20201100', '20211100', '20220910',
+                 '20230906', '20240614', '20250615', '20260917']
+
+    #These are columns that every snapshot does have. (Used chatgpt to check which columns are present in all snapshots and which are not (manual checked after))
+    keep = ['id', 'host_id', 'name', 'room_type', 'latitude', 'longitude',
+            'price', 'minimum_nights', 'availability_365', 'number_of_reviews',
+            'last_review', 'calculated_host_listings_count']
+
+    #these are ones not present in every snapshot, but we will need them for our analysis.
+    snap_extra_cols = ['number_of_reviews_ltm', 'bedrooms', 'property_type',
+                       'estimated_occupancy_l365d', 'estimated_revenue_l365d']
+
+    #these are columns that vary between snapshots, so we will need to keep them separate. 2019 has a different schema than the rest.
+    varying_cols = ['neighbourhood', 'neighbourhood_cleansed', 'last_scraped']
+
+    #columns we will have in the final output.
+    out_cols = keep + snap_extra_cols + ['borough', 'last_scraped']
+
+
+    #Yay we get to make a function now. (Chatgpt helped with a lot of debugging here, many of the snapshots have different schemas
+    #or different missing columns/values/rows so figuring out how to make a function that works for all of them was a bit of a challenge.)
+    def read_and_clean_snapshot(snapshot):
+        """We download and read one snapshot and clean and keep the columns that we need."""
+        snap_url = f'{host}/~jreades/data/{snapshot}-{city}-listings.csv.gz'
+        snap_path = dir_raw / snapshot[:4] / Path(snap_url).name
+        download_and_read_csvs(snap_url, snap_path)
+
+        #apparently 2019 starts with a hidden character (chatgpt caught this not me I was using it for debugging why my function wasn't working.)
+        wanted = set(keep + snap_extra_cols + varying_cols)
+        df_snap = pd.read_csv(snap_path, compression='gzip', low_memory=False, encoding='utf-8-sig', usecols=lambda c: c in wanted, dtype={'id': str, 'host_id': str})
+
+        #we need to drop rows that have no id but also account for the 2019 snapshot that has rows with id as a space.
+        df_snap['id'] = df_snap['id'].str.strip()
+        df_snap = df_snap[df_snap['id'].str.fullmatch(r'\d+', na=False)]
+
+        #one common borough column for every year
+        if 'neighbourhood_cleansed' in df_snap.columns:
+            df_snap['borough'] = df_snap['neighbourhood_cleansed']
+        else:
+            df_snap['borough'] = df_snap['neighbourhood']
+
+        #2019 also does not have a last_scraped column, so we use the latest review date as a proxy.
+        df_snap['last_review'] = pd.to_datetime(df_snap['last_review'], errors='coerce')
+        if 'last_scraped' in df_snap.columns:
+            df_snap['last_scraped'] = pd.to_datetime(df_snap['last_scraped'], errors='coerce')
+            snapshot_date = df_snap['last_scraped'].max()
+        else:
+            snapshot_date = df_snap['last_review'].max()
+            df_snap['last_scraped'] = snapshot_date
+
+        #reindex allows us to have the same columns for every snapshot. Missing is replaced with NaN.
+        df_snap = df_snap.reindex(columns=out_cols).copy()
+        df_snap['snapshot'] = snapshot
+        df_snap['snapshot_date'] = snapshot_date
+
+        #same type conversions as above, but we need to do this for every snapshot.
+        df_snap['price'] = pd.to_numeric(
+            df_snap['price'].astype(str).str.replace('$', '', regex=False).str.replace(',', '', regex=False),
+            errors='coerce')
+
+        for c in ['latitude', 'longitude', 'estimated_revenue_l365d']:
+            df_snap[c] = pd.to_numeric(df_snap[c], errors='coerce')
+
+        for c in ['minimum_nights', 'availability_365', 'number_of_reviews', 'calculated_host_listings_count', 'number_of_reviews_ltm',
+                  'bedrooms', 'estimated_occupancy_l365d']:
+            df_snap[c] = pd.to_numeric(df_snap[c], errors='coerce').round().astype('Int64')
+
+        #Some snapshots have missing lat/lon values, so we drop those rows as they are not useful for our analysis
+        df_snap = df_snap[df_snap.latitude.notna() & df_snap.longitude.notna()]
+
+        #hotes but this is where 2019 has no property_type column, so we just use name and room_type for that year.
+        df_snap['likely_hotel'] = (
+            df_snap['name'].str.contains(hotel_words, case=False, na=False) |
+            df_snap['property_type'].astype('string').str.contains(hotel_words, case=False, na=False) |
+            df_snap['room_type'].isin(['Hotel room', 'Shared room'])
+        ).astype("boolean")
+
+        #they are active if reviewed in the last 12 months, but 2019 has no reviews_ltm column so a review in the year before the snapshot is used instead.
+        if df_snap['number_of_reviews_ltm'].notna().any():
+            df_snap['active_ltm'] = (df_snap['number_of_reviews_ltm'].fillna(0) > 0).astype(bool)
+            df_snap['active_method'] = 'reviews_ltm'
+        else:
+            df_snap['active_ltm'] = (df_snap['last_review'] >= snapshot_date - pd.Timedelta(days=365)).astype(bool)
+            df_snap['active_method'] = 'last_review'
+
+        #entire homes and active entire homes
+        df_snap['entire_home'] = df_snap['room_type'] == 'Entire home/apt'
+        df_snap['active_entire_home'] = df_snap['entire_home'] & df_snap['active_ltm']
+
+        #for studios before 2024 studios were recorded as blank bedrooms not 0, so for those snapshots
+        #(and 2019 which has no bedrooms column) the flag is left as unknown (NA) rather than False.
+        if (df_snap['bedrooms'] == 0).any():
+            df_snap['studio'] = (df_snap['bedrooms'] == 0).astype('boolean')
+        else:
+            df_snap['studio'] = pd.Series(pd.NA, index=df_snap.index, dtype='boolean')
+
+        #absurd prices are over 5000 but maybe I should try to account for inflation here idk.
+        df_snap['absurd_price'] = df_snap['price'] > 5000
+        df_snap['price_clean'] = df_snap['price'].mask(df_snap['absurd_price'])
+
+        return df_snap
+
+    #now we need to run this and stack all of the snapshots to create a panel for parquet prep. 
+    frames = [read_and_clean_snapshot(s) for s in snapshots]
+    panel = pd.concat(frames, ignore_index=True)
+
+    #now we make the columns that are categorical into categories.
+    for c in ['borough', 'room_type', 'snapshot']:
+        panel[c] = panel[c].astype('category')
+
+    #now we can check again that it worked like above. 
+    summary = panel.groupby('snapshot', observed=True).agg(
+        listings=('id', 'size'),
+        boroughs=('borough', 'nunique'),
+        snapshot_date=('snapshot_date', 'first'),
+        active=('active_ltm', 'sum'),
+        active_entire=('active_entire_home', 'sum'),
+        hotels=('likely_hotel', 'sum'),
+        median_price=('price_clean', 'median'),
+    )
+    print(summary)
+
+    assert panel.groupby('snapshot', observed=True)['id'].apply(lambda s: s.is_unique).all(), "Duplicate IDs within a snapshot"
+    assert (panel.groupby('snapshot', observed=True)['borough'].nunique() == 33).all(), "A snapshot does not have 33 boroughs"
+
+    #save the large panel to a parquet file. 
+    panel_final = dir_clean / f'{city}-listings-all-snapshots.parquet'
+    panel.to_parquet(panel_final, index=False, engine='pyarrow')
+    print(f'Saved {panel.shape[0]} rows, {panel.shape[1]} columns to {panel_final}')
 ```
 
-{{< include ../practicals/_data_definition.qmd >}}
+## Q1. Is Airbnb out of control in London?
+
+**Airbnb activity is concentrated in central London.** We use “out of control” to describe frequent short letting of entire homes on a scale that could put pressure on local housing supply or make planning rules harder to enforce. We look at how widespread and persistent the activity is, how many listings may exceed the 90-night threshold, and how short-let revenue compares with long-term rent. The evidence supports targeted checks in central London, starting with Westminster. A judgement about London as a whole would require evidence of actual planning breaches and of homes being withdrawn from long-term renting.
+
+### Scale
+
+The four areas with the highest listing rates accounted for **34% of London’s recently reviewed entire-home listings and 9% of its housing stock**. They were the City of London, Westminster, Kensington and Chelsea, and Camden. Inside Airbnb recorded 61,074 entire-home listings in the September 2026 London snapshot. Of these, 33,402 had at least one review in the previous 12 months, which we use as a sign of recent guest activity [@insideairbnb2026london]. Using Table 125 dwelling-stock estimates as at **31 March 2025**, the London-wide rate was **8.67 recently reviewed entire-home listings per 1,000 dwellings** [@mhclg2026stock].
 
 ```{python}
-#| echo: true
-#| label: downloading
-#| warning: true
-#| error: true
-# This code is not shown because echo was
-# set to False in the header. You should
-# think carefully about whether you want
-# or need to show any code to the reader
-# in the PDf.
-if os.path.exists(file):
-  try:
-    df = pd.read_parquet(file)
-  except:
-    print(f"Unable to read parquet '{url}'")
-else: 
-  try:
-    df = pd.read_parquet(url)
-    df.to_parquet(file)
-  except:
-    print(f"Unable to download parquet '{url}")
-```
+#| output: false
 
-An inline citation example: As discussed on @insideairbnb, there are many...
+import pandas as pd
+panel = pd.read_parquet("data/clean/London-listings-all-snapshots.parquet")
+snapshot_2026 = panel.loc[panel["snapshot"].astype(str).eq("20260917")]
+active_2026 = snapshot_2026.loc[snapshot_2026["active_entire_home"]].copy()
 
-A parenthetical citation example: There are many ways to research Airbnb [see, for example, @insideairbnb]... 
+data_path = "https://orca.casa.ucl.ac.uk/~jreades/data/20260917-London-listings.csv.gz"
+listings = pd.read_csv(
+    data_path,
+        usecols=[
+    "id", "room_type", "number_of_reviews_ltm", "neighbourhood_cleansed",
+    "property_type", "name", "description", "price", "bedrooms", "first_review",
+],
+    dtype={"id": "string"},
+)
+assert listings["id"].notna().all(), "Missing listing IDs"
+assert listings["id"].is_unique, "Duplicate listing IDs"
 
-```{python}
-#| output: asis
-#| label: writing-text
-# This is one way to write dynamic text. 'As is' means
-# it will interpret the result as regular Quarto markdown 
-# so the below `print` statement becomes plain text with
-# the size of the dataframe interpolated into the string.
-# When Quarto is done running the Python code what's left
-# is plain-text and that is then treated as a paragraph
-# like it would be if you'd written it in Quarto.
-print(f"One of way to embed output in the text looks like this: after cleaning, we were left with {df.shape[0]:,} rows of data.")
+print(f"All listings: {len(listings):,}")
+entire = listings.loc[listings["room_type"] == "Entire home/apt"]
+active = entire.loc[entire["number_of_reviews_ltm"] > 0]
+
+print(f"Entire-home listings: {len(entire):,}")
+print(f"Entire-home listings with a recent review: {len(active):,}")
+
 ```
 
 ```{python}
-#| label: writing-text-2
-# The other way is to ensure that your variables are *simple* 
-# data types that Quarto can understand. So notice below that
-# we just have a single, inline `{python} with the value of
-# the row directly inserted into the sentence. his should also work, but is sometimes less predictably
-# reliable.
-row_count = f"{df.shape[0]:,}"
-```
-The other way is to interpolate it directly into the sentence like this (`{python} row_count `); however, I've found it less reliable and it really requires you to be careful about data types. So `{python} print(f"{df.shape[0]:,}") ` probably won't work and you'll just see some Python code instead.
+#| output: false
 
-And here's a nice little chart straight into the document!
+active_by_borough = active.groupby("neighbourhood_cleansed")["id"].nunique()
+top_five = active_by_borough.nlargest(5).rename_axis("Borough")
+top_five.reset_index(name="Active entire-home listings")
+```
 
 ```{python}
-#| label: plotting
-ax = df.host_listings_count.plot.hist(bins=50);
-ax.set_xlim([0,500]);
+#| output: false
+
+table125_url = (
+    "https://assets.publishing.service.gov.uk/media/"
+    "6a0dcbf65c3c79da61662e39/LiveTable125.ods"
+)
+
+housing_stock = pd.read_excel(
+    table125_url,
+    sheet_name="LT_125_unrounded",
+    header=5,
+    engine="odf",
+    usecols=["New ONS code", "Area", "2025 [p]"],
+    storage_options={"User-Agent": "Mozilla/5.0", "Accept": "*/*"},
+).rename(columns={
+    "New ONS code": "GSS_CODE",
+    "Area": "borough",
+    "2025 [p]": "dwellings_2025",
+})
+
+housing_stock = housing_stock.loc[
+    housing_stock["GSS_CODE"].str.startswith("E09", na=False)
+].copy()
+housing_stock["borough"] = housing_stock["borough"].str.strip()
+housing_stock["dwellings_2025"] = pd.to_numeric(housing_stock["dwellings_2025"])
+
+active_counts = active_by_borough.rename_axis("borough").reset_index(
+    name="active_entire_listings"
+)
+
+borough_rates = active_counts.merge(
+    housing_stock, on="borough", how="left", validate="one_to_one"
+)
+
+assert len(borough_rates) == 33
+assert borough_rates["dwellings_2025"].gt(0).all()
+
+borough_rates["active_per_1000"] = (
+    borough_rates["active_entire_listings"] / borough_rates["dwellings_2025"] * 1_000
+)
+
+entire_by_borough = entire.groupby("neighbourhood_cleansed")["id"].nunique()
+borough_rates["entire_listings"] = borough_rates["borough"].map(entire_by_borough)
+
+borough_rates["entire_per_1000"] = (
+    1_000 * borough_rates["entire_listings"] / borough_rates["dwellings_2025"]
+)
+
+london_dwellings = borough_rates["dwellings_2025"].sum()
+london_entire_rate = 1_000 * borough_rates["entire_listings"].sum() / london_dwellings
+london_active_rate = 1_000 * borough_rates["active_entire_listings"].sum() / london_dwellings
+
+print(f"London-wide entire-home rate: {london_entire_rate:.2f} per 1,000 dwellings")
+print(f"London-wide active entire-home rate: {london_active_rate:.2f} per 1,000 dwellings")
+
+columns = [
+    "borough", "entire_listings", "active_entire_listings",
+    "dwellings_2025", "entire_per_1000", "active_per_1000",
+]
+borough_rates.nlargest(10, "active_per_1000")[columns].round(2).reset_index(drop=True)
+```
+#### How has Airbnb activity changed over time?
+
+The number of recently reviewed entire-home listings fell from 28,792 in 2019 to 11,784 in 2021, then recovered to 33,861 in June 2025. It was slightly lower in September 2026, at 33,402 (see @fig-q1-history). The snapshots were taken in different months, and the 2019 count uses last-review dates to identify recent activity. The clearest pattern is the fall and recovery. The historical counts come from the group’s cleaned Inside Airbnb panel [@holden2026cleaning].
+
+```{python}
+#| label: fig-q1-history
+#| fig-pos: "H"
+#| fig-cap: >-
+#|   Recently reviewed entire-home listings in eight London snapshots.
+#|   Snapshot months vary by year. For 2019, recent activity is based on each
+#|   listing's last review date, using a 365-day window ending on the latest
+#|   review date recorded in that file. Later snapshots use the recorded
+#|   number of reviews in the preceding 12 months.
+
+import matplotlib.pyplot as plt
+
+
+assert panel.groupby("snapshot", observed=True)["borough"].nunique().eq(33).all()
+
+history = (
+    panel.loc[panel["active_entire_home"]]
+    .groupby(["snapshot", "snapshot_date"], observed=True)
+    .agg(active_listings=("id", "nunique"))
+    .reset_index()
+    .sort_values("snapshot_date", ignore_index=True)
+)
+dates = pd.to_datetime(history["snapshot_date"])
+counts = history["active_listings"]
+
+fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+ax.plot(dates, counts, marker="o", color="#245A81")
+ax.set_xticks(dates, labels=dates.dt.strftime("%b\n%Y"))
+ax.set(ylabel="Recently reviewed entire-home listings", ylim=(0, counts.max() * 1.15))
+ax.yaxis.set_major_formatter("{x:,.0f}")
+for index in [0, 2, 6, 7]:
+    ax.annotate(
+        f"{counts.iloc[index]:,}",
+        (dates.iloc[index], counts.iloc[index]),
+        xytext=(0, -16 if index == 2 else 8),
+        textcoords="offset points",
+        ha="center",
+    )
+plt.show()
+```
+#### Where are listings concentrated?
+
+Westminster had the most recently reviewed listings, at **5,338**, or about **40 per 1,000 dwellings**. That was more than four times the London-wide rate. The City of London had the highest rate, at about 41 per 1,000, and a much smaller housing stock. @fig-q1-active-rate-map shows how rates vary within boroughs, using Council Tax dwelling stock at Middle Layer Super Output Area (MSOA) level as at **31 March 2026** [@hmrc2026ctsop]. A keyword screen for hotel-like accommodation left the four highest-rate areas in the same order.
+
+```{python}
+#| label: fig-q1-active-rate-map
+#| fig-pos: "H"
+#| fig-cap: >-
+#|   **Active entire-home Airbnb listings per 1,000 dwellings by MSOA, September 2026.**
+#|   The grey lines link the dashed box to the enlarged central London view.
+#|   Both panels share the same colour scale.
+#|   Council Tax dwelling stock is as at 31 March 2026 [@hmrc2026ctsop].
+#|   Boundaries are from the London Datastore [@gla2025msoaboundaries].
+#|   Contains National Statistics and Ordnance Survey data © Crown copyright and database right.
+#| fig-alt: "A London overview and a central London enlargement linked by two grey lines, with Westminster and the City of London labelled."
+#| echo: false
+
+# Adapted from Andre's q1_subQ_1.ipynb for the September 2026 snapshot.
+import os
+import sys
+from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.request import Request, urlopen
+from zipfile import ZipFile
+
+# Point the mapping libraries to the course Conda environment's CRS data.
+proj_data = Path(sys.prefix) / "share" / "proj"
+if (proj_data / "proj.db").is_file():
+    os.environ.setdefault("PROJ_DATA", str(proj_data))
+    os.environ.setdefault("PROJ_LIB", str(proj_data))
+
+import geopandas as gpd
+import matplotlib.pyplot as plt
+
+msoa_url = (
+    "https://data.london.gov.uk/download/20od9/"
+    "f6d9340a-2ccb-46ad-846b-c9122b4b5d1f/LB_MSOA2021_shp.zip"
+)
+stock_url = (
+    "https://assets.publishing.service.gov.uk/media/"
+    "6ab25147a9c3d267bcccecc1/CTSOP_1_1.zip"
+)
+headers = {"User-Agent": "Mozilla/5.0", "Accept": "*/*"}
+
+with (
+    TemporaryDirectory() as directory,
+    urlopen(Request(msoa_url, headers=headers), timeout=45) as response,
+    ZipFile(BytesIO(response.read())) as archive,
+):
+    archive.extractall(directory)
+    shapes = sorted((Path(directory) / "msoa2021").glob("*.shp"))
+    msoa = pd.concat([gpd.read_file(path) for path in shapes], ignore_index=True)
+    msoa = msoa[["msoa21cd", "lad22cd", "geometry"]].to_crs(27700)
+
+with (
+    urlopen(Request(stock_url, headers=headers), timeout=45) as response,
+    ZipFile(BytesIO(response.read())) as archive,
+    archive.open("CTSOP_1_1/CTSOP1_1_2026_03_31.csv") as source,
+):
+    stock = pd.read_csv(source, usecols=["geography", "ecode", "all_properties"])
+
+stock = stock.loc[stock["geography"].eq("MSOA"), ["ecode", "all_properties"]]
+msoa_info_map = msoa.merge(
+    stock, how="left", left_on="msoa21cd", right_on="ecode", validate="one_to_one"
+)
+assert msoa_info_map["all_properties"].gt(0).all(), "Missing MSOA dwelling stock"
+
+points = gpd.GeoDataFrame(
+    active_2026[["id"]],
+    geometry=gpd.points_from_xy(active_2026["longitude"], active_2026["latitude"]),
+    crs=4326,
+).to_crs(msoa.crs)
+joined = gpd.sjoin(points, msoa[["msoa21cd", "geometry"]], how="inner", predicate="within")
+assert joined["id"].is_unique and len(joined) == len(points), "Check listing-to-MSOA matches"
+
+listing_counts = joined.groupby("msoa21cd").size()
+msoa_info_map["listing_count"] = msoa_info_map["msoa21cd"].map(listing_counts).fillna(0)
+msoa_info_map["listings_per_1k_dwellings"] = (
+    1_000 * msoa_info_map["listing_count"] / msoa_info_map["all_properties"]
+)
+
+from matplotlib.cm import ScalarMappable
+from matplotlib.colors import Normalize
+from matplotlib.patches import ConnectionPatch, Rectangle
+
+rate = "listings_per_1k_dwellings"
+borough_shapes = msoa.dissolve(by="lad22cd").geometry
+focus_codes = borough_rates.nlargest(4, "active_per_1000")["GSS_CODE"]
+xmin, ymin, xmax, ymax = borough_shapes.loc[focus_codes].total_bounds
+padding = 800  # metres in British National Grid
+left, bottom = xmin - padding, ymin - padding
+right, top = xmax + padding, ymax + padding
+
+cmap = "OrRd"
+norm = Normalize(vmin=0, vmax=msoa_info_map[rate].max())
+fig, (overview_ax, zoom_ax) = plt.subplots(
+    ncols=2, figsize=(8.6, 4.6), layout="constrained",
+    gridspec_kw={"width_ratios": [1, 1.17]},
+)
+
+for ax, title in [
+    (overview_ax, "Greater London"),
+    (zoom_ax, "Central London detail"),
+]:
+    msoa_info_map.plot(
+        ax=ax, column=rate, cmap=cmap, norm=norm, linewidth=0,
+    )
+    borough_shapes.boundary.plot(ax=ax, color="#535C66", linewidth=0.5)
+    ax.set_title(title, loc="left", fontsize=12, pad=7)
+    ax.set_anchor("N")
+    ax.set_axis_off()
+
+overview_ax.add_patch(Rectangle(
+    (left, bottom), right - left, top - bottom,
+    fill=False, edgecolor="#535C66", linewidth=1.0, linestyle="--",
+))
+zoom_ax.set(xlim=(left, right), ylim=(bottom, top))
+
+for box_y, zoom_y in [(top, 1), (bottom, 0)]:
+    line = ConnectionPatch(
+        xyA=(right, box_y), coordsA="data", axesA=overview_ax,
+        xyB=(0, zoom_y), coordsB="axes fraction", axesB=zoom_ax,
+        color="#737b84", linewidth=0.75, alpha=0.78, clip_on=False,
+    )
+    line.set_in_layout(False)
+    fig.add_artist(line)
+
+for code, name, offset, alignment in [
+    ("E09000033", "Westminster", (-12, -17), "right"),
+    ("E09000001", "City of London", (5, 18), "right"),
+]:
+    point = borough_shapes.loc[code].representative_point()
+    zoom_ax.annotate(
+        name, xy=(point.x, point.y), xytext=offset,
+        textcoords="offset points", ha=alignment, va="center",
+        fontsize=9, color="#293642",
+        arrowprops={"arrowstyle": "-", "color": "#535C66", "lw": 0.65},
+        bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.9, "pad": 1.3},
+    )
+
+fig.colorbar(
+    ScalarMappable(norm=norm, cmap=cmap), ax=[overview_ax, zoom_ax],
+    orientation="horizontal", shrink=0.60, fraction=0.045, pad=0.05, panchor=False,
+    label="Active entire-home listings per 1,000 dwellings",
+)
+plt.show()
 ```
 
-{{< pagebreak >}}
+### Compliance
+In the central scenario, an estimated **10,972 recently reviewed entire-home listings** exceeded 90 nights over the preceding 12 months, about a third of the recently reviewed sample. To estimate nights let, we divided each listing’s review count by an assumed **50.0% review rate**, then multiplied by the borough’s average short-let stay using 2025 ONS data [@gla2020shortlets; @ons2026stays].
 
-# Briefing
+We also tested review rates of **30.5% and 72.0%**, keeping each borough’s average stay fixed and capping estimated nights at 365. Across the three scenarios, the estimated number of listings let for more than 90 nights ranged from **7,681 to 16,139** (see @tbl-q1-90-nights).
 
-{{< include _questions.qmd >}}
+```{python}
+#| label: tbl-q1-90-nights
+#| tbl-cap: "Estimated number of recently reviewed entire-home listings above 90 nights under different assumptions."
+#| echo: false
+
+from IPython.display import Markdown
+
+# Match listings to the 2025 ONS stay data using borough codes.
+borough_codes = borough_rates[["borough", "GSS_CODE"]].rename(
+    columns={"borough": "neighbourhood_cleansed", "GSS_CODE": "areacd"}
+)
+ons_stays_url = (
+    "https://www.ons.gov.uk/explore-local-statistics/api/v1/data/"
+    "average-length-of-short-term-let-stay.csv?time=all"
+)
+ons_stays = pd.read_csv(
+    ons_stays_url,
+    storage_options={"User-Agent": "Mozilla/5.0", "Accept": "*/*"},
+)
+stay_2025 = ons_stays.loc[
+    ons_stays["period"].str.startswith("2025-")
+    & ons_stays["areacd"].isin(borough_codes["areacd"])
+]
+
+# Use the mean of the 12 monthly observations for each area.
+stay_by_area = stay_2025.groupby("areacd")["value"].agg(
+    mean_stay_nights="mean", months="count"
+)
+assert len(stay_by_area) == 33 and stay_by_area["months"].eq(12).all()
+
+q1_occupancy = active_2026.rename(
+    columns={"borough": "neighbourhood_cleansed"}
+).merge(
+    borough_codes, on="neighbourhood_cleansed", how="left", validate="many_to_one"
+).merge(
+    stay_by_area["mean_stay_nights"], on="areacd", how="left", validate="many_to_one"
+)
+assert q1_occupancy["mean_stay_nights"].notna().all()
+
+def estimate_nights(review_rate):
+    reviews = q1_occupancy["number_of_reviews_ltm"]
+    stay = q1_occupancy["mean_stay_nights"]
+    return ((reviews / review_rate) * stay).clip(upper=365)
+
+q1_occupancy["central_nights"] = estimate_nights(0.50)
+
+rows = [
+    "| Assumed review rate | Listings estimated above 90 nights |",
+    "|---|---:|",
+]
+for rate in (0.305, 0.50, 0.72):
+    count = estimate_nights(rate).gt(90).sum()
+    rows.append(f"| {rate:.1%} | {count:,} |")
+
+Markdown("\n".join(rows))
+```
+London’s planning exception for eligible short lets covers up to 90 nights in a calendar year. Confirming a breach requires actual letting records for that calendar year, along with information on planning permission and Council Tax liability [@govuk2016planning].
+
+### Finances
+
+```{python}
+#| label: q1-rent-comparison
+#| echo: false
+#| output: false
+
+rent_url = (
+    "https://www.ons.gov.uk/file?uri=%2Fpeoplepopulationandcommunity%2Fhousing%2Fdatasets%2F"
+    "privaterentpricemedianandquartilesenglandandwales%2Fcurrent%2F"
+    "privaterentpricemedianandquartilesenglandandwales.xlsx"
+)
+
+rent_columns = {
+    "Median Studio (£)": "Studio",
+    "Median One Bedrooms (£)": "One Bedroom",
+    "Median Two Bedrooms (£)": "Two Bedrooms",
+    "Median Three Bedrooms (£)": "Three Bedrooms",
+    "Median Four or more bedrooms (£)": "Four or More Bedrooms",
+}
+
+rent_workbook = pd.read_excel(
+    rent_url,
+    sheet_name="Table 1",
+    header=2,
+    usecols=["Time period", "Area code", *rent_columns],
+    engine="openpyxl",
+    storage_options={"User-Agent": "Mozilla/5.0", "Accept": "*/*"},
+)
+
+rent_month = pd.to_datetime(rent_workbook["Time period"], errors="coerce")
+rents = rent_workbook.loc[
+    rent_month.eq(pd.Timestamp("2026-09-01"))
+    & rent_workbook["Area code"].isin(borough_rates["GSS_CODE"]),
+    ["Area code", *rent_columns],
+].rename(columns={"Area code": "areacd", **rent_columns}).melt(
+    id_vars="areacd",
+    var_name="bedroom_category",
+    value_name="median_monthly_gbp",
+)
+rents["median_monthly_gbp"] = pd.to_numeric(
+    rents["median_monthly_gbp"], errors="coerce"
+)
+
+bedroom_categories = {
+    0: "Studio",
+    1: "One Bedroom",
+    2: "Two Bedrooms",
+    3: "Three Bedrooms",
+    4: "Four or More Bedrooms",
+}
+higher_use = q1_occupancy.loc[q1_occupancy["central_nights"].gt(90)].copy()
+higher_use["bedroom_category"] = (
+    higher_use["bedrooms"].clip(lower=0, upper=4).map(bedroom_categories)
+)
+higher_use["nightly_price"] = pd.to_numeric(higher_use["price"], errors="coerce")
+
+# Match each listing to the rent benchmark for its borough and bedroom category.
+rent_matches = higher_use.merge(
+    rents, on=["areacd", "bedroom_category"], how="left", validate="many_to_one"
+)
+rent_matches = rent_matches.loc[
+    rent_matches["nightly_price"].gt(0) & rent_matches["median_monthly_gbp"].gt(0)
+].copy()
+rent_matches["revenue"] = (
+    rent_matches["central_nights"] * rent_matches["nightly_price"]
+)
+rent_matches["annual_rent"] = 12 * rent_matches["median_monthly_gbp"]
+rent_matches["gross_revenue_difference"] = (
+    rent_matches["revenue"] - rent_matches["annual_rent"]
+)
+rent_matches["revenue_premium"] = (
+    rent_matches["gross_revenue_difference"] / rent_matches["annual_rent"]
+)
+
+gap = rent_matches["gross_revenue_difference"]
+
+
+print(f"Matched listings: {len(rent_matches):,} of {len(higher_use):,}")
+print(f"Median gross revenue difference: £{gap.median():,.0f}")
+print(f"Median short-let revenue premium: {rent_matches['revenue_premium'].median():.1%}")
+print(f"Share with a positive difference: {gap.gt(0).mean():.1%}")
+gap_cap_255 = (
+    rent_matches["central_nights"].clip(upper=255) * rent_matches["nightly_price"]
+    - 12 * rent_matches["median_monthly_gbp"]
+)
+print(f"Median difference with a 255-night cap: £{gap_cap_255.median():,.0f}")
+```
+
+Of the 10,972 listings estimated to exceed 90 nights in the central scenario, **9,512 (86.7%)** had a usable advertised nightly price and a rent benchmark for the same borough and bedroom category. We multiplied the nightly price by the estimated nights let and compared the result with 12 months of the September 2026 median private rent [@ons2026rents].
+
+Among those 9,512 listings, the median annual gross revenue difference was **£11,868**. We divided each listing’s revenue difference by its own annual rent benchmark. The median of those percentages was **42.9%**, and **73.0%** of the matched listings had estimated gross short-let revenue above the benchmark.
+
+For the matched listings estimated to be let for more than 90 nights, the revenue gap suggests that some hosts have a financial reason to keep letting short-term. The estimates use advertised nightly prices and exclude operating costs. Whether a higher Council Tax bill would change a host’s decision depends on how much they would pay each year and how much extra they would earn from short letting after costs. The next section looks at how many professional hosts operate in London and how many listings they manage.
 
 ## References
