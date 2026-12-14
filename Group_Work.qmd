@@ -816,7 +816,10 @@ print(f"All listings: {len(active_2026):,}")
 ```{python}
 #| output: false
 
+# Count the number of active listings in each borough.
 active_by_borough = active_2026.groupby("borough")["id"].nunique()
+
+# Identify top 5 boroughs by active listings.
 top_five = active_by_borough.nlargest(5).rename_axis("Borough")
 top_five.reset_index(name="Active entire-home listings")
 ```
@@ -824,11 +827,13 @@ top_five.reset_index(name="Active entire-home listings")
 ```{python}
 #| output: false
 
+# Dwelling Stock Estimates by London Borough
 table125_url = (
     "https://assets.publishing.service.gov.uk/media/"
     "6a0dcbf65c3c79da61662e39/LiveTable125.ods"
 )
 
+# Read in dwelling stock estimates.
 housing_stock = pd.read_excel(
     table125_url,
     sheet_name="LT_125_unrounded",
@@ -842,44 +847,41 @@ housing_stock = pd.read_excel(
     "2025 [p]": "dwellings_2025",
 })
 
+# Filter for London boroughs
 housing_stock = housing_stock.loc[
     housing_stock["GSS_CODE"].str.startswith("E09", na=False)
 ].copy()
-housing_stock["borough"] = housing_stock["borough"].str.strip()
-housing_stock["dwellings_2025"] = pd.to_numeric(housing_stock["dwellings_2025"])
+housing_stock["borough"] = housing_stock["borough"].str.strip() # Remove any extra spaces
+housing_stock["dwellings_2025"] = pd.to_numeric(housing_stock["dwellings_2025"]) # Convert string columns to numeric.
 
 active_counts = active_by_borough.rename_axis("borough").reset_index(
     name="active_entire_listings"
 )
 
+# Add dwelling stock data to listings dataframe.
 borough_rates = active_counts.merge(
     housing_stock, on="borough", how="left", validate="one_to_one"
 )
 
+# Check that we got all London boroughs
 assert len(borough_rates) == 33
+# Check for any missing data (0 values)
 assert borough_rates["dwellings_2025"].gt(0).all()
 
+# Calculate the rate of listings per 1000 dwellings.
 borough_rates["active_per_1000"] = (
     borough_rates["active_entire_listings"] / borough_rates["dwellings_2025"] * 1_000
 )
 
-entire_by_borough = active_2026.groupby("borough")["id"].nunique()
-borough_rates["entire_listings"] = borough_rates["borough"].map(entire_by_borough)
-
-borough_rates["entire_per_1000"] = (
-    1_000 * borough_rates["entire_listings"] / borough_rates["dwellings_2025"]
-)
-
+# Get the overall listings rate throughout London
 london_dwellings = borough_rates["dwellings_2025"].sum()
-london_entire_rate = 1_000 * borough_rates["entire_listings"].sum() / london_dwellings
 london_active_rate = 1_000 * borough_rates["active_entire_listings"].sum() / london_dwellings
-
-print(f"London-wide entire-home rate: {london_entire_rate:.2f} per 1,000 dwellings")
 print(f"London-wide active entire-home rate: {london_active_rate:.2f} per 1,000 dwellings")
 
+# Identify top 10 boroughs with most active listings
 columns = [
-    "borough", "entire_listings", "active_entire_listings",
-    "dwellings_2025", "entire_per_1000", "active_per_1000",
+    "borough", "active_entire_listings",
+    "dwellings_2025", "active_per_1000",
 ]
 borough_rates.nlargest(10, "active_per_1000")[columns].round(2).reset_index(drop=True)
 
@@ -917,16 +919,20 @@ from zipfile import ZipFile
 import geopandas as gpd
 import matplotlib.pyplot as plt
 
+# MSOA boundaries shapefile
 msoa_url = (
     "https://data.london.gov.uk/download/20od9/"
     "f6d9340a-2ccb-46ad-846b-c9122b4b5d1f/LB_MSOA2021_shp.zip"
 )
+
+# Dwelling stock per MSOA
 stock_url = (
     "https://assets.publishing.service.gov.uk/media/"
     "6ab25147a9c3d267bcccecc1/CTSOP_1_1.zip"
 )
 headers = {"User-Agent": "Mozilla/5.0", "Accept": "*/*"}
 
+# Read in MSOA shapefile within zip folder. DISCLAIMER: Used Codex AI to parse through zip folder and pull the desired file, since pandas can't read in from zip folder with multiple files.
 with (
     TemporaryDirectory() as directory,
     urlopen(Request(msoa_url, headers=headers), timeout=45) as response,
@@ -937,6 +943,7 @@ with (
     msoa = pd.concat([gpd.read_file(path) for path in shapes], ignore_index=True)
     msoa = msoa[["msoa21cd", "lad22cd", "geometry"]].to_crs(27700)
 
+# Read in MSOA dwelling stock data within zip folder. DISCLAIMER: Used Codex AI to parse through zip folder and pull the desired file, since pandas can't read in from zip folder with multiple files.
 with (
     urlopen(Request(stock_url, headers=headers), timeout=45) as response,
     ZipFile(BytesIO(response.read())) as archive,
@@ -944,21 +951,32 @@ with (
 ):
     stock = pd.read_csv(source, usecols=["geography", "ecode", "all_properties"])
 
+# Join MSOA dwelling counts to the MSOA boundary geodataframe using area codes.
 stock = stock.loc[stock["geography"].eq("MSOA"), ["ecode", "all_properties"]]
 msoa_info_map = msoa.merge(
     stock, how="left", left_on="msoa21cd", right_on="ecode", validate="one_to_one"
 )
+
+# Check for any missing dwelling stock data
 assert msoa_info_map["all_properties"].gt(0).all(), "Missing MSOA dwelling stock"
 
+# Convert listings dataframe to geodataframe using lat long column.
 points = gpd.GeoDataFrame(
     active_2026[["id"]],
     geometry=gpd.points_from_xy(active_2026["longitude"], active_2026["latitude"]),
     crs=4326,
-).to_crs(msoa.crs)
+).to_crs(msoa.crs) # Change CRS to match MSOA CRS.
+
+# Spatial join to merge the listings geodataframe with the MSOA geodataframe
 joined = gpd.sjoin(points, msoa[["msoa21cd", "geometry"]], how="inner", predicate="within")
+
+# Check that the joined geodataframe doesn't have duplicates and we didn't lose any points in the join.
 assert joined["id"].is_unique and len(joined) == len(points), "Check listing-to-MSOA matches"
 
+# Count the number of listings in each MSOA.
 listing_counts = joined.groupby("msoa21cd").size()
+
+# Add listing count data to MSOA map geodataframe. Calculate the rates per 1000 dwellings.
 msoa_info_map["listing_count"] = msoa_info_map["msoa21cd"].map(listing_counts).fillna(0)
 msoa_info_map["listings_per_1k_dwellings"] = (
     1_000 * msoa_info_map["listing_count"] / msoa_info_map["all_properties"]
@@ -970,9 +988,10 @@ msoa_info_map["listings_per_1k_dwellings"] = (
 
 import matplotlib.pyplot as plt
 
-
+# Check if all snapshots have all 33 boroughs
 assert panel.groupby("snapshot", observed=True)["borough"].nunique().eq(33).all()
 
+# Count the active entire home listings in each snaphsot and sort by snapshot date. For 2019, panel uses last review datas as proxy for recent activity.
 history = (
     panel.loc[panel["active_entire_home"]]
     .groupby(["snapshot", "snapshot_date"], observed=True)
@@ -980,6 +999,8 @@ history = (
     .reset_index()
     .sort_values("snapshot_date", ignore_index=True)
 )
+
+# Convert snapshot date to datetime.
 dates = pd.to_datetime(history["snapshot_date"])
 counts = history["active_listings"]
 
@@ -1000,14 +1021,20 @@ from IPython.display import Markdown
 borough_codes = borough_rates[["borough", "GSS_CODE"]].rename(
     columns={"borough": "neighbourhood_cleansed", "GSS_CODE": "areacd"}
 )
+
+# Office for National Statistics (ONS) data provides average short-let stay per borough.
 ons_stays_url = (
     "https://www.ons.gov.uk/explore-local-statistics/api/v1/data/"
     "average-length-of-short-term-let-stay.csv?time=all"
 )
+
+# Read in ONS data
 ons_stays = pd.read_csv(
     ons_stays_url,
     storage_options={"User-Agent": "Mozilla/5.0", "Accept": "*/*"},
 )
+
+# Filter for 2025 data. Used 2025 data for 2026 calculations.
 stay_2025 = ons_stays.loc[
     ons_stays["period"].str.startswith("2025-")
     & ons_stays["areacd"].isin(borough_codes["areacd"])
@@ -1017,26 +1044,41 @@ stay_2025 = ons_stays.loc[
 stay_by_area = stay_2025.groupby("areacd")["value"].agg(
     mean_stay_nights="mean", months="count"
 )
+
+# Check we kept all 33 boroughs and all 12 months.
 assert len(stay_by_area) == 33 and stay_by_area["months"].eq(12).all()
 
+# Merge listings data with ONS average stay.
 q1_occupancy = active_2026.rename(
     columns={"borough": "neighbourhood_cleansed"}
 ).merge(
     borough_codes, on="neighbourhood_cleansed", how="left", validate="many_to_one"
 ).merge(
     stay_by_area["mean_stay_nights"], on="areacd", how="left", validate="many_to_one"
-)
+) # Average stay per booking 
+
+# Check for NAs 
 assert q1_occupancy["mean_stay_nights"].notna().all()
 
+
 def estimate_nights(review_rate):
-    reviews = q1_occupancy["number_of_reviews_ltm"]
+  """
+  Estimate the stays by dividing the past year's reviews by the assumed review rate. Then multiply by the larger of the borough mean stay and the listing's advertised minimum stay. Cap the estimates at 255 nights. 
 
-    stay = q1_occupancy[["mean_stay_nights"]].assign(
-        minimum_nights=q1_occupancy["minimum_nights"].astype(float)
-    ).max(axis=1)
+  estimated stay = (reviews last 12 months / review rate) * average stay
 
-    return ((reviews / review_rate) * stay).clip(upper=255)
+  """
 
+
+  reviews = q1_occupancy["number_of_reviews_ltm"]
+
+  stay = q1_occupancy[["mean_stay_nights"]].assign(
+      minimum_nights=q1_occupancy["minimum_nights"].astype(float)
+  ).max(axis=1)
+
+  return ((reviews / review_rate) * stay).clip(upper=255)
+
+# Calculate the estimated nights booked 
 q1_occupancy["central_nights"] = estimate_nights(0.50)
 
 #Relevant inline variables for the text
@@ -1054,12 +1096,14 @@ inline_over90_high = f"{estimate_nights(0.305).gt(90).sum():,}"
 #| echo: false
 #| output: false
 
+# ONS median monthly rents by area and number of bedrooms.
 rent_url = (
     "https://www.ons.gov.uk/file?uri=%2Fpeoplepopulationandcommunity%2Fhousing%2Fdatasets%2F"
     "privaterentpricemedianandquartilesenglandandwales%2Fcurrent%2F"
     "privaterentpricemedianandquartilesenglandandwales.xlsx"
 )
 
+# Define columns of interest
 rent_columns = {
     "Median Studio (£)": "Studio",
     "Median One Bedrooms (£)": "One Bedroom",
@@ -1068,6 +1112,7 @@ rent_columns = {
     "Median Four or more bedrooms (£)": "Four or More Bedrooms",
 }
 
+# Read in ONS rent data.
 rent_workbook = pd.read_excel(
     rent_url,
     sheet_name="Table 1",
@@ -1077,7 +1122,10 @@ rent_workbook = pd.read_excel(
     storage_options={"User-Agent": "Mozilla/5.0", "Accept": "*/*"},
 )
 
+# Convert monthly data to datetime class.
 rent_month = pd.to_datetime(rent_workbook["Time period"], errors="coerce")
+
+# Filter for lastest rental data within the London boroughs.
 rents = rent_workbook.loc[
     rent_month.eq(pd.Timestamp("2026-09-01"))
     & rent_workbook["Area code"].isin(borough_rates["GSS_CODE"]),
@@ -1087,6 +1135,8 @@ rents = rent_workbook.loc[
     var_name="bedroom_category",
     value_name="median_monthly_gbp",
 )
+
+# Convert monthly rent to numeric
 rents["median_monthly_gbp"] = pd.to_numeric(
     rents["median_monthly_gbp"], errors="coerce"
 )
@@ -1098,34 +1148,48 @@ bedroom_categories = {
     3: "Three Bedrooms",
     4: "Four or More Bedrooms",
 }
+
+# Identify listings with greater 90 nights let out in a year.
 higher_use = q1_occupancy.loc[q1_occupancy["central_nights"].gt(90)].copy()
+
+# Create column to categorize listings by number of bedrooms.
 higher_use["bedroom_category"] = (
     higher_use["bedrooms"].clip(lower=0, upper=4).map(bedroom_categories)
 )
 
+# Convert price column to numeric.
 higher_use["nightly_price"] = pd.to_numeric(higher_use["price_clean"], errors="coerce")
 
-# Match each listing to the rent benchmark for its borough and bedroom category.
+# Merge rental data with the high use listings data.
 rent_matches = higher_use.merge(
     rents, on=["areacd", "bedroom_category"], how="left", validate="many_to_one"
 )
+
+# Filter out any listings with 0s in price and rental column.
 rent_matches = rent_matches.loc[
     rent_matches["nightly_price"].gt(0) & rent_matches["median_monthly_gbp"].gt(0)
 ].copy()
+
+# Calculate estimated revenue for each listing using nights let and price.
 rent_matches["revenue"] = (
     rent_matches["central_nights"] * rent_matches["nightly_price"]
 )
+
+# Calculate estimated annual rental income
 rent_matches["annual_rent"] = 12 * rent_matches["median_monthly_gbp"]
+
+# Calculate the revenue difference between short-term lets and long term rentals.
 rent_matches["gross_revenue_difference"] = (
     rent_matches["revenue"] - rent_matches["annual_rent"]
 )
+
+# Calculate the % gain and revenue gap from short-term letting vs long term renting.
 rent_matches["revenue_premium"] = (
     rent_matches["gross_revenue_difference"] / rent_matches["annual_rent"]
 )
-
 gap = rent_matches["gross_revenue_difference"]
 
-
+# Report rent gap results.
 print(f"Matched listings: {len(rent_matches):,} of {len(higher_use):,}")
 print(f"Median gross revenue difference: £{gap.median():,.0f}")
 print(f"Median short-let revenue premium: {rent_matches['revenue_premium'].median():.1%}")
@@ -1156,6 +1220,7 @@ inline_cam_gap = f"£{gap_by_borough['Camden']:,.0f}"
 ```{python}
 #| output: false
 
+# Read in borough shapefile.
 boroughs = gpd.read_file("https://raw.githubusercontent.com/jreades/fsds/master/data/src/Boroughs.gpkg")
 boroughs.columns = boroughs.columns.str.lower()
 boroughs = boroughs.to_crs(epsg=27700)
@@ -1163,6 +1228,8 @@ boroughs = boroughs.to_crs(epsg=27700)
 
 ```{python}
 #| output: false
+# Since some of the code work was divided up between the group, we all imported packages separately. We are keeping this in the final QMD for sanity's sake.
+
 import pandas as pd
 import numpy as np
 from pathlib import Path
@@ -1199,12 +1266,7 @@ historical_df["snapshot_year"] = historical_df["snapshot"].str[:4]
 
 ```{python}
 #| output: false
-df = df[df['snapshot'] == '20260917'].copy()
-print(f"There are {df.shape[0]} rows and {df.shape[1]} columns.")
-```
-
-```{python}
-#| output: false
+# Filter for only 2026 listings.
 df = df[df['snapshot'] == '20260917'].copy()
 print(f"There are {df.shape[0]} rows and {df.shape[1]} columns.")
 ```
@@ -1308,9 +1370,12 @@ historical_bin_counts
 #| output: false
 # Sort bins to get the first year value for each bin.
 historical_bin_counts = historical_bin_counts.sort_values(['bin', 'snapshot_year'])
-
 first_year = historical_bin_counts.groupby('bin')[['listings_share_%', 'hosts_share_%']].transform('first')
+
+# Calculate the change in listings share for each host bin.
 historical_bin_counts['listings_share_change'] = ((historical_bin_counts['listings_share_%'] - first_year['listings_share_%']))
+
+# Calculate the change in host share for each bin.
 historical_bin_counts['hosts_share_change'] = ((historical_bin_counts['hosts_share_%'] - first_year['hosts_share_%']))
 
 historical_bin_counts
@@ -1368,11 +1433,12 @@ inline_max_homes_share = f"{professional_listings.shape[0] / london_dwellings:.1
 
 ```{python}
 #| output: false
-# Iterate over number of listings owned.
+# Identify the professional hosts and place into 3 tiers. Tiering system is dependent on the number of listings owned per host.
 for i in [1, 2, 3]:
     # Iterate over the minimum availability in a year
 
     if i == 1:
+      # Classify Tier 1 hosts. Calculate host and listing counts depedning on minimum listing availability.
         for j in [90, 120, 240]:
             print(f"Professional Host Tier: {i} --> Listings: {i}; Availability: {j}")
 
@@ -1383,6 +1449,7 @@ for i in [1, 2, 3]:
             print(f"There are {len(professional_hosts)} professional hosts in London as of September 2026. These hosts have a total of {professional_listings.shape[0]} listings.")
 
     elif i == 2:
+      # Classify Tier 2 hosts.
         print(f"Professional Host Tier: {i} --> Listings: {i}")
         hosts = host_stats[host_stats['listing_count'] == i]['host_id']
         professional_hosts = df[df['host_id'].isin(hosts)]['host_id'].unique()
@@ -1392,6 +1459,7 @@ for i in [1, 2, 3]:
 
 
     elif i == 3:
+      # Classify Tier 3 hosts.
         print(f"Professional Host Tier: {i} --> Listings: {i}")
         hosts = host_stats[host_stats['listing_count'] >= i]['host_id']
         professional_hosts = df[df['host_id'].isin(hosts)]['host_id'].unique()
@@ -1773,27 +1841,25 @@ ax.set_ylim(175000, 189000);
 ax.set_axis_off()
 ```
 
-## 4. Review of the opposition's proposal. 
+## 4. Review of the opposition's proposal
 
-The Mayor should first ask who would pay more and whether higher bills would encourage long-term letting.
+The opposition would require professional landlords to register and pay higher Council Tax. Whether homes return to long-term use depends on who pays more and by how much.
 
-A register would show the Mayor where short lets cluster. Boroughs could identify operators by address and check frequently let homes first. Section 1’s central scenario assumes guests review 50% of stays. Using each borough’s average stay in 2025 [@ons2026stays], we estimate that 10,972 active entire-home listings exceeded 90 nights in the year to September 2026. Across three review rates, the figure ranges from 7,681 to 16,139. To establish a breach, boroughs must check actual nights let per calendar year and any planning permission [@govuk2016planning].
+A register would show the Mayor where professional landlords operate. Boroughs could trace operators by address and check frequently let homes first. During the election campaign, the Mayor could publish the results and explain how boroughs handled complaints. This could help rebuild trust after a mayoral adviser let a council home on Airbnb.
 
-However, defining ‘professional’ more broadly increases enforcement costs. Lowering the threshold from three active entire-home listings per account to two raises the caseload from 1,982 to 3,368 accounts (Section 2). Those 1,386 additional accounts cover 2,772 listings.
+Extending registration from Tier 3 to Tier 2 hosts, who each manage two active listings, would require more staff. Since April 2025, boroughs have had discretion to charge up to 100% extra Council Tax on qualifying second homes [@mhclg2024premium]. The premium could raise revenue, but the Mayor sets only the Greater London Authority's share of Council Tax and cannot impose a London-wide premium [@q4gla2026].
 
-Boroughs collect Council Tax and the Mayor sets the Greater London Authority’s share [@q4gla2026]. Since April 2025, boroughs have had discretion to charge up to 100% extra on qualifying second homes [@mhclg2024premium]. The premium excludes commercial lets paying business rates [@q4businessrates]. Extra revenue may fall short of enforcement costs.
+Finding 3 groups hosts by listing count, but boroughs must check each property's tax status. Commercial short lets assessed for business rates fall outside the Council Tax premium [@q4businessrates]. Listing counts may therefore overstate its reach. Some targeted hosts could pay nothing extra, and revenue may fall short of enforcement costs. Promising more rental homes than the policy delivers could further damage the Mayor's credibility.
 
-More long-term lets would give tenants greater choice. Fewer guests coming and going could improve neighbours’ privacy and sense of security. Where short lets continue, boroughs could contact registered operators about late-night noise or uncollected rubbish.
+Tenants would have more choice if landlords switched to long-term letting. With fewer visitors, neighbours may enjoy more privacy and feel safer. Even where short lets continue, boroughs could contact registered operators about late-night noise or uncollected rubbish.
 
-Yet higher Council Tax may not persuade hosts to switch. We matched 9,512 of the 10,972 listings to September 2026 median rents by borough and bedroom count [@ons2026rents]. Estimated gross short-let revenue exceeded annual rent for 73.0% of matched listings. The median annual gap was £11,868 and the median premium 42.9%. The share and median gap were 76.8% and £21,051 in Westminster, and 80.4% and £17,460 in Camden.
+Yet some landlords may prefer short lets. At advertised nightly rates, estimated gross annual short-let revenue exceeded long-term rent for `{python} t_positive` of matched listings in Finding 2. The median annual difference across the sample was `{python} t_gap_median`. If the annual gain from short letting after operating costs exceeds the extra tax, hosts may pay the premium and carry on. A broad definition of professional hosting could also mean extra paperwork for residents who occasionally let their own homes.
 
-These estimates use advertised prices and exclude operating costs. Compare each home’s extra annual Council Tax with the difference in annual net returns from short and long lets. Hosts may keep letting short term if the difference covers the tax. Residents who occasionally let their homes could lose income if classed as professionals.
+The effects on housing and tourism could vary by borough. In `{python} active_2026['snapshot_date'].max().strftime('%B %Y')`, the `{python} len(top4)` areas with the most active entire-home listings per 1,000 homes were all in central London. They accounted for `{python} t_top4_share_1dp` of such listings citywide [@insideairbnb2026london; @mhclg2026stock]. Tenants there could benefit more if a shift to long-term letting eases local housing pressure [@shabrina2022airbnb].
 
-Long-term tenancies could ease local housing pressure [@shabrina2022airbnb]. Of London’s 33,402 entire-home listings reviewed in the year to September 2026, 11,458 (34.3%) were in Westminster, the City of London, Kensington and Chelsea, and Camden [@insideairbnb2026london]. Westminster alone accounted for 5,338 (16.0%).
+Visitors switching to nearby hotels could boost bookings and sustain local trade. But if accommodation is scarce in peak season, restaurants and shops could lose customers. Shorter or cancelled trips could reduce tourism revenue across London.
 
-Nearby hotels could gain bookings and handle arrivals on site. But local shops and restaurants could lose customers if peak-season accommodation shortages send visitors elsewhere. Shorter or cancelled trips could reduce spending citywide. Several listings may represent one home. Counts alone cannot predict changes in housing supply or visitor spending.
-
-Use England’s national register, expected in March 2027, to avoid duplication [@q4register2026]. Ask boroughs charging the premium which operators paid more, how many registered homes returned to long-term use and how much they spent on enforcement. Extend the premium only if it reaches commercial operators and the housing gains justify the cost.
+We recommend registration first. London could use England's national register, expected in March 2027, to avoid duplication [@q4register2026]. Boroughs could apply the tiers in Finding 3 and check each property's tax status. Those already charging the premium could compare extra tax paid, homes returned to long-term use and enforcement costs by tier. The Mayor should support extending the premium only if it reaches the intended operators and the housing gains justify the cost.
 
 ## 5. How to reframe this scandal
 
