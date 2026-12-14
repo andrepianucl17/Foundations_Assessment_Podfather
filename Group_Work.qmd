@@ -57,6 +57,189 @@ jupyter:
     display_name: Python 3 (ipykernel)
     language: python
     name: python3
+references:
+- author:
+  - family: Shabrina
+    given: Zahratu
+  - family: Arcaute
+    given: Elsa
+  - family: Batty
+    given: Michael
+  container-title: Urban Studies
+  doi: 10.1177/0042098020970865
+  id: shabrina2022airbnb
+  issue: 1
+  issued: 2022
+  page: 197-221
+  title: Airbnb and its potential impact on the london housing market
+  type: article-journal
+  volume: 59
+- author:
+  - family: Quattrone
+    given: Giovanni
+  - family: Proserpio
+    given: Davide
+  - family: Quercia
+    given: Daniele
+  - family: Capra
+    given: Licia
+  - family: Musolesi
+    given: Mirco
+  container-title: Proceedings of the 25th international world wide web
+    conference
+  doi: 10.1145/2872427.2874815
+  id: quattrone2016benefits
+  issued: 2016
+  page: 1385-1394
+  title: Who benefits from the "sharing" economy of airbnb?
+  type: paper-conference
+- author:
+  - family: Prentice
+    given: Catherine
+  - family: Pawlicz
+    given: Adam
+  container-title: International Journal of Contemporary Hospitality
+    Management
+  doi: 10.1108/IJCHM-10-2022-1207
+  id: prentice2024quality
+  issue: 3
+  issued: 2024
+  page: 812-832
+  title: Addressing data quality in airbnb research
+  type: article-journal
+  volume: 36
+- author:
+  - family: Wachsmuth
+    given: David
+  - family: Weisler
+    given: Alexander
+  container-title: "Environment and Planning A: Economy and Space"
+  doi: 10.1177/0308518X18778038
+  id: wachsmuth2018rentgap
+  issue: 6
+  issued: 2018
+  page: 1147-1170
+  title: "Airbnb and the rent gap: Gentrification through the sharing
+    economy"
+  title-short: Airbnb and the rent gap
+  type: article-journal
+  volume: 50
+- author:
+  - literal: UK Government
+  id: govuk2016planning
+  issued: 2016
+  note: Planning Practice Guidance, paragraph 110; accessed 6 December
+    2026
+  title: When is permission required?
+  url: "https://www.gov.uk/guidance/when-is-permission-required"
+- author:
+  - literal: Office for National Statistics
+  id: ons2026stays
+  issued: 2026
+  note: London borough observations for January to December 2025.
+    Accessed 6 December 2026
+  title: Average length of short-term let stay
+  url: "https://www.ons.gov.uk/explore-local-statistics/indicators/average-length-of-short-term-let-stay"
+- author:
+  - family: Travers
+    given: Tony
+  - family: Sims
+    given: Sam
+  - family: Bosetti
+    given: Nicolas
+  id: travers2016housing
+  issued: 2016
+  publisher: Centre for London
+  title: Housing and inequality in london
+  type: report
+  url: "https://centreforlondon.org/publication/housing-and-inequality-in-london/"
+- author:
+  - family: Bivens
+    given: Josh
+  id: bivens2019airbnb
+  issued: 2019
+  publisher: Economic Policy Institute
+  title: The economic costs and benefits of Airbnb
+  type: report
+  url: "https://www.epi.org/publication/the-economic-costs-and-benefits-of-airbnb-no-reason-for-local-policymakers-to-let-airbnb-bypass-tax-or-regulatory-obligations/"
+- author:
+  - family: Wachsmuth
+    given: David
+  - family: Chaney
+    given: David
+  - family: Kerrigan
+    given: Danielle
+  - family: Shillolo
+    given: Andrea
+  - family: Basalaev-Binder
+    given: Robin
+  id: wachsmuth2018nyc
+  issued: 2018
+  publisher: Urban Politics; Governance Research Group, McGill
+    University
+  title: The high cost of short-term rentals in new york city
+  type: report
+  url: "https://www.mcgill.ca/newsroom/channels/news/high-cost-short-term-rentals-new-york-city-284310"
+- author:
+  - literal: Inside Airbnb
+  id: insideairbnb2026london
+  issued: 2026
+  note: File labelled 20260917, with records scraped 18--23 September
+    2026
+  title: London listings snapshot, september 2026
+  url: "https://orca.casa.ucl.ac.uk/\\~jreades/data/20260917-London-listings.csv.gz"
+- author:
+  - literal: Ministry of Housing, Communities and Local Government
+  id: mhclg2026stock
+  issued: 2026
+  note: Unrounded provisional estimates as at 31 March 2025
+  title: "Table 125: Dwelling stock estimates by local authority
+    district"
+  title-short: Table 125
+  url: "https://assets.publishing.service.gov.uk/media/6a0dcbf65c3c79da61662e39/LiveTable125.ods"
+- author:
+  - literal: Office for National Statistics
+  id: ons2026rents
+  issued: 2026
+  note: September 2026 observations
+  title: Private rent price median and quartiles, england and wales
+  url: "https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/privaterentpricemedianandquartilesenglandandwales"
+- author:
+  - family: Cosh
+    given: Georgie
+  genre: Housing Research Note
+  id: gla2020shortlets
+  issued: 2020
+  number: 2020/04
+  publisher: Greater London Authority
+  title: Short-term and holiday letting in london
+  type: report
+  url: "https://www.london.gov.uk/sites/default/files/housing_research_note_4-\\_short-term_and_holiday_letting_in_london.pdf"
+- author:
+  - literal: HM Revenue & Customs
+  id: hmrc2026ctsop
+  issued: 2026
+  note: Table CTSOP1.1, property stock as at 31 March 2026
+  title: "Council tax: Stock of properties, 2026"
+  title-short: Council tax
+  url: "https://www.gov.uk/government/statistics/council-tax-stock-of-properties-2026"
+- author:
+  - family: Holden
+    given: Conor
+  id: holden2026cleaning
+  issued: 2026
+  title: Cleaning london Inside Airbnb listings for eight snapshots,
+    2019--2026
+  url: "https://github.com/andrepianucl17/Foundations_Assessment_Podfather/blob/2fe1e0eefc60e3986bea1b1637a3b63870eac2ee/data_prep/cleaning.ipynb"
+- author:
+  - literal: Greater London Authority
+  id: gla2025msoaboundaries
+  issued: 2025
+  note: MSOA boundaries grouped by London borough
+  title: "Statistical GIS boundary files for london: 2021 MSOA
+    boundaries"
+  title-short: Statistical GIS boundary files for london
+  url: "https://data.london.gov.uk/dataset/statistical-gis-boundary-files-for-london-20od9"
 ---
 
 ## Declaration of Authorship {.unnumbered .unlisted}
@@ -467,6 +650,7 @@ cols = cols + extra_cols
 
 print (len(cols))
 ```
+#### How has Airbnb activity changed over time?
 
 ```{python}
 #| output: false
@@ -573,6 +757,11 @@ for i in int_cols:
 
 df.info()
 ```
+
+### Compliance
+In the central scenario, an estimated **10,972 recently reviewed entire-home listings** exceeded 90 nights over the preceding 12 months, about a third of the recently reviewed sample. To estimate nights let, we divided each listing’s review count by an assumed **50.0% review rate**, then multiplied by the borough’s average short-let stay using 2025 ONS data [@gla2020shortlets; @ons2026stays].
+
+We also tested review rates of **30.5% and 72.0%**, keeping each borough’s average stay fixed and capping estimated nights at 365. Across the three scenarios, the estimated number of listings let for more than 90 nights ranged from **7,681 to 16,139** (see @tbl-q1-90-nights).
 
 ```{python}
 #| output: false
