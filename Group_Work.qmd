@@ -255,10 +255,6 @@ Student Numbers:
 - Ray Song: 26066418
 - Conor Holden: 26204340
 
-## Priorities for Feedback
-
-Are there any areas on which you would appreciate more detailed feedback if we're able to offer it?
-
 ```{python}
 #| include: false
 #Setup for the qmd submission that we need
@@ -631,7 +627,7 @@ print(f'Writing out data to: {path}')
 
 ```{python}
 #| output: false
-#next we need to select the columns we need from our datasets
+#next we need to select the columns we need from our datasets. We chose these columns because they seemed relevant to and useful for the analysis. We added columns as we dug deeper into the data.
 
 cols = ['id', 'listing_url', 'last_scraped', 'name',
     'description', 'host_id', 'host_name', 'host_since',
@@ -926,7 +922,7 @@ def read_and_clean_snapshot(snapshot):
     #Some snapshots have missing lat/lon values, so we drop those rows as they are not useful for our analysis
     df_snap = df_snap[df_snap.latitude.notna() & df_snap.longitude.notna()]
 
-    #hotes but this is where 2019 has no property_type column, so we just use name and room_type for that year.
+    #hotels but this is where 2019 has no property_type column, so we just use name and room_type for that year.
     df_snap['likely_hotel'] = (
         df_snap['name'].str.contains(hotel_words, case=False, na=False) |
         df_snap['property_type'].astype('string').str.contains(hotel_words, case=False, na=False) |
@@ -954,7 +950,7 @@ def read_and_clean_snapshot(snapshot):
     else:
         df_snap['studio'] = pd.Series(pd.NA, index=df_snap.index, dtype='boolean')
 
-    #absurd prices are over 5000 but maybe I should try to account for inflation here idk.
+    #absurd prices are over 5000. We considered accounting for inflation as being outside the scope of this analysis.
     df_snap['absurd_price'] = df_snap['price'] > 5000
     df_snap['price_clean'] = df_snap['price'].mask(df_snap['absurd_price'])
 
@@ -994,7 +990,10 @@ print(f'Saved {panel.shape[0]} rows, {panel.shape[1]} columns to {panel_final}')
 
 import pandas as pd
 
+# Read in parquet file with airbnb listing data
 panel = pd.read_parquet("data/clean/London-listings-all-snapshots.parquet")
+
+# Create dataframe for only 2026 snapshot
 snapshot_2026 = panel.loc[panel["snapshot"].astype(str).eq("20260917")]
 active_2026 = snapshot_2026.loc[snapshot_2026["active_entire_home"]].copy()
 
