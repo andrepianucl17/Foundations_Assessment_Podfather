@@ -1507,7 +1507,7 @@ When defining 'out of control' we took a couple approaches:
 
   1. Scale: Are Airbnb listings taking up a significant chunk of the housing stock in London?
 
-  2. Legality: Are Airbnb hosts abiding by the 90-day limit (UK Government 2016)?
+  2. Legality: Are Airbnb hosts abiding by the 90-day limit (@govuk2016planning)?
 
 In our analysis, we only considered entire-home, active listings which might otherwise be rented to long term tenants. Sections 1 and 2 answer the question of the scale and legality of Airbnb activity in London. Section 3 investigates which hosts are most responsible for Airbnb activity in London. Section 4 showcases how the opposition's proposal would affect different relevant stakeholders. Section 5 explains how this story of Airbnb in London might be reframed more positively.
 
