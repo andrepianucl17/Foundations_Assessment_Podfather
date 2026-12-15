@@ -67,7 +67,7 @@ format:
             \vfill
             {\color{briefaccent}\rule{\textwidth}{1pt}\par}
             \vspace{0.2cm}
-            {\small Foundations of Spatial Data Science Podfather Crack Analysts \quad|\quad Centre for Advanced Spatial Analysis, UCL\par}
+            {\small Foundations of Spatial Data Science \quad|\quad Centre for Advanced Spatial Analysis, UCL\par}
           \end{titlepage}}
         \makeatother
 jupyter:
