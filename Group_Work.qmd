@@ -1871,11 +1871,11 @@ The opposition proposes professional landlords to register and pay higher Counci
 
 **Mayor:**
 
-During the election campaign, the Mayor could show the public how they are cracking down on short-term letting, thus rebuilding trust after the advisor's scandal.
+During the election campaign, the Mayor could show the public how they are cracking down on short-term letting, thus rebuilding trust after the advisor's scandal. Implementing this additional charge across all of London may prove difficult to deliver. Since individual boroughs have the discretion to decide whether to adopt it, the Mayor risks losing credibility if local authorities end up taking inconsistent approaches.
 
 **Residents:**
 
-The effects on housing and tourism vary by borough. In `{python} active_2026['snapshot_date'].max().strftime('%B %Y')`, the `{python} len(top4)` areas with the most active entire-home listings per 1,000 homes were all in central London, accounting for `{python} inline_top4_share_1dp` of such listings citywide [@insideairbnb2026london; @mhclg2026stock]. Local tenants could benefit if a shift to long-term letting eases local housing pressure [@shabrina2022airbnb].
+The effects on housing and tourism vary by borough. Local tenants could benefit if a shift to long-term letting eases local housing pressure [@shabrina2022airbnb].
 
 Yet some landlords may prefer short lets. At advertised nightly rates, estimated gross annual short-let revenue exceeded long-term rent for `{python} inline_positive` of matched listings in Finding 2. The median annual difference across the sample was `{python} inline_gap_median`. If the annual gain from short letting after operating costs exceeds the extra tax, hosts may pay the premium and carry on. A broad definition of professional hosting could also mean extra paperwork for residents who occasionally let their own homes.
 
