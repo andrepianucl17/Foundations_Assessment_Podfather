@@ -1840,21 +1840,31 @@ ax.set_ylim(175000, 189000);
 ax.set_axis_off()
 ```
 
-## 4. Review of the opposition's proposal
+## 4. Pros and Cons of the opposition's proposal
 
-The opposition would require professional landlords to register and pay higher Council Tax. Whether homes return to long-term use depends on who pays more and by how much.
+The opposition proposes professional landlords to register and pay higher Council Tax. Whether homes return to long-term use depends on who pays more and by how much.
 
-A register would provide detail on where professional landlords operate. Boroughs could trace operators by address and check frequently let homes first. During the election campaign, the Mayor could publish the results and explain how boroughs have handled complaints, thus rebuilding trust after the advisor's scandal.
+**Mayor:**
 
-Extending registration from Tier 3 to Tier 2 hosts, who each manage two active listings, would require more staff. Since April 2025, boroughs have had discretion to charge up to 100% extra Council Tax on qualifying second homes [@mhclg2024premium]. The premium could raise revenue, but the Mayor sets only the Greater London Authority's share of Council Tax and cannot impose a London-wide premium [@q4gla2026].
+During the election campaign, the Mayor could show the public how they are cracking down on shore-term letting, thus rebuilding trust after the advisor's scandal.
 
-Finding 3 groups hosts by listing count, but boroughs must check each property's tax status. Listings assessed for business rates fall outside the Council Tax premium [@q4businessrates], meaning some tax revenue would be diverted to UK Central Government. Thus, local revenue may fall short of enforcement costs.
+**Residents:**
+
+The effects on housing and tourism vary by borough. In `{python} active_2026['snapshot_date'].max().strftime('%B %Y')`, the `{python} len(top4)` areas with the most active entire-home listings per 1,000 homes were all in central London, accounting for `{python} inline_top4_share_1dp` of such listings citywide [@insideairbnb2026london; @mhclg2026stock]. Local tenants could benefit if a shift to long-term letting eases local housing pressure [@shabrina2022airbnb].
 
 Yet some landlords may prefer short lets. At advertised nightly rates, estimated gross annual short-let revenue exceeded long-term rent for `{python} inline_positive` of matched listings in Finding 2. The median annual difference across the sample was `{python} inline_gap_median`. If the annual gain from short letting after operating costs exceeds the extra tax, hosts may pay the premium and carry on. A broad definition of professional hosting could also mean extra paperwork for residents who occasionally let their own homes.
 
-The effects on housing and tourism could vary by borough. In `{python} active_2026['snapshot_date'].max().strftime('%B %Y')`, the `{python} len(top4)` areas with the most active entire-home listings per 1,000 homes were all in central London. They accounted for `{python} inline_top4_share_1dp` of such listings citywide [@insideairbnb2026london; @mhclg2026stock]. Tenants there could benefit more if a shift to long-term letting eases local housing pressure [@shabrina2022airbnb].
+**City:**
+
+A register would provide detail on where professional landlords operate, allowing boroughs to prioritize enforcement efforts. 
+
+Extending registration to more hosts would likely increase a borough's operational costs. Since April 2025, boroughs have had discretion to charge up to 100% extra Council Tax on qualifying second homes [@mhclg2024premium]. The premium could raise revenue, but the Mayor sets only the Greater London Authority's share of Council Tax and cannot impose a London-wide premium [@q4gla2026].
+
+Listings assessed for business rates fall outside the Council Tax premium [@q4businessrates], meaning some tax revenue would be diverted to UK Central Government. Thus, local revenue may fall short of enforcement costs.
 
 Visitors switching to nearby hotels could boost bookings and sustain local trade. But if accommodation is scarce in peak season, restaurants and shops could lose customers. Shorter or cancelled trips could reduce tourism revenue across London.
+
+**Recommendation**
 
 We recommend registration first. London could use England's national register, expected in March 2027, to avoid duplication [@q4register2026]. Boroughs could apply the tiers in Finding 3 and check each property's tax status. Those already charging the premium could compare extra tax paid, homes returned to long-term use, and enforcement costs by tier. The Mayor should support extending the premium only if it reaches the intended operators and the housing gains justify the cost.
 
