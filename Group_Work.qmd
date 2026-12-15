@@ -1528,19 +1528,21 @@ tier_stats['homes_share'] = tier_stats['listings'] / london_dwellings
 
 The advisor for Social Mobility and his scandal showcases two separate problems. First, letting a council home on Airbnb is tenancy fraud, which is a criminal offense [@pfsa2013]. If this was not a council house though, letting two private homes is  within legal limits and thus raises the real question of whether Airbnb is out of control in London.
 
-When defining 'out of control' we took a couple approaches:
+When defining 'out of control' we took two approaches:
 
   1. Scale: Are Airbnb listings taking up a significant chunk of the housing stock in London?
 
   2. Legality: Are Airbnb hosts abiding by the 90-day limit (@govuk2016planning)?
 
-In our analysis, we only considered entire-home, active listings which might otherwise be rented to long term tenants. Sections 1 and 2 answer the question of the scale and legality of Airbnb activity in London. Section 3 investigates which hosts are most responsible for Airbnb activity in London. Section 4 showcases how the opposition's proposal would affect different relevant stakeholders. Section 5 explains how this story of Airbnb in London might be reframed more positively.
+In our analysis, we only considered entire-home, active listings which might otherwise be rented to long term tenants. Section 1 answers the question of the scale and legality of Airbnb activity in London. It also investigates which hosts are most responsible for Airbnb activity in London. Section 2 showcases how the opposition's proposal would affect different relevant stakeholders. Section 3 explains how this story of Airbnb in London might be reframed more positively.
 
-## Finding 1. Airbnb activity most notable within London's centre
+## Section 1: Findings
+
+### Finding 1. Airbnb activity is most notable within London's centre
 
 In September of 2026, active listings in London totalled `{python} inline_active`. This translates to an average rate of `{python} inline_london_rate` listings for every 1,000 homes across London [@insideairbnb2026london; @mhclg2026stock]. That accounts for only `{python} inline_active_homes_shr` of the total housing stock. Thus, on average, Airbnb is not consuming a large chunk of the housing stock.
 
-However, by borough, we see that The City of London, Westminster, Kensington and Chelsea, and Camden hold `{python} inline_t4_lst_shr` of active listings but only `{python} inline_top4_stock_share` of total homes in the city (@fig-q1-active-rate-map). Westminster has `{python} inline_wm_rate` listings per 1,000 homes, `{python} inline_wm_multiple` times the overall London rate. Certain central MSOAs approach or even exceed 100 listings per 1,000 dwellings. That's more than 10%!
+However, by borough, we see that The City of London, Westminster, Kensington and Chelsea, and Camden hold `{python} inline_t4_lst_shr` of active listings but only `{python} inline_top4_stock_share` of total homes in the city (@fig-q1-active-rate-map). Westminster sits at `{python} inline_wm_rate` listings per 1,000 homes, `{python} inline_wm_multiple` times the overall London rate. Certain central MSOAs approach or even exceed 100 listings per 1,000 dwellings. That's more than 10%!
 
 This suggests that pressure is local, so a citywide tax would disproportionately affect areas where Airbnb poses little problem. As such, we suggest linking policy to professionalism (which we discuss in Finding 3). 
 
@@ -1618,7 +1620,7 @@ fig.colorbar(
 plt.show()
 ```
 
-Furthermore, Figure 2 shows that, since 2019, the number of active listings has not risen by a large margin. Pre-COVID listing counts (2019) reached  `{python} inline_hist_2019` active listings, compared to `{python} inline_hist_2025` in 2025 and `{python} inline_hist_2026` in 2026. Since 2021, listing counts have rebounded back and smoothed out just above pre-COVID levels.
+Furthermore, Figure 2 shows that, since 2019, the number of active listings has not risen by a large margin. Pre-COVID listing counts reached  `{python} inline_hist_2019` active listings, compared to `{python} inline_hist_2025` in 2025 and `{python} inline_hist_2026` in 2026. Since 2021, listing counts have rebounded back and smoothed out just above pre-COVID levels.
 
 
 ```{python}
@@ -1648,7 +1650,7 @@ for index in [0, 2, 6, 7]:
 plt.show()
 ```
 
-## Finding 2. Incentive to short let exists and a third of listings possibly break the 90-day rule
+### Finding 2. Incentive to short let exists and a third of listings possibly break the 90-day rule
 
 In London, a home is allowed to be let short-term for up to 90 nights a year without planning permission [@govuk2016planning]. We estimate that `{python} inline_over90` of a total `{python} inline_active` active listings (`{python} inline_over90_shr`) in 2026 went over that limit. If we perform a sensitivity analysis, we get a range of `{python} inline_over90_low` to `{python} inline_over90_high` estimated listings, with Westminster having the highest share [@insideairbnb_assumptions; @garcialopez2020] (@tbl-q1-90-nights) (@fig-q1-over90-map). 
 
@@ -1708,7 +1710,7 @@ Ultimately, we are unable to determine, from accessible data, whether properties
 
 ```{python}
 #| label: fig-q1-rent-gap-map
-#| fig-cap: "**Extra income earned above long-term rent from all listings let over 90 nights, by neighbourhood (thousand £ per year).** Grey = none. Source: Inside Airbnb; ONS."
+#| fig-cap: "**Extra income earned above long-term rent from all listings let over 90 nights, by neighbourhood (thousand £ per year). ** Grey = none. Missing City of London data. Source: Inside Airbnb; ONS."
 
 
 borough_outlines = msoa.dissolve(by = 'lad22cd')
@@ -1733,7 +1735,7 @@ map_data = msoa.merge(money, on = 'msoa21cd', how = 'left')
 fig, ax = plt.subplots(figsize = (8, 6.4))
 msoa.plot(ax = ax, color = '#e8e8e8', linewidth = 0)
 map_data.dropna(subset = ['extra_income_k']).plot(column = 'extra_income_k', ax = ax, cmap = 'brief', linewidth = 0,
-                                                  scheme = 'quantiles', k = 5,
+                                                  scheme = 'natural_breaks', k = 7,
                                                   legend = True,
                                                   legend_kwds = {'title': '£k above rent','loc': 'upper left', 'bbox_to_anchor': (1, 1), 'fontsize': 10,
                                                                  'frameon':False, 'fmt': '{:,.0f}'})
@@ -1742,9 +1744,9 @@ ax.set_axis_off()
 plt.show()
 ```
 
-## Finding 3. A small group of professional hosts runs most listings
+### Finding 3. A small group of professional hosts runs most listings
 
-The opposition's proposal targets "professional landlords", but this category is not clearly defined and changes in this definition would change the entire scope of their taxation scheme. In addition, a binary of professional vs non-professional obfuscates the relative impact that some hosts (like the `{python} inline_mega_hosts` accounts running 20 or more) have on the housing market in London compared to other hosts. 
+The opposition's proposal targets "professional landlords", but this category is not clearly defined and changes in this definition would change the entire scope of their taxation scheme. In addition, a binary of professional vs non-professional obfuscates the relative impact that some hosts (like the `{python} inline_mega_hosts` accounts running 20 or more listings) have on the housing market in London compared to other hosts. 
 
 This is important because whoever defines the threshold decides who gets affected and who does not [@dignazio2020, ch. 4]. A single binary also invites attempts at gaming the system where hosts will attempt to split listings across multiple people or accounts to not fall subject to the opposition's proposal. We therefore propose a tiered system of professionalism similar to the systems of Greece and Italy, which both treat hosts letting three or more homes in the short-term as businesses instead [@aade2024str; @piemonte2026locazioni]. 
 
@@ -1865,7 +1867,7 @@ ax.set_ylim(175000, 189000);
 ax.set_axis_off()
 ```
 
-## 4. Pros and Cons of the opposition's proposal
+## Section 2: Pros and Cons of the opposition's proposal
 
 The opposition proposes professional landlords to register and pay higher Council Tax. Whether homes return to long-term use depends on who pays more and by how much.
 
@@ -1893,11 +1895,11 @@ Visitors switching to nearby hotels could boost bookings and sustain local trade
 
 We recommend registration first. London could use England's national register, expected in March 2027, to avoid duplication [@q4register2026]. Boroughs could apply the tiers in Finding 3 and check each property's tax status. Those already charging the premium could compare extra tax paid, homes returned to long-term use, and enforcement costs by tier. The Mayor should support extending the premium only if it reaches the intended operators and the housing gains justify the cost.
 
-## 5. How to reframe this scandal
+## Section 3: How to reframe this scandal
 
-In order to reframe this scandal, it must first be framed around "social mobility". This term is a political one and can have various meanings. For the hosts that own homes, Airbnb income could be a way to help with living costs as a third of UK hosts use the income to combat rising cost of living [@Abnbsurvey]. This finding can be seen as unreliable though, as Airbnb have been known to shape their data to form favorable narratives in the past [@cox2016]. On the contrary, low income Londoners increasingly depend on private renting. Houses removed from the long-term rental market present a negative externality of the business. It should also be noted that secure housing is the basis for other kinds of social mobility to occur [@smc2026], so a reframing of the scandal only works if the Mayor's office puts renters first and forefront. 
+In order to reframe this scandal, it must first be framed around "social mobility". This term is a political one and can have various meanings. For the hosts that share homes, Airbnb income could be a way to help with living costs as a third of UK hosts use the income to combat rising cost of living [@Abnbsurvey]. This finding can be seen as unreliable though, as Airbnb have been known to shape their data to form favorable narratives in the past [@cox2016]. On the contrary, low income Londoners increasingly depend on private renting. Houses removed from the long-term rental market present a negative externality of the business. It should also be noted that secure housing is the basis for other kinds of social mobility to occur [@smc2026], so a reframing of the scandal only works if the Mayor's office puts renters first and foremost. 
 
-London, thus, has two Airbnbs: `{python} inline_single_host_share` of hosts let out only a single listing, possibly to help out with living costs, while a minority of hosts runs most listings and takes homes away from prospective long-term renters. In Berlin, for example, rules that were aimed at commercial listings were able to return homes to the rental market, whereas rules that hit occasional home-sharers did not [@duso2024].
+London, thus, has two Airbnb groups: `{python} inline_single_host_share` of hosts let out only a single listing, possibly to help out with living costs, while a minority of hosts runs most listings and takes homes away from prospective long-term renters. In Berlin, for example, rules that were aimed at commercial listings were able to return homes to the rental market, whereas rules that hit occasional home-sharers did not [@duso2024].
 
 This means that the Mayor can still adopt the opposition's goal of reining in Airbnb in London without using its specific policy, showcasing awareness but not fragility. To do so the Mayor can consider backing the national short-let register rather than building a London-specific one [@q4register2026]. This could then be used to find listings that exceed the 90-day rule. Moreover, the Mayor can make the case for charging by tier of professionalism. Lastly, the Mayor can also match short-let data with council tenancy records to catch cases like that of the Social Mobility advisor's where tenancy fraud is committed. However, to uphold data justice the Mayor would have to provide privacy safeguards and a way for hosts to correct errors should they appear. 
 
